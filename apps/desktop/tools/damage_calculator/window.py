@@ -157,6 +157,9 @@ class DamageCalculatorWindow(QWidget):
                     "nightmare": False,
                     "salt_cure": False,
                     "steely_spirit": False,
+                    "rivalry": 0,
+                    "analytic": False,
+                    "field_commander": 0,
                     "charge": False,
                     "helping_hand": False,
                     "switch_out": False,
@@ -176,6 +179,9 @@ class DamageCalculatorWindow(QWidget):
                     "nightmare": False,
                     "salt_cure": False,
                     "steely_spirit": False,
+                    "rivalry": 0,
+                    "analytic": False,
+                    "field_commander": 0,
                     "charge": False,
                     "helping_hand": False,
                     "switch_out": False,
@@ -191,6 +197,8 @@ class DamageCalculatorWindow(QWidget):
         self._modifier_buttons_by_key: dict[str, list[QPushButton]] = {}
         self._modifier_spike_buttons: list[dict[int, QPushButton]] = [{}, {}]
         self._modifier_stockpile_buttons: list[dict[int, QPushButton]] = [{}, {}]
+        self._modifier_rivalry_buttons: list[dict[int, QPushButton]] = [{}, {}]
+        self._modifier_field_commander_buttons: list[dict[int, QPushButton]] = [{}, {}]
         self._modifier_side_buttons: list[dict[str, QPushButton]] = [{}, {}]
         self._modifier_gravity_button: QPushButton | None = None
         self._modifier_global_buttons: dict[str, QPushButton] = {}
@@ -306,6 +314,11 @@ class DamageCalculatorWindow(QWidget):
         self.result_crit_active: list[list[bool]] = [[False] * 4, [False] * 4]
         self.result_crit_counts: list[list[int]] = [[0] * 4, [0] * 4]
         self.result_move_ids: list[list[str | None]] = [[None] * 4, [None] * 4]
+        self.result_aura_wheel_types: list[list[str]] = [["electric"] * 4, ["electric"] * 4]
+        self.result_aura_wheel_buttons: list[list[dict[str, QPushButton]]] = [
+            [{} for _ in range(4)],
+            [{} for _ in range(4)],
+        ]
         for side in range(2):
             tab = QWidget()
             tab_layout = QVBoxLayout(tab)
@@ -377,11 +390,31 @@ class DamageCalculatorWindow(QWidget):
                     lambda value, selected_side=side, selected_slot=slot:
                     self._result_hit_count_changed(selected_side, selected_slot, value)
                 )
+                aura_buttons: dict[str, QPushButton] = {}
+                for aura_type in ("electric", "dark"):
+                    aura_button = QPushButton()
+                    aura_button.setObjectName("auraWheelButton")
+                    aura_button.setCheckable(True)
+                    aura_button.setFixedHeight(24)
+                    aura_button.setFixedWidth(48 if aura_type == "electric" else 50)
+                    aura_button.clicked.connect(
+                        lambda _checked=False, selected_side=side, selected_slot=slot, selected_type=aura_type:
+                        self._result_aura_wheel_type_clicked(
+                            selected_side,
+                            selected_slot,
+                            selected_type,
+                        )
+                    )
+                    aura_button.hide()
+                    aura_buttons[aura_type] = aura_button
+                self.result_aura_wheel_buttons[side][slot] = aura_buttons
                 row_layout.addWidget(move_name, 3)
                 row_layout.addWidget(stack_label, 0)
                 row_layout.addWidget(hit_count, 0)
                 row_layout.addWidget(crit_button, 0)
                 row_layout.addWidget(crit_count, 0)
+                for aura_button in aura_buttons.values():
+                    row_layout.addWidget(aura_button, 0)
                 row_layout.addWidget(effectiveness, 0)
                 row_layout.addWidget(percent, 2)
                 detail_panel = QFrame()
@@ -696,15 +729,20 @@ class DamageCalculatorWindow(QWidget):
             spike_row.addWidget(spike_label, 3)
         column.addLayout(spike_row)
 
-        for key in (
-            "leech_seed",
-            "nightmare",
-            "salt_cure",
-            "steely_spirit",
-            "charge",
-            "tailwind",
-            "power_trick",
-        ):
+        for key in ("leech_seed", "nightmare", "salt_cure", "steely_spirit"):
+            button = self._new_modifier_button(key)
+            button.clicked.connect(
+                lambda checked, selected_side=side, selected_key=key:
+                self._modifier_side_toggle_clicked(
+                    selected_side,
+                    selected_key,
+                    checked,
+                )
+            )
+            self._modifier_side_buttons[side][key] = button
+            column.addWidget(button)
+
+        for key in ("charge", "tailwind", "power_trick"):
             button = self._new_modifier_button(key)
             button.clicked.connect(
                 lambda checked, selected_side=side, selected_key=key:
@@ -863,6 +901,30 @@ class DamageCalculatorWindow(QWidget):
             button.blockSignals(False)
         self._refresh_results()
 
+    def _modifier_rivalry_clicked(self, side: int, value: int) -> None:
+        if side not in (0, 1):
+            return
+        current = int(self.modifier_state["sides"][side].get("rivalry", 0) or 0)
+        selected = 0 if current == value else int(value)
+        self.modifier_state["sides"][side]["rivalry"] = selected
+        for option, button in self._modifier_rivalry_buttons[side].items():
+            button.blockSignals(True)
+            button.setChecked(option == selected)
+            button.blockSignals(False)
+        self._refresh_results()
+
+    def _modifier_field_commander_clicked(self, side: int, count: int) -> None:
+        if side not in (0, 1):
+            return
+        current = int(self.modifier_state["sides"][side].get("field_commander", 0) or 0)
+        selected = 0 if current == count else int(count)
+        self.modifier_state["sides"][side]["field_commander"] = selected
+        for option, button in self._modifier_field_commander_buttons[side].items():
+            button.blockSignals(True)
+            button.setChecked(option == selected)
+            button.blockSignals(False)
+        self._refresh_results()
+
     def _refresh_modifier_labels(self) -> None:
         if not hasattr(self, "modifier_heading"):
             return
@@ -880,6 +942,24 @@ class DamageCalculatorWindow(QWidget):
         for side_buttons in self._modifier_stockpile_buttons:
             for count, button in side_buttons.items():
                 button.setText(str(count))
+        for side_buttons in self._modifier_rivalry_buttons:
+            for value, button in side_buttons.items():
+                button.setText("+25%" if value > 0 else "−25%")
+        for side_buttons in self._modifier_field_commander_buttons:
+            for count, button in side_buttons.items():
+                button.setText(str(count))
+        for side, side_buttons in enumerate(self._modifier_rivalry_buttons):
+            selected = int(self.modifier_state["sides"][side].get("rivalry", 0) or 0)
+            for value, button in side_buttons.items():
+                button.blockSignals(True)
+                button.setChecked(value == selected)
+                button.blockSignals(False)
+        for side, side_buttons in enumerate(self._modifier_field_commander_buttons):
+            selected = int(self.modifier_state["sides"][side].get("field_commander", 0) or 0)
+            for count, button in side_buttons.items():
+                button.blockSignals(True)
+                button.setChecked(count == selected)
+                button.blockSignals(False)
 
     def _pokemon_search_placeholder(self) -> str:
         return "Pokémon suchen …" if self.language == "de" else "Search Pokémon …"
@@ -1192,8 +1272,50 @@ class DamageCalculatorWindow(QWidget):
                 )
             except (TypeError, ValueError):
                 state["stockpile_count"] = 0
+            try:
+                state["rivalry"] = max(-1, min(1, int(state.get("rivalry", 0))))
+            except (TypeError, ValueError):
+                state["rivalry"] = 0
+            try:
+                state["field_commander"] = max(
+                    0,
+                    min(5, int(state.get("field_commander", state.get("supreme_overlord", 0)))),
+                )
+            except (TypeError, ValueError):
+                state["field_commander"] = 0
+            state["analytic"] = bool(state.get("analytic"))
             active_editor = self._active_editor(side)
             if active_editor is not None:
+                ability_id = str(active_editor.ability_id or "").casefold() or None
+                state["ability"] = ability_id
+                state["item_data"] = self.data.items_by_name.get(
+                    str(active_editor.item_id or "")
+                )
+                # These controls belong to the selected Pokémon's ability,
+                # not to the global field modifier panel.  Reset the legacy
+                # side values unless the matching ability is currently
+                # selected so switching Pokémon also switches the mechanic
+                # state cleanly.
+                state["rivalry"] = (
+                    max(-1, min(1, int(getattr(active_editor, "rivalry_modifier", 0))))
+                    if ability_id == "rivalry"
+                    else 0
+                )
+                state["analytic"] = (
+                    bool(getattr(active_editor, "analytic_active", False))
+                    if ability_id == "analytic"
+                    else False
+                )
+                state["field_commander"] = (
+                    max(0, min(5, int(getattr(active_editor, "field_commander_stacks", 1))))
+                    if ability_id == "supreme-overlord"
+                    else 0
+                )
+                state["protean_type"] = (
+                    str(getattr(active_editor, "protean_type", "") or "").casefold()
+                    if ability_id in {"protean", "libero"}
+                    else None
+                )
                 state["fainted_allies"] = max(
                     0,
                     min(100, int(getattr(active_editor, "fainted_allies", 0))),
@@ -1222,6 +1344,26 @@ class DamageCalculatorWindow(QWidget):
             "attacker_side": side_state(attacker_side),
             "defender_side": side_state(defender_side),
         }
+
+    def _field_modifiers_for_move(
+        self,
+        attacker_side: int,
+        defender_side: int,
+        slot: int,
+        move: Mapping[str, Any] | None,
+    ) -> dict[str, Any]:
+        """Return side modifiers plus per-slot move choices."""
+        field = self._field_modifiers_for_sides(attacker_side, defender_side)
+        if (
+            move is not None
+            and str(move.get("api_name") or "").casefold() == "aurawheel"
+            and attacker_side in (0, 1)
+            and slot in range(4)
+        ):
+            side_state = dict(field.get("attacker_side") or {})
+            side_state["aura_wheel_type"] = self.result_aura_wheel_types[attacker_side][slot]
+            field["attacker_side"] = side_state
+        return field
 
     @staticmethod
     def _freeze_cache_value(value: Any) -> Any:
@@ -1594,7 +1736,7 @@ class DamageCalculatorWindow(QWidget):
                 "rough-skin": "Rauhaut",
                 "iron-barbs": "Eisenstachel",
                 "rocky-helmet": "Beulenhelm",
-                "charge": "Ladevorgang: Elektro-Schaden ×2",
+                "charge": "Ladevorgang / Dynamo: Elektro-Schaden ×2",
                 "charge_spd": "Ladevorgang: Spezialverteidigung +1",
                 "tailwind": "Rückenwind: Initiative ×2",
                 "power_trick": "Krafttrick: Angriff/Verteidigung vertauscht",
@@ -1604,6 +1746,10 @@ class DamageCalculatorWindow(QWidget):
                 "light_screen": "Lichtschild",
                 "aurora_veil": "Auroraschleier",
                 "friend_guard": "Freundeshut",
+                "rivalry": "Rivalität",
+                "analytic": "Analyse",
+                "field_commander": "Feldherr",
+                "parental_bond": "Familienbande (zweiter Treffer)",
                 "protect": "Schutzschild blockiert den Angriff",
                 "protect_bypassed": "Schutzschild umgangen",
                 "protect_quarter": "Schutzschild: ¼-Schaden",
@@ -1638,7 +1784,7 @@ class DamageCalculatorWindow(QWidget):
                 "rough-skin": "Rough Skin",
                 "iron-barbs": "Iron Barbs",
                 "rocky-helmet": "Rocky Helmet",
-                "charge": "Charge: Electric damage ×2",
+                "charge": "Charge / Electromorphosis: Electric damage ×2",
                 "charge_spd": "Charge: Special Defense +1",
                 "tailwind": "Tailwind: Speed ×2",
                 "power_trick": "Power Trick: Attack/Defense swapped",
@@ -1648,6 +1794,10 @@ class DamageCalculatorWindow(QWidget):
                 "light_screen": "Light Screen",
                 "aurora_veil": "Aurora Veil",
                 "friend_guard": "Friend Guard",
+                "rivalry": "Rivalry",
+                "analytic": "Analytic",
+                "field_commander": "Supreme Overlord",
+                "parental_bond": "Parental Bond (second hit)",
                 "protect": "Protect blocks the attack",
                 "protect_bypassed": "Protect bypassed",
                 "protect_quarter": "Protect: ¼ damage",
@@ -1669,6 +1819,40 @@ class DamageCalculatorWindow(QWidget):
         direct = labels[self.language].get(effect_key)
         if direct:
             return direct
+        prefix, _, identifier = effect_key.partition(":")
+        if prefix == "fling_item" and identifier:
+            item = self.data.items_by_name.get(identifier)
+            item_name = self.data.localized(item, identifier, self.language) if item else identifier
+            return (
+                f"Schleuder: {item_name} (Item wird verbraucht)"
+                if self.language == "de"
+                else f"Fling: {item_name} (item consumed)"
+            )
+        if prefix == "fling_effect" and identifier:
+            effect_labels = {
+                "de": {
+                    "berry-effect": "Schleuder-Effekt: Ziel aktiviert die Beere",
+                    "badly-poison": "Schleuder-Effekt: starke Vergiftung",
+                    "burn": "Schleuder-Effekt: Verbrennung",
+                    "flinch": "Schleuder-Effekt: Zurückschrecken",
+                    "herb-effect": "Schleuder-Effekt: Ziel aktiviert das Kraut",
+                    "paralyze": "Schleuder-Effekt: Paralyse",
+                    "poison": "Schleuder-Effekt: Vergiftung",
+                },
+                "en": {
+                    "berry-effect": "Fling effect: target activates the berry",
+                    "badly-poison": "Fling effect: badly poisons the target",
+                    "burn": "Fling effect: burns the target",
+                    "flinch": "Fling effect: may flinch the target",
+                    "herb-effect": "Fling effect: target activates the herb",
+                    "paralyze": "Fling effect: paralyzes the target",
+                    "poison": "Fling effect: poisons the target",
+                },
+            }
+            return effect_labels[self.language].get(
+                identifier,
+                f"Schleuder-Effekt: {identifier}",
+            )
         item = self.data.items_by_name.get(effect_key)
         if item:
             name = self.data.localized(item, effect_key, self.language)
@@ -1834,6 +2018,45 @@ class DamageCalculatorWindow(QWidget):
             editor.crit_counts[slot] = count_input.value()
         self._refresh_results()
 
+    def _result_aura_wheel_type_clicked(
+        self,
+        side: int,
+        slot: int,
+        move_type: str,
+    ) -> None:
+        if side not in (0, 1) or slot not in range(4):
+            return
+        if move_type not in {"electric", "dark"}:
+            return
+        editor = self.editors[side]
+        if editor is None or str((editor.selected_move(slot) or {}).get("api_name") or "").casefold() != "aurawheel":
+            return
+        self.result_aura_wheel_types[side][slot] = move_type
+        for option, button in self.result_aura_wheel_buttons[side][slot].items():
+            button.blockSignals(True)
+            button.setChecked(option == move_type)
+            button.blockSignals(False)
+        self._refresh_results()
+
+    def _set_aura_wheel_buttons_visible(
+        self,
+        side: int,
+        slot: int,
+        visible: bool,
+    ) -> None:
+        buttons = self.result_aura_wheel_buttons[side][slot]
+        labels = {
+            "electric": "Elektro" if self.language == "de" else "Electric",
+            "dark": "Unlicht" if self.language == "de" else "Dark",
+        }
+        selected = self.result_aura_wheel_types[side][slot]
+        for option, button in buttons.items():
+            button.setText(labels[option])
+            button.blockSignals(True)
+            button.setChecked(option == selected)
+            button.blockSignals(False)
+            button.setVisible(visible)
+
     def _result_hit_count_changed(self, side: int, slot: int, value: int) -> None:
         if side not in (0, 1) or slot not in range(4):
             return
@@ -1953,6 +2176,10 @@ class DamageCalculatorWindow(QWidget):
             "critical": "Volltreffer" if self.language == "de" else "Critical hit",
             "special_move": "Spezialbonus" if self.language == "de" else "Special bonus",
             "steely_spirit": self._modifier_label("steely_spirit"),
+            "rivalry": self._modifier_label("rivalry"),
+            "analytic": self._modifier_label("analytic"),
+            "field_commander": self._modifier_label("field_commander"),
+            "parental_bond": "Familienbande" if self.language == "de" else "Parental Bond",
             "fairy_aura": self._modifier_label("fairy_aura"),
             "dark_aura": self._modifier_label("dark_aura"),
             "weather_power": "Wetterbonus" if self.language == "de" else "Weather power",
@@ -2061,7 +2288,12 @@ class DamageCalculatorWindow(QWidget):
             self._damage_detail_rolls_expanded = False
             detail_panel.hide()
             return
-        field_modifiers = self._field_modifiers_for_sides(side, 1 - side)
+        field_modifiers = self._field_modifiers_for_move(
+            side,
+            1 - side,
+            slot,
+            move,
+        )
         selected_hit_count = self._result_hit_count_parameter(side, slot, move)
         critical_hit, critical_hit_count = self._result_crit_parameters(side, slot, move)
         damage_result = self._damage_result_for(
@@ -2181,7 +2413,10 @@ class DamageCalculatorWindow(QWidget):
             effect_labels = []
             for effect in considered_effects:
                 label = self._ko_effect_label(effect)
-                if effect == "dynamic_power" and damage_result.dynamic_power_range:
+                if (
+                    effect == "dynamic_power"
+                    or effect.startswith("fling_item:")
+                ) and damage_result.dynamic_power_range:
                     power_minimum, power_maximum = damage_result.dynamic_power_range
                     power_text = (
                         str(power_minimum)
@@ -2247,6 +2482,7 @@ class DamageCalculatorWindow(QWidget):
                 self.result_stack_labels[active_index][slot].hide()
                 self.result_crit_count_inputs[active_index][slot].hide()
                 self.result_crit_buttons[active_index][slot].hide()
+                self._set_aura_wheel_buttons_visible(active_index, slot, False)
             return
         for slot, (move_name, effectiveness_label, percent_label) in enumerate(self.result_rows[active_index]):
             row_frame = self.result_row_frames[active_index][slot]
@@ -2261,16 +2497,23 @@ class DamageCalculatorWindow(QWidget):
                 self.result_stack_labels[active_index][slot].hide()
                 self.result_crit_count_inputs[active_index][slot].hide()
                 self.result_crit_buttons[active_index][slot].hide()
+                self._set_aura_wheel_buttons_visible(active_index, slot, False)
                 continue
             move_id = str(move.get("api_name") or "")
             if self.result_move_ids[active_index][slot] != move_id:
                 self.result_move_ids[active_index][slot] = move_id
                 self.result_crit_active[active_index][slot] = False
                 self.result_crit_counts[active_index][slot] = 0
+                self.result_aura_wheel_types[active_index][slot] = "electric"
                 attacker.crit_active[slot] = False
                 attacker.crit_counts[slot] = 0
             display_move = self.data.localized(move, str(move.get("api_name")), self.language)
-            field_modifiers = self._field_modifiers_for_sides(active_index, 1 - active_index)
+            field_modifiers = self._field_modifiers_for_move(
+                active_index,
+                1 - active_index,
+                slot,
+                move,
+            )
             hit_range = multi_hit_count_range(
                 move,
                 attacker.ability_id,
@@ -2282,6 +2525,11 @@ class DamageCalculatorWindow(QWidget):
             stack_label = self.result_stack_labels[active_index][slot]
             crit_button = self.result_crit_buttons[active_index][slot]
             crit_count = self.result_crit_count_inputs[active_index][slot]
+            self._set_aura_wheel_buttons_visible(
+                active_index,
+                slot,
+                move_id == "aurawheel",
+            )
             counter_range = dynamic_power_counter_range(move)
             stack_label.setText(DAMAGE_UI_TEXT[self.language]["stacks"])
             stack_label.setVisible(counter_range is not None)
@@ -2422,6 +2670,9 @@ class DamageCalculatorWindow(QWidget):
                 attacker_item=attacker.item_id,
                 defender_item=defender.item_id,
                 field_modifiers=field_modifiers,
+                defender_at_full_hp=(
+                    defender.current_hp_value() >= defender.calculated_stats().get("hp", 0)
+                ),
             )
             move_name.setText(display_move)
             effectiveness_label.setText(self._format_effectiveness(effectiveness))
@@ -2547,6 +2798,9 @@ class DamageCalculatorWindow(QWidget):
             QPushButton#critButton {{ color: {colors['muted']}; background: rgba(128, 128, 128, 26); border: 1px solid {colors['muted']}; border-radius: 6px; padding: 1px 4px; font-size: 10px; font-weight: bold; }}
             QPushButton#critButton:hover {{ color: {ORANGE}; border-color: {ORANGE}; }}
             QPushButton#critButton:checked {{ color: {ORANGE}; background: rgba(242, 140, 40, 26); border: 1px solid {ORANGE}; }}
+            QPushButton#auraWheelButton {{ color: {colors['muted']}; background: rgba(128, 128, 128, 26); border: 1px solid {colors['muted']}; border-radius: 6px; padding: 1px 3px; font-size: 9px; font-weight: bold; }}
+            QPushButton#auraWheelButton:hover {{ color: {ORANGE}; border-color: {ORANGE}; }}
+            QPushButton#auraWheelButton:checked {{ color: {ORANGE}; background: rgba(242, 140, 40, 26); border: 1px solid {ORANGE}; }}
             QSpinBox#critCount {{ color: {colors['muted']}; background: rgba(128, 128, 128, 26); border: 1px solid {colors['muted']}; border-radius: 6px; padding: 0 1px; min-height: 20px; font-size: 10px; font-weight: bold; }}
             QSpinBox#critCount:focus {{ color: {ORANGE}; border-color: {ORANGE}; }}
             QLabel#effectivenessLabel {{ background: transparent; color: {colors['muted']}; font-size: 11px; font-weight: bold; }}
@@ -2601,6 +2855,11 @@ class DamageCalculatorWindow(QWidget):
             QPushButton#sideTab:checked {{ color: {ORANGE}; background: {colors['surface']}; border: 2px solid {ORANGE}; font-weight: bold; }}
             QPushButton#abilityButton {{ color: {colors['text']}; background: {colors['surface_alt']}; border: 1px solid {colors['border']}; border-radius: 7px; padding: 4px 7px; }}
             QPushButton#abilityButton:checked {{ color: {ORANGE}; background: {colors['surface_alt']}; border: 2px solid {ORANGE}; }}
+            QLabel#abilityModifierLabel {{ color: {colors['muted']}; font-size: 10px; font-weight: bold; }}
+            QComboBox#abilityModifierCombo {{ color: {colors['text']}; background: {colors['surface_alt']}; border: 1px solid {colors['border']}; border-radius: 6px; padding: 1px 19px 1px 5px; min-height: 20px; font-size: 10px; font-weight: bold; }}
+            QComboBox#abilityModifierCombo:focus {{ border-color: {ORANGE}; }}
+            QPushButton#abilityModifierButton {{ color: {colors['muted']}; background: rgba(128, 128, 128, 26); border: 1px solid {colors['muted']}; border-radius: 6px; padding: 1px 6px; min-height: 20px; font-size: 10px; font-weight: bold; }}
+            QPushButton#abilityModifierButton:checked {{ color: {ORANGE}; background: rgba(242, 140, 40, 26); border-color: {ORANGE}; }}
             QLabel#abilityDescription {{ color: {colors['text']}; background: {colors['surface_alt']}; border: 1px solid {ORANGE}; border-radius: 7px; padding: 6px 8px; }}
             QPushButton#formLink {{ color: {ORANGE}; background: transparent; border: none; padding: 0 2px; text-decoration: underline; }}
             QPushButton#formLink:hover {{ color: {ORANGE_HOVER}; }}

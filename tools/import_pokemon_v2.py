@@ -590,7 +590,20 @@ def get_abilities(
         key=lambda item: item["slot"],
     ):
         ability_resource = entry["ability"]
-        ability_data = get_json(ability_resource["url"])
+
+        try:
+            ability_data = get_json(ability_resource["url"])
+        except requests.exceptions.HTTPError as error:
+            if error.response is None or error.response.status_code != 404:
+                raise
+
+            print(
+                f"  Warning: Missing ability data for "
+                f"{pokemon_data['name']}: "
+                f"{ability_resource['name']}"
+            )
+            ability_data = {"names": []}
+
         api_name = ability_resource["name"]
 
         name_en = (

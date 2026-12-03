@@ -66,6 +66,17 @@ SCREEN_BYPASS_ABILITIES = {"infiltrator"}
 # is intentionally separate from moves that bypass Protect completely.
 PROTECTION_QUARTER_DAMAGE_ABILITIES = {"unseen-fist", "piercing-drill"}
 SWITCH_OUT_POWER_MOVES = {"pursuit"}
+MOLD_BREAKER_ABILITIES = {"mold-breaker", "teravolt", "turboblaze"}
+TARGET_STAT_STAGE_IGNORING_MOVES = {"darkestlariat", "sacredsword"}
+ABSORBING_ABILITIES = {
+    "earth-eater": "ground",
+    "volt-absorb": "electric",
+    "lightning-rod": "electric",
+    "motor-drive": "electric",
+    "water-absorb": "water",
+    "storm-drain": "water",
+    "sap-sipper": "grass",
+}
 
 # These are the HP-dependent callbacks that can be evaluated from the two
 # current-HP values exposed by the calculator.  The remaining callbacks in
@@ -154,6 +165,42 @@ CONTACT_SUPPRESSING_ABILITIES = {"long-reach"}
 CONTACT_SUPPRESSING_ITEMS = {"protective-pads"}
 RECOIL_BLOCKING_ABILITIES = {"rock-head"}
 LIFE_ORB_ITEM = "life-orb"
+FOCUS_SASH_ITEM = "focus-sash"
+
+# These moves either carry regular recoil metadata or inflict crash damage
+# when they miss.  Champions uses the same Reckless/Achtlos power boost for
+# all of them, even though the imported move records only expose recoil for
+# Risikotackle.
+RECKLESS_RECOIL_MOVES = {"doubleedge", "highjumpkick", "axekick"}
+
+# Knock Off's 1.5x power clause applies only when the held item can actually
+# be removed.  The item data intentionally keeps the general item catalogue
+# separate from move callbacks, so the species-specific exceptions are kept
+# here as a small, explicit rules table.
+KNOCK_OFF_PLATE_ITEMS = {
+    "flame-plate", "splash-plate", "zap-plate", "meadow-plate",
+    "icicle-plate", "fist-plate", "toxic-plate", "earth-plate",
+    "sky-plate", "mind-plate", "insect-plate", "stone-plate",
+    "spooky-plate", "draco-plate", "dread-plate", "iron-plate",
+    "pixie-plate",
+}
+KNOCK_OFF_DRIVE_ITEMS = {
+    "douse-drive", "shock-drive", "burn-drive", "chill-drive",
+}
+KNOCK_OFF_MEMORY_ITEMS = {
+    "fighting-memory", "flying-memory", "poison-memory", "ground-memory",
+    "rock-memory", "bug-memory", "ghost-memory", "steel-memory",
+    "fire-memory", "water-memory", "grass-memory", "electric-memory",
+    "psychic-memory", "ice-memory", "dragon-memory", "dark-memory",
+    "fairy-memory",
+}
+KNOCK_OFF_OGERPON_MASKS = {
+    "wellspring-mask", "hearthflame-mask", "cornerstone-mask", "teal-mask",
+}
+KNOCK_OFF_ALWAYS_PROTECTED_ITEMS = {
+    "blue-orb", "red-orb", "adamant-orb", "lustrous-orb", "griseous-orb",
+    "griseous-core", "rusted-sword", "rusted-shield",
+}
 
 # Self-HP loss that is encoded in the move description rather than in the
 # regular ``recoil`` field.  These moves are successful attacks, but consume
@@ -170,6 +217,7 @@ TYPE_CHANGING_ABILITIES = {
     "pixilate": ("fairy", 1.3),
     "refrigerate": ("ice", 1.3),
     "galvanize": ("electric", 1.2),
+    "dragonize": ("dragon", 1.2),
 }
 
 # These effects need state that is not part of the current UI. The abilities
@@ -177,7 +225,7 @@ TYPE_CHANGING_ABILITIES = {
 # in this calculation version.
 CONDITIONAL_ABILITIES = {
     "chlorophyll", "swift-swim", "sand-rush", "slush-rush", "unburden",
-    "guts", "marvel-scale", "quick-feet", "toxic-boost", "flare-boost",
+    "quick-feet", "toxic-boost", "flare-boost",
     "moxie", "beast-boost", "soul-heart", "defiant", "competitive", "weak-armor",
     "steam-engine", "anger-shell", "berserk", "defeatist", "slow-start",
 }
@@ -192,6 +240,63 @@ TARGET_DEFENSE_AS_SPECIAL_DEFENSE_MOVES = {
     "psystrike",
     "secretsword",
 }
+
+
+def _effective_defender_ability(
+    attacker_ability: str | None,
+    defender_ability: str | None,
+) -> str | None:
+    """Return the target ability that remains active for this attack.
+
+    Champions follows the normal Mold Breaker family rule: the attacker's
+    ability suppresses a defensive ability for the duration of this move.
+    The UI still keeps the selected ability, but the calculation must not let
+    it block or modify the current attack.
+    """
+    if attacker_ability in MOLD_BREAKER_ABILITIES:
+        return None
+    return defender_ability
+
+
+def _move_is_contact(
+    move: Mapping[str, Any],
+    category: str | None = None,
+) -> bool:
+    """Return whether the selected move makes physical contact."""
+    if "contact" in _move_properties(move):
+        return True
+    return (
+        str(move.get("api_name") or "").casefold() == "shellsidearm"
+        and str(category or "").casefold() == "physical"
+    )
+
+
+def _parental_bond_applies(
+    move: Mapping[str, Any],
+    attacker_ability: str | None,
+) -> bool:
+    """Return whether Family Bond creates its additional hit for a move."""
+    if attacker_ability != "parental-bond":
+        return False
+    category = str(move.get("category") or "status").casefold()
+    if category not in {"physical", "special"}:
+        return False
+    effects = _move_effects(move)
+    properties = _move_properties(move)
+    return not bool(
+        move.get("is_spread_move")
+        or effects.get("multi_hit")
+        or effects.get("one_hit_ko")
+        or effects.get("self_destruct")
+        or "noparentalbond" in properties
+    )
+
+
+def _weather_is_suppressed(
+    attacker_ability: str | None,
+    defender_ability: str | None,
+) -> bool:
+    return attacker_ability == "cloud-nine" or defender_ability == "cloud-nine"
 
 
 def _calculation_ability(ability_id: str | None) -> str | None:
@@ -227,6 +332,58 @@ def _field_side(field_modifiers: Mapping[str, Any] | None, key: str) -> Mapping[
         return {}
     value = field_modifiers.get(key)
     return value if isinstance(value, Mapping) else {}
+
+
+def _side_item_record(
+    side: Mapping[str, Any] | None,
+    item_id: str | None,
+) -> Mapping[str, Any] | None:
+    """Return the selected item's shared data record for side-specific rules."""
+    if not isinstance(side, Mapping) or not item_id:
+        return None
+    record = side.get("item_data")
+    if not isinstance(record, Mapping):
+        return None
+    record_id = str(record.get("api_name") or "").casefold()
+    selected_id = str(item_id).casefold()
+    return record if not record_id or record_id == selected_id else None
+
+
+def _fling_power(
+    item_id: str | None,
+    attacker_side: Mapping[str, Any] | None,
+) -> int | None:
+    """Resolve Schleuder's power from the imported item data.
+
+    The calculator deliberately does not contain a second item-power table.
+    The UI passes the selected record from ``data/items.json`` in the attacker
+    side state.  A scalar ``fling_power`` fallback is kept for pure callers
+    and tests that provide the same imported value without the full record.
+    """
+    if not item_id or str(item_id).casefold() in {"none", "null"}:
+        return None
+    record = _side_item_record(attacker_side, item_id)
+    raw_power = record.get("fling_power") if record is not None else None
+    if raw_power is None and isinstance(attacker_side, Mapping):
+        raw_power = attacker_side.get("fling_power")
+    try:
+        power = int(raw_power)
+    except (TypeError, ValueError):
+        return None
+    return power if power > 0 else None
+
+
+def _fling_is_available(
+    item_id: str | None,
+    attacker_side: Mapping[str, Any] | None,
+    attacker_ability: str | None = None,
+) -> bool:
+    """Return whether Schleuder can use the currently held item."""
+    side = attacker_side if isinstance(attacker_side, Mapping) else {}
+    ability = str(attacker_ability or side.get("ability") or "").casefold()
+    if ability == "klutz" or side.get("embargo"):
+        return False
+    return _fling_power(item_id, side) is not None
 
 
 def _is_grounded(
@@ -293,6 +450,8 @@ def _resolve_move_type(
     terrain: str | None,
     weather_for_attacker: str | None,
     attacker_grounded: bool,
+    attacker_form: Mapping[str, Any] | None = None,
+    attacker_side: Mapping[str, Any] | None = None,
 ) -> tuple[str, float]:
     """Resolve a move's effective type and type-changing ability boost."""
     move_name = str(move.get("api_name") or "").casefold()
@@ -300,7 +459,19 @@ def _resolve_move_type(
         move,
         ability_id,
     )
-    if move_name == "naturepower":
+    form_name = str((attacker_form or {}).get("api_name") or "").casefold()
+    side = attacker_side if isinstance(attacker_side, Mapping) else {}
+    if move_name == "ragingbull":
+        raging_bull_types = {
+            "tauros-paldea-combat-breed": "fighting",
+            "tauros-paldea-blaze-breed": "fire",
+            "tauros-paldea-aqua-breed": "water",
+        }
+        move_type = raging_bull_types.get(form_name, "normal")
+    elif move_name == "aurawheel":
+        selected_type = str(side.get("aura_wheel_type") or "electric").casefold()
+        move_type = selected_type if selected_type in {"electric", "dark"} else "electric"
+    elif move_name == "naturepower":
         move_type = NATURE_POWER_MOVES.get(
             terrain,
             NATURE_POWER_MOVES[None],
@@ -418,6 +589,20 @@ def _side_int(side: Mapping[str, Any], *keys: str, default: int = 0) -> int:
     return int(default)
 
 
+def _rivalry_multiplier(side: Mapping[str, Any]) -> float:
+    """Resolve the explicit Rivalry state from the modifier panel."""
+    value = side.get("rivalry")
+    try:
+        value = int(value)
+    except (TypeError, ValueError):
+        return 1.0
+    if value > 0:
+        return 1.25
+    if value < 0:
+        return 0.75
+    return 1.0
+
+
 def _status_is_active(status: Any) -> bool:
     if status is None or status is False:
         return False
@@ -440,6 +625,92 @@ def _status_is_burned(status: Any) -> bool:
 
 def _status_is_nonvolatile(status: Any) -> bool:
     return _status_is_active(status)
+
+
+def _compact_identifier(value: Any) -> str:
+    """Return an item/form identifier in the spelling used by callbacks."""
+    return "".join(character for character in str(value or "").casefold() if character.isalnum())
+
+
+def _is_mega_stone_identifier(item_id: str) -> bool:
+    """Recognise the local mega-stone ids without importing the UI data layer."""
+    normalized = str(item_id or "").casefold()
+    # Every mega stone in the shared catalogue contains ``ite``. Evolite is
+    # the only regular item with the same substring and is explicitly
+    # excluded.
+    return normalized != "eviolite" and "ite" in normalized
+
+
+def _item_can_be_removed(
+    item_id: str | None,
+    defender_form: Mapping[str, Any] | None = None,
+) -> bool:
+    """Return whether Knock Off can remove the selected item.
+
+    The normal case is removable.  The exceptions mirror the Champions
+    callback data: Mega Stones, species-locked form items, Plates/Drives/
+    Memories, Ogerpon's masks and active Booster Energy are protected only
+    when held by the corresponding species.
+    """
+    normalized_item = str(item_id or "").casefold().strip()
+    if normalized_item in {"", "none", "null"}:
+        return False
+
+    form = defender_form if isinstance(defender_form, Mapping) else {}
+    form_id = _compact_identifier(form.get("api_name"))
+
+    if _is_mega_stone_identifier(normalized_item):
+        if "mega" in form_id:
+            return False
+        # Base forms can also hold their compatible stone before Mega
+        # Evolution.  All catalogue ids start with the base species id.
+        return normalized_item.replace("-", "").startswith(form_id) if form_id else True
+
+    if normalized_item in KNOCK_OFF_PLATE_ITEMS and form_id.startswith("arceus"):
+        return False
+    if normalized_item in KNOCK_OFF_DRIVE_ITEMS and form_id.startswith("genesect"):
+        return False
+    if normalized_item in KNOCK_OFF_MEMORY_ITEMS and form_id.startswith("silvally"):
+        return False
+    if normalized_item in KNOCK_OFF_OGERPON_MASKS and form_id.startswith("ogerpon"):
+        return False
+
+    protected_species = {
+        "blue-orb": "kyogre",
+        "red-orb": "groudon",
+        "adamant-orb": "dialga",
+        "lustrous-orb": "palkia",
+        "griseous-orb": "giratina",
+        "griseous-core": "giratina",
+        "rusted-sword": "zacian",
+        "rusted-shield": "zamazenta",
+    }
+    required_species = protected_species.get(normalized_item)
+    if required_species and form_id.startswith(required_species):
+        return False
+
+    if normalized_item == "booster-energy":
+        ability_ids = {
+            str(ability.get("api_name") or "").casefold()
+            for ability in (form.get("abilities") or [])
+            if isinstance(ability, Mapping)
+        }
+        paradox_exceptions = {"gougingfire", "ragingbolt", "ironboulder", "ironcrown"}
+        if (
+            form_id not in paradox_exceptions
+            and {"protosynthesis", "quark-drive"} & ability_ids
+        ):
+            return False
+
+    return True
+
+
+def _knock_off_power_multiplier(
+    defender_item: str | None,
+    defender_form: Mapping[str, Any] | None,
+) -> float:
+    """Return Knock Off's power multiplier for the current target state."""
+    return 1.5 if _item_can_be_removed(defender_item, defender_form) else 1.0
 
 
 def _switch_out_power_multiplier(
@@ -476,6 +747,8 @@ def _defender_ability_blocks_move(
         return True
     if ability_id == "dry-skin" and move_type == "water":
         return True
+    if ABSORBING_ABILITIES.get(ability_id) == move_type:
+        return True
     if ability_id == "soundproof" and "sound" in properties:
         return True
     if ability_id == "bulletproof" and properties & {"bullet", "ball", "bomb"}:
@@ -493,6 +766,7 @@ def _protection_damage_multiplier(
     move: Mapping[str, Any],
     attacker_ability: str | None,
     defender_side: Mapping[str, Any],
+    category: str | None = None,
 ) -> float:
     """Return damage through the selected Protect effect.
 
@@ -506,7 +780,10 @@ def _protection_damage_multiplier(
     if _move_bypasses_protection(move):
         return 1.0
     properties = _move_properties(move)
-    if "contact" in properties and attacker_ability in PROTECTION_QUARTER_DAMAGE_ABILITIES:
+    if (
+        _move_is_contact(move, category)
+        and attacker_ability in PROTECTION_QUARTER_DAMAGE_ABILITIES
+    ):
         return 0.25
     return 0.0
 
@@ -626,6 +903,34 @@ def _damage_stat_keys(
         defense_key = "def"
 
     return attack_key, defense_key
+
+
+def _shell_sidearm_category(
+    attacker_stats: Mapping[str, int],
+    defender_stats: Mapping[str, int],
+    attacker_stat_stages: Mapping[str, int] | None,
+    defender_stat_stages: Mapping[str, int] | None,
+) -> str | None:
+    """Resolve Shell Side Arm's category from the two unmodified damage bases.
+
+    Showdown compares the physical and special base-damage values using the
+    user's Attack/Sp. Atk and the target's Defense/Sp. Def. Only stat stages
+    participate in this choice; abilities, held items, burn, screens and
+    other damage modifiers do not. An exact tie is intentionally returned as
+    ``None`` so the caller can preserve the move's 50/50 category choice.
+    """
+    attack = _battle_stat(attacker_stats, "atk", attacker_stat_stages)
+    special_attack = _battle_stat(attacker_stats, "spa", attacker_stat_stages)
+    defense = _battle_stat(defender_stats, "def", defender_stat_stages)
+    special_defense = _battle_stat(defender_stats, "spd", defender_stat_stages)
+    constant = (2 * LEVEL / 5 + 2) * 90 / 50
+    physical_value = constant * attack / max(1, defense)
+    special_value = constant * special_attack / max(1, special_defense)
+    if physical_value > special_value:
+        return "physical"
+    if special_value > physical_value:
+        return "special"
+    return None
 
 
 def _power_trick_stat_key(stat_key: str, active: bool) -> str:
@@ -773,6 +1078,15 @@ def _dynamic_move_power(
     attacker_hp = _current_hp(attacker_current_hp, attacker_max_hp)
     defender_hp = _current_hp(defender_current_hp, defender_max_hp)
 
+    if move_name == "fling":
+        if not _fling_is_available(
+            attacker_item,
+            attacker_side,
+            attacker_side.get("ability"),
+        ):
+            return None
+        return _fling_power(attacker_item, attacker_side)
+
     if move_name == "beatup":
         party_base_attacks = attacker_side.get("party_base_attacks")
         base_attack = None
@@ -851,8 +1165,10 @@ def _dynamic_move_power(
     if move_name in {"revenge", "avalanche"} and _side_bool(attacker_side, "was_hit_this_turn", "attacker_was_hit"):
         return int(base_power or 0) * 2
     if move_name == "knockoff":
-        held_item = defender_item not in {None, "", "none"}
-        return int(base_power or 0) * (1.5 if held_item else 1.0)
+        return int(base_power or 0) * _knock_off_power_multiplier(
+            defender_item,
+            defender_form,
+        )
     if move_name == "acrobatics":
         held_item = attacker_item not in {None, "", "none"}
         return int(base_power or 0) * (1.0 if held_item else 2.0)
@@ -1117,13 +1433,17 @@ def type_effectiveness(
     move_type: str,
     defender_types: list[str] | tuple[str, ...],
     *,
+    attacker_ability: str | None = None,
     defender_ability: str | None = None,
     defender_item: str | None = None,
     gravity: bool = False,
     move_properties: set[str] | None = None,
+    move_name: str | None = None,
     defender_at_full_hp: bool = True,
 ) -> float:
     """Return the combined type multiplier for a move against a Pokémon."""
+    move_type = str(move_type or "normal").casefold()
+    normalized_move_name = str(move_name or "").casefold()
     chart = TYPE_EFFECTIVENESS.get(move_type, {})
     if move_type == "ground" and not gravity:
         if defender_ability in {"levitate", "eelevate"} or defender_item in AIR_BALLOON_ITEMS:
@@ -1137,12 +1457,29 @@ def type_effectiveness(
         return 0.0
     if defender_ability == "dry-skin" and move_type == "water":
         return 0.0
+    absorbed_type = ABSORBING_ABILITIES.get(defender_ability)
+    if absorbed_type == move_type:
+        return 0.0
     result = 1.0
     for defending_type in defender_types:
-        if move_type == "ground" and gravity and defending_type == "flying":
+        normalized_defending_type = str(defending_type).casefold()
+        if (
+            attacker_ability == "scrappy"
+            and move_type in {"normal", "fighting"}
+            and normalized_defending_type == "ghost"
+        ):
+            # Scrappy removes only the Ghost immunity; it does not make the
+            # move super effective, so this matchup becomes neutral.
+            continue
+        if move_type == "ground" and gravity and normalized_defending_type == "flying":
             result *= 1.0
         else:
-            result *= chart.get(defending_type, 1.0)
+            if normalized_move_name == "freezedry" and normalized_defending_type == "water":
+                result *= 2.0
+            else:
+                result *= chart.get(normalized_defending_type, 1.0)
+            if normalized_move_name == "flyingpress":
+                result *= TYPE_EFFECTIVENESS.get("flying", {}).get(normalized_defending_type, 1.0)
     if result > 0 and defender_ability == "wonder-guard" and result <= 1:
         return 0.0
     if result > 0 and defender_ability == "tera-shell" and defender_at_full_hp:
@@ -1221,7 +1558,10 @@ def calculate_effectiveness(
     the UI cannot drift away from the actual damage calculation.
     """
     attacker_ability = _calculation_ability(attacker_ability)
-    defender_ability = _calculation_ability(defender_ability)
+    defender_ability = _effective_defender_ability(
+        attacker_ability,
+        _calculation_ability(defender_ability),
+    )
     effects = _move_effects(move)
     field = field_modifiers if isinstance(field_modifiers, Mapping) else {}
     terrain = _field_id(field.get("terrain"))
@@ -1231,6 +1571,17 @@ def calculate_effectiveness(
     magic_room = room == "magic-room"
     effective_attacker_item = None if magic_room else attacker_item
     effective_defender_item = None if magic_room else defender_item
+    attacker_side = dict(_field_side(field, "attacker_side"))
+    attacker_side.setdefault("ability", attacker_ability)
+    move_name = str(move.get("api_name") or "").casefold()
+    if move_name == "poltergeist" and str(effective_defender_item or "").casefold() in {"", "none", "null"}:
+        return 0.0
+    if move_name == "fling" and not _fling_is_available(
+        effective_attacker_item,
+        attacker_side,
+        attacker_ability,
+    ):
+        return 0.0
     attacker_grounded = _is_grounded(
         attacker_form,
         attacker_ability,
@@ -1240,8 +1591,14 @@ def calculate_effectiveness(
     weather_for_attacker = (
         None
         if _utility_umbrella_active(effective_attacker_item, magic_room)
+        or _weather_is_suppressed(attacker_ability, defender_ability)
         else weather
     )
+    if attacker_ability == "mega-sol" and not _weather_is_suppressed(
+        attacker_ability,
+        defender_ability,
+    ):
+        weather_for_attacker = "sun"
 
     move_type, _ = _resolve_move_type(
         move,
@@ -1249,6 +1606,8 @@ def calculate_effectiveness(
         terrain,
         weather_for_attacker,
         attacker_grounded,
+        attacker_form,
+        attacker_side,
     )
 
     if effects.get("fixed_damage") is not None or effects.get("dynamic_damage"):
@@ -1261,18 +1620,33 @@ def calculate_effectiveness(
             return type_effectiveness(
                 move_type,
                 list(defender_form.get("types") or []),
+                attacker_ability=attacker_ability,
                 defender_item=effective_defender_item,
                 gravity=gravity,
+                move_name=move_name,
             )
-        return 1.0
+        fixed_type_effectiveness = type_effectiveness(
+            move_type,
+            list(defender_form.get("types") or []),
+            attacker_ability=attacker_ability,
+            defender_ability=defender_ability,
+            defender_item=effective_defender_item,
+            gravity=gravity,
+            move_properties=_move_properties(move),
+            move_name=move_name,
+            defender_at_full_hp=defender_at_full_hp,
+        )
+        return 0.0 if fixed_type_effectiveness <= 0 else 1.0
 
     return type_effectiveness(
         move_type,
         list(defender_form.get("types") or []),
+        attacker_ability=attacker_ability,
         defender_ability=defender_ability,
         defender_item=effective_defender_item,
         gravity=gravity,
         move_properties=_move_properties(move),
+        move_name=move_name,
         defender_at_full_hp=defender_at_full_hp,
     )
 
@@ -1304,6 +1678,8 @@ def _ability_attack_multiplier(
 ) -> float:
     multiplier = 1.0
     properties = _move_properties(move or {})
+    if move is not None and _move_is_contact(move, category):
+        properties.add("contact")
     if ability_id in {"huge-power", "pure-power"} and category == "physical":
         multiplier *= 2.0
     if ability_id in {"hustle", "gorilla-tactics"} and category == "physical":
@@ -1311,6 +1687,8 @@ def _ability_attack_multiplier(
     if ability_id == "water-bubble":
         multiplier *= 2.0 if move_type == "water" else 1.0
     if ability_id == "dragons-maw" and move_type == "dragon":
+        multiplier *= 1.5
+    if ability_id == "fire-mane" and move_type == "fire":
         multiplier *= 1.5
     if ability_id == "steelworker" and move_type == "steel":
         multiplier *= 1.5
@@ -1348,7 +1726,12 @@ def _ability_attack_multiplier(
         multiplier *= 1.5
     if ability_id == "neuroforce" and effectiveness > 1:
         multiplier *= 1.25
-    if ability_id == "reckless" and move is not None and _move_recoil_fraction(move):
+    move_name = str((move or {}).get("api_name") or "").casefold()
+    if (
+        ability_id == "reckless"
+        and move is not None
+        and (move_name in RECKLESS_RECOIL_MOVES or _move_recoil_fraction(move))
+    ):
         multiplier *= 1.2
     if ability_id == "stakeout" and defender_side and defender_side.get("switch_out"):
         multiplier *= 2.0
@@ -1372,12 +1755,15 @@ def _ability_damage_multiplier(
     move: Mapping[str, Any] | None = None,
     *,
     defender_at_full_hp: bool = False,
+    terrain: str | None = None,
 ) -> float:
     multiplier = 1.0
     if ability_id == "thick-fat" and move_type in {"fire", "ice"}:
         multiplier *= 0.5
     if ability_id == "fur-coat" and category == "physical":
         multiplier *= 0.5
+    if ability_id == "grass-pelt" and terrain == "grassy" and category == "physical":
+        multiplier *= 2 / 3
     if ability_id in {"filter", "solid-rock", "prism-armor"} and effectiveness > 1:
         multiplier *= 0.75
     if ability_id in {"multiscale", "shadow-shield"} and defender_at_full_hp:
@@ -1395,8 +1781,10 @@ def _ability_damage_multiplier(
     if ability_id == "fluffy":
         if move_type == "fire":
             multiplier *= 2.0
-        if move is not None and "contact" in _move_properties(move):
+        if move is not None and _move_is_contact(move, category):
             multiplier *= 0.5
+    if ability_id == "aura-guard" and move is not None and _move_is_contact(move, category):
+        multiplier *= 0.5
     if ability_id == "punk-rock" and move is not None and "sound" in _move_properties(move):
         multiplier *= 0.5
     if ability_id == "wonder-guard" and 0 < effectiveness <= 1:
@@ -1477,6 +1865,8 @@ def calculate_damage_rolls(
     critical_hit: bool = False,
     move_hit_index: int = 0,
     power_override: float | None = None,
+    category_override: str | None = None,
+    parental_bond_second_hit: bool = False,
     _allow_multi_hit: bool = False,
     _multiplier_details: list[tuple[str, float]] | None = None,
 ) -> tuple[int, ...] | None:
@@ -1494,7 +1884,10 @@ def calculate_damage_rolls(
     flag is used by that helper to calculate one hit at a time.
     """
     attacker_ability = _calculation_ability(attacker_ability)
-    defender_ability = _calculation_ability(defender_ability)
+    defender_ability = _effective_defender_ability(
+        attacker_ability,
+        _calculation_ability(defender_ability),
+    )
     effects = _move_effects(move)
     attacker_max_hp = _max_hp(attacker_stats)
     defender_max_hp = _max_hp(defender_stats)
@@ -1512,6 +1905,10 @@ def calculate_damage_rolls(
     dynamic_attacker_side = dict(attacker_side)
     dynamic_attacker_side.setdefault("ability", attacker_ability)
     attacker_burned = bool(attacker_burned or _status_is_burned(attacker_side.get("status")))
+    attacker_statused = bool(
+        attacker_burned or _status_is_active(attacker_side.get("status"))
+    )
+    defender_statused = _status_is_active(defender_side.get("status"))
     magic_room = room == "magic-room"
     effective_attacker_item = None if magic_room else attacker_item
     effective_defender_item = None if magic_room else defender_item
@@ -1529,9 +1926,28 @@ def calculate_damage_rolls(
     )
 
     move_name = str(move.get("api_name") or "").casefold()
-    category = str(move.get("category") or "status")
+    damage_item = None if move_name == "fling" else effective_attacker_item
+    if move_name == "poltergeist" and str(effective_defender_item or "").casefold() in {"", "none", "null"}:
+        # Poltergeist fails before the damage formula if the target has no
+        # held item.  Treating this as a zero-roll result also keeps the KO
+        # simulation and the compact effectiveness indicator in sync.
+        return tuple(0 for _ in RANDOM_ROLLS)
+    if move_name == "fling" and not _fling_is_available(
+        effective_attacker_item,
+        attacker_side,
+        attacker_ability,
+    ):
+        return tuple(0 for _ in RANDOM_ROLLS)
+    category = str(category_override or move.get("category") or "status")
     if move_name == "naturepower":
         category = "special"
+    if move_name == "shellsidearm" and category_override is None:
+        category = _shell_sidearm_category(
+            attacker_stats,
+            defender_stats,
+            attacker_stat_stages,
+            defender_stat_stages,
+        ) or "special"
     if move_name == "terablast" and _side_bool(attacker_side, "terastallized"):
         atk_for_tera = _battle_stat(
             attacker_stats,
@@ -1552,19 +1968,28 @@ def calculate_damage_rolls(
     weather_for_attacker = (
         None
         if _utility_umbrella_active(effective_attacker_item, magic_room)
+        or _weather_is_suppressed(attacker_ability, defender_ability)
         else weather
     )
     weather_for_defender = (
         None
         if _utility_umbrella_active(effective_defender_item, magic_room)
+        or _weather_is_suppressed(attacker_ability, defender_ability)
         else weather
     )
+    if attacker_ability == "mega-sol" and not _weather_is_suppressed(
+        attacker_ability,
+        defender_ability,
+    ):
+        weather_for_attacker = "sun"
     move_type, type_ability_boost = _resolve_move_type(
         move,
         attacker_ability,
         terrain,
         weather_for_attacker,
         attacker_grounded,
+        attacker_form,
+        attacker_side,
     )
     if move_name == "terablast" and _side_bool(attacker_side, "terastallized"):
         tera_type = str(attacker_side.get("tera_type") or "").casefold().strip()
@@ -1572,8 +1997,30 @@ def calculate_damage_rolls(
             move_type = tera_type
             type_ability_boost = 1.0
 
-    if effects.get("fixed_damage") is not None or effects.get("dynamic_damage"):
-        fixed_damage = _fixed_damage_value(effects)
+    if (
+        effects.get("fixed_damage") is not None
+        or effects.get("dynamic_damage")
+        or effects.get("one_hit_ko")
+    ):
+        ohko_move = effects.get("one_hit_ko")
+        if ohko_move:
+            if (
+                defender_ability == "sturdy"
+                or (
+                    str(ohko_move).casefold() == "ice"
+                    and "ice" in {
+                        str(value).casefold()
+                        for value in defender_form.get("types", [])
+                    }
+                )
+            ):
+                return tuple(0 for _ in RANDOM_ROLLS)
+            # An OHKO move removes the target's current HP.  This matters for
+            # a target that entered damaged or was reduced by an earlier
+            # effect; using max HP here would overstate the displayed damage.
+            fixed_damage = defender_hp
+        else:
+            fixed_damage = _fixed_damage_value(effects)
         if fixed_damage is None and effects.get("dynamic_damage"):
             supported, fixed_damage = _hp_dependent_damage_value(
                 move,
@@ -1591,26 +2038,47 @@ def calculate_damage_rolls(
             return None
         if _defender_ability_blocks_move(defender_ability, move, move_type):
             return tuple(0 for _ in RANDOM_ROLLS)
-        if defender_ability == "wonder-guard":
-            fixed_type_effectiveness = type_effectiveness(
-                move_type,
-                list(defender_form.get("types") or []),
-                defender_item=effective_defender_item,
-                gravity=gravity,
-            )
-            if fixed_type_effectiveness <= 1:
-                return tuple(0 for _ in RANDOM_ROLLS)
+        fixed_type_effectiveness = type_effectiveness(
+            move_type,
+            list(defender_form.get("types") or []),
+            attacker_ability=attacker_ability,
+            defender_ability=defender_ability,
+            defender_item=effective_defender_item,
+            gravity=gravity,
+            move_properties=_move_properties(move),
+            move_name=move_name,
+        )
+        if fixed_type_effectiveness <= 0:
+            return tuple(0 for _ in RANDOM_ROLLS)
+        if defender_ability == "wonder-guard" and fixed_type_effectiveness <= 1:
+            return tuple(0 for _ in RANDOM_ROLLS)
         protection_multiplier = _protection_damage_multiplier(
             move,
             attacker_ability,
             defender_side,
+            category,
         )
         if protection_multiplier == 0:
             return tuple(0 for _ in RANDOM_ROLLS)
         friend_guard_multiplier = 0.75 if defender_side.get("friend_guard") else 1.0
+        rivalry_multiplier = _rivalry_multiplier(attacker_side)
+        parental_multiplier = 0.25 if parental_bond_second_hit else 1.0
+        if ohko_move:
+            # OHKO moves set the target's damage to its complete current HP;
+            # normal damage modifiers such as STAB, Rivalry and Friend Guard
+            # do not scale that value. Protect exceptions still apply.
+            friend_guard_multiplier = 1.0
+            rivalry_multiplier = 1.0
+            parental_multiplier = 1.0
         fixed_roll = max(
             0,
-            math.floor(fixed_damage * protection_multiplier * friend_guard_multiplier),
+            math.floor(
+                fixed_damage
+                * parental_multiplier
+                * protection_multiplier
+                * friend_guard_multiplier
+                * rivalry_multiplier
+            ),
         )
         return tuple(fixed_roll for _ in RANDOM_ROLLS)
 
@@ -1662,6 +2130,11 @@ def calculate_damage_rolls(
     if not isinstance(power, (int, float)) or isinstance(power, bool) or power <= 0:
         return None
 
+    if parental_bond_second_hit and _parental_bond_applies(move, attacker_ability):
+        power = float(power) * 0.25
+    if attacker_side.get("analytic"):
+        power = float(power) * 1.3
+
     switch_out_power = _switch_out_power_multiplier(move, defender_side)
     if switch_out_power != 1.0:
         power = float(power) * switch_out_power
@@ -1673,6 +2146,7 @@ def calculate_damage_rolls(
         move,
         attacker_ability,
         defender_side,
+        category,
     )
     if protection_multiplier == 0:
         return tuple(0 for _ in RANDOM_ROLLS)
@@ -1752,6 +2226,41 @@ def calculate_damage_rolls(
         stage_key=defense_stage_key,
         ignore_positive_stage=critical_hit,
     )
+    if move_name == "foulplay":
+        foul_play_attack_key = _power_trick_stat_key(
+            "atk",
+            bool(defender_side.get("power_trick")),
+        )
+        attack = _battle_stat(
+            defender_stats,
+            foul_play_attack_key,
+            effective_defender_stat_stages,
+            stage_key=foul_play_attack_key,
+            ignore_negative_stage=critical_hit,
+        )
+    if move_name in TARGET_STAT_STAGE_IGNORING_MOVES:
+        # Sacred Sword and Darkest Lariat ignore both positive and negative
+        # target stat-stage changes. Item/ability-based defensive modifiers
+        # remain active below.
+        defense = _battle_stat(
+            defender_stats,
+            defense_key,
+            None,
+            minimum=1,
+        )
+    if (
+        attacker_ability == "grass-pelt"
+        and terrain == "grassy"
+        and move_name == "bodypress"
+    ):
+        attack = math.floor(attack * 1.5)
+    field_commander_stacks = max(
+        0,
+        min(5, _side_int(attacker_side, "field_commander", "supreme_overlord")),
+    )
+    field_commander_boost = 1.0 + (0.1 * field_commander_stacks)
+    if field_commander_stacks:
+        attack = math.floor(attack * field_commander_boost)
     is_spread_move = bool(move.get("is_spread_move"))
     power_multipliers: list[tuple[str, float]] = []
     stack_multiplier = _dynamic_stack_multiplier(
@@ -1762,6 +2271,10 @@ def calculate_damage_rolls(
     )
     if stack_multiplier is not None:
         power_multipliers.append(("stacks", stack_multiplier))
+    if parental_bond_second_hit and _parental_bond_applies(move, attacker_ability):
+        power_multipliers.append(("parental_bond", 0.25))
+    if attacker_side.get("analytic"):
+        power_multipliers.append(("analytic", 1.3))
 
     if move_name == "steelroller" and terrain is None:
         return tuple(0 for _ in RANDOM_ROLLS)
@@ -1816,20 +2329,34 @@ def calculate_damage_rolls(
         power = float(power) * 0.5
         power_multipliers.append(("grassy_terrain", 0.5))
 
+    weather_for_damage = weather_for_defender
+    if (
+        attacker_ability == "mega-sol"
+        and not _weather_is_suppressed(attacker_ability, defender_ability)
+        and not _utility_umbrella_active(effective_defender_item, magic_room)
+    ):
+        weather_for_damage = "sun"
     weather_damage_multiplier = 1.0
     if move_name == "hydrosteam" and weather_for_attacker == "sun":
         weather_damage_multiplier = 1.5
-    elif weather_for_defender == "sun":
+    elif weather_for_damage == "sun":
         if move_type == "fire":
             weather_damage_multiplier = 1.5
         elif move_type == "water":
             weather_damage_multiplier = 0.5
-    elif weather_for_defender == "rain":
+    elif weather_for_damage == "rain":
         if move_type == "water":
             weather_damage_multiplier = 1.5
         elif move_type == "fire":
             weather_damage_multiplier = 0.5
     stat_ability_boost = 1.0
+    defender_stat_ability_boost = 1.0
+    if (
+        attacker_ability == "grass-pelt"
+        and terrain == "grassy"
+        and move_name == "bodypress"
+    ):
+        stat_ability_boost = 1.5
     if attacker_ability in {"huge-power", "pure-power", "hustle", "gorilla-tactics"} and category == "physical":
         stat_ability_boost = _ability_attack_multiplier(
             attacker_ability,
@@ -1843,7 +2370,7 @@ def calculate_damage_rolls(
             attacker_side=attacker_side,
         )
         attack = math.floor(attack * stat_ability_boost)
-    if attacker_ability == "guts" and attacker_burned and category == "physical":
+    if attacker_ability == "guts" and attacker_statused and category == "physical":
         stat_ability_boost = 1.5
         attack = math.floor(attack * stat_ability_boost)
     if attacker_ability == "solar-power" and weather_for_attacker == "sun" and category == "special":
@@ -1851,6 +2378,9 @@ def calculate_damage_rolls(
         attack = math.floor(attack * stat_ability_boost)
     if effective_attacker_item == "light-ball" and str(attacker_form.get("api_name")) == "pikachu":
         attack = math.floor(attack * 2)
+    if defender_ability == "marvel-scale" and defender_statused:
+        defender_stat_ability_boost = 1.5
+        defense = math.floor(defense * defender_stat_ability_boost)
     if effective_defender_item == "eviolite":
         defense = math.floor(defense * 1.5)
     if effective_defender_item == "assault-vest" and category == "special":
@@ -1872,17 +2402,25 @@ def calculate_damage_rolls(
     effectiveness = type_effectiveness(
         move_type,
         list(defender_form.get("types") or []),
+        attacker_ability=attacker_ability,
         defender_ability=defender_ability,
         defender_item=effective_defender_item,
         gravity=gravity,
         move_properties=_move_properties(move),
+        move_name=move_name,
         defender_at_full_hp=defender_is_at_full_hp,
     )
     if effectiveness == 0:
         return tuple(0 for _ in RANDOM_ROLLS)
 
+    selected_protean_type = str(attacker_side.get("protean_type") or "").casefold().strip()
+    protean_stab = (
+        attacker_ability in {"protean", "libero"}
+        and (not selected_protean_type or selected_protean_type == move_type)
+    )
     force_stab = bool(
         attacker_side.get("pledge_combo")
+        or protean_stab
         or (
             move_name == "terablast"
             and _side_bool(attacker_side, "terastallized")
@@ -1908,12 +2446,12 @@ def calculate_damage_rolls(
     if attacker_ability in {"huge-power", "pure-power", "hustle", "gorilla-tactics", "solar-power"} or (attacker_ability == "guts" and attacker_burned):
         ability_boost = 1.0
     ability_boost *= type_ability_boost
-    item_boost = _attack_item_multiplier(effective_attacker_item, category)
-    if effective_attacker_item in TYPE_ITEMS and move_type in TYPE_ITEMS[effective_attacker_item]:
+    item_boost = _attack_item_multiplier(damage_item, category)
+    if damage_item in TYPE_ITEMS and move_type in TYPE_ITEMS[damage_item]:
         item_boost *= 1.2
-    if effective_attacker_item == "life-orb":
+    if damage_item == "life-orb":
         item_boost *= 1.3
-    if effective_attacker_item == "expert-belt" and effectiveness > 1:
+    if damage_item == "expert-belt" and effectiveness > 1:
         item_boost *= 1.2
     if attacker_ability == "technician" and float(power) <= 60:
         ability_boost *= 1.5
@@ -1927,7 +2465,7 @@ def calculate_damage_rolls(
     if (
         attacker_burned
         and category == "physical"
-        and attacker_ability != "guts"
+        and not (attacker_ability == "guts" and attacker_statused)
         and move_name != "facade"
     ):
         ability_boost *= 0.5
@@ -1939,6 +2477,7 @@ def calculate_damage_rolls(
         effectiveness,
         move,
         defender_at_full_hp=defender_is_at_full_hp,
+        terrain=terrain,
     )
     if effective_defender_item in RESIST_BERRIES and RESIST_BERRIES[effective_defender_item] == move_type and effectiveness > 1:
         defender_ability_boost *= 0.5
@@ -1975,6 +2514,7 @@ def calculate_damage_rolls(
     aura_multiplier = 0.75 if defender_ability == "aura-break" else 4 / 3
     fairy_aura_boost = aura_multiplier if field.get("fairy_aura") and move_type == "fairy" else 1.0
     dark_aura_boost = aura_multiplier if field.get("dark_aura") and move_type == "dark" else 1.0
+    rivalry_boost = _rivalry_multiplier(attacker_side)
     modifiers = (
         stab
         * effectiveness
@@ -1992,6 +2532,7 @@ def calculate_damage_rolls(
         * steely_spirit_boost
         * fairy_aura_boost
         * dark_aura_boost
+        * rivalry_boost
     )
     if _multiplier_details is not None:
         ability_detail = ability_boost
@@ -2002,8 +2543,14 @@ def calculate_damage_rolls(
             ("stab", stab),
             ("effectiveness", effectiveness),
             (f"ability:{attacker_ability}" if ability_detail != 1 and attacker_ability else "ability", ability_detail),
-            (f"item:{effective_attacker_item}" if item_boost != 1 and effective_attacker_item else "item", item_boost),
+            (f"item:{damage_item}" if item_boost != 1 and damage_item else "item", item_boost),
             (f"defender_ability:{defender_ability}" if defender_ability_boost != 1 and defender_ability else "defender_ability", defender_ability_boost),
+            (
+                f"defender_ability:{defender_ability}"
+                if defender_stat_ability_boost != 1 and defender_ability
+                else "defender_ability_stat",
+                defender_stat_ability_boost,
+            ),
             ("spread", spread_boost),
             (f"weather:{weather_for_defender or weather_for_attacker}" if weather_damage_multiplier != 1 else "weather", weather_damage_multiplier),
             ("helping_hand", helping_hand_boost),
@@ -2015,6 +2562,8 @@ def calculate_damage_rolls(
             ("steely_spirit", steely_spirit_boost),
             ("fairy_aura", fairy_aura_boost),
             ("dark_aura", dark_aura_boost),
+            ("rivalry", rivalry_boost),
+            ("field_commander", field_commander_boost),
         ]
         _multiplier_details.extend(
             (str(key), float(value))
@@ -2087,6 +2636,8 @@ def calculate_damage_multipliers(
         _allow_multi_hit=is_multi_hit,
         _multiplier_details=details,
     )
+    if _parental_bond_applies(move, _calculation_ability(attacker_ability)):
+        details.append(("parental_bond", 1.25))
     return tuple(details)
 
 
@@ -2111,6 +2662,7 @@ def _damage_roll_variants(
     field_modifiers: Mapping[str, Any] | None = None,
     critical_hit: bool = False,
     move_hit_index: int = 0,
+    parental_bond_second_hit: bool = False,
     allow_multi_hit: bool = False,
 ) -> tuple[tuple[tuple[int, ...], float], ...] | None:
     """Return roll sets for dynamic-power branches and their probabilities."""
@@ -2126,29 +2678,47 @@ def _damage_roll_variants(
     effective_defender_item = None if magic_room else defender_item
     is_dynamic = bool(effects.get("dynamic_power")) or move_name == "beatup"
     if not is_dynamic:
-        rolls = calculate_damage_rolls(
-            move,
-            attacker_form,
-            defender_form,
-            attacker_stats,
-            defender_stats,
-            attacker_ability=attacker_ability,
-            defender_ability=defender_ability,
-            attacker_item=effective_attacker_item,
-            defender_item=effective_defender_item,
-            attacker_stat_stages=attacker_stat_stages,
-            defender_stat_stages=defender_stat_stages,
-            attacker_burned=attacker_burned,
-            defender_at_full_hp=defender_at_full_hp,
-            attacker_current_hp=attacker_current_hp,
-            defender_current_hp=defender_current_hp,
-            battle_mode=battle_mode,
-            field_modifiers=field_modifiers,
-            critical_hit=critical_hit,
-            move_hit_index=move_hit_index,
-            _allow_multi_hit=allow_multi_hit,
-        )
-        return None if rolls is None else ((rolls, 1.0),)
+        shell_category = None
+        if move_name == "shellsidearm":
+            shell_category = _shell_sidearm_category(
+                attacker_stats,
+                defender_stats,
+                attacker_stat_stages,
+                defender_stat_stages,
+            )
+            categories = ("physical", "special") if shell_category is None else (shell_category,)
+        else:
+            categories = (None,)
+        result: list[tuple[tuple[int, ...], float]] = []
+        for category in categories:
+            rolls = calculate_damage_rolls(
+                move,
+                attacker_form,
+                defender_form,
+                attacker_stats,
+                defender_stats,
+                attacker_ability=attacker_ability,
+                defender_ability=defender_ability,
+                attacker_item=effective_attacker_item,
+                defender_item=effective_defender_item,
+                attacker_stat_stages=attacker_stat_stages,
+                defender_stat_stages=defender_stat_stages,
+                attacker_burned=attacker_burned,
+                defender_at_full_hp=defender_at_full_hp,
+                attacker_current_hp=attacker_current_hp,
+                defender_current_hp=defender_current_hp,
+                battle_mode=battle_mode,
+                field_modifiers=field_modifiers,
+                critical_hit=critical_hit,
+                move_hit_index=move_hit_index,
+                category_override=category,
+                parental_bond_second_hit=parental_bond_second_hit,
+                _allow_multi_hit=allow_multi_hit,
+            )
+            if rolls is None:
+                return None
+            result.append((rolls, 1.0 / len(categories)))
+        return tuple(result)
 
     power_variants = _dynamic_power_variants(
         move,
@@ -2194,6 +2764,7 @@ def _damage_roll_variants(
             critical_hit=critical_hit,
             move_hit_index=move_hit_index,
             power_override=power,
+            parental_bond_second_hit=parental_bond_second_hit,
             _allow_multi_hit=allow_multi_hit,
         )
         if rolls is None:
@@ -2218,6 +2789,8 @@ def _multi_hit_distribution(
     damage of an individual hit.
     """
     move_name = str(move.get("api_name") or "").casefold()
+    if _parental_bond_applies(move, _calculation_ability(attacker_ability)):
+        return ((2, 1.0),)
     if move_name == "beatup":
         count = max(
             1,
@@ -2274,6 +2847,10 @@ def multi_hit_count_range(
     """
     if str(move.get("api_name") or "").casefold() == "beatup":
         return 1, 6
+    if _parental_bond_applies(move, _calculation_ability(attacker_ability)):
+        # Family Bond's second hit is automatic and is not an editable
+        # multi-hit counter in the UI.
+        return None
     distribution = _multi_hit_distribution(
         move,
         attacker_ability,
@@ -2409,12 +2986,13 @@ def _selected_multi_hit_distribution(
     except (TypeError, ValueError):
         return ()
     move_name = str(move.get("api_name") or "").casefold()
-    allowed_counts = (
-        set(range(1, 7))
-        if move_name == "beatup"
-        else {int(count) for count, _probability in distribution}
-    )
+    allowed_counts = set(range(1, 7)) if move_name == "beatup" else {
+        int(count) for count, _probability in distribution
+    }
     maximum = max(allowed_counts, default=0)
+    # The UI counter is an analysis control, not a claim that the move's
+    # normal distribution can never stop earlier.  In particular, Champions
+    # users need to inspect the first hit of a normally 2–5-hit move.
     if not 1 <= selected <= maximum:
         return ()
     return ((selected, 1.0),)
@@ -2470,6 +3048,7 @@ def calculate_damage_outcomes(
     restored by a consumed item.
     """
     field = field_modifiers if isinstance(field_modifiers, Mapping) else {}
+    move_name = str(move.get("api_name") or "").casefold()
     attacker_side = _field_side(field, "attacker_side")
     multi_hit = _selected_multi_hit_distribution(
         move,
@@ -2507,6 +3086,11 @@ def calculate_damage_outcomes(
         starting_hp = _current_hp(defender_current_hp, defender_max_hp)
         room = _field_id(field.get("room"))
         initial_item = None if room == "magic-room" else defender_item
+        thrown_item = (
+            attacker_item
+            if move_name == "fling" and room != "magic-room"
+            else None
+        )
         effectiveness = calculate_effectiveness(
             move,
             attacker_form,
@@ -2540,6 +3124,18 @@ def calculate_damage_outcomes(
                     recovered = max(0, healed_hp - remaining_hp)
                     if recovered > 0:
                         recovery_item = initial_item
+                    if recovered == 0 and thrown_item:
+                        fling_hp, fling_recovered = _post_fling_item_effects(
+                            healed_hp,
+                            defender_max_hp,
+                            thrown_item,
+                            effectiveness,
+                            damage,
+                        )
+                        if fling_recovered > 0:
+                            healed_hp = fling_hp
+                            recovered = fling_recovered
+                            recovery_item = thrown_item
                 key = (damage, recovered, recovery_item)
                 detailed_distribution[key] = detailed_distribution.get(key, 0.0) + (
                     float(variant_probability) * roll_probability
@@ -2650,6 +3246,13 @@ def calculate_damage_outcomes(
                     field_modifiers=field_modifiers,
                     critical_hit=hit_is_critical,
                     move_hit_index=hit_index,
+                    parental_bond_second_hit=(
+                        hit_index == 1
+                        and _parental_bond_applies(
+                            move,
+                            _calculation_ability(attacker_ability),
+                        )
+                    ),
                     allow_multi_hit=True,
                 )
                 if variants is None:
@@ -2682,7 +3285,11 @@ def calculate_damage_outcomes(
                         new_recovery_item = recovery_item
                         if recovered > 0:
                             new_recovery_item = current_item
-                        if move_name == "knockoff" and damage > 0:
+                        if (
+                            move_name == "knockoff"
+                            and damage > 0
+                            and _item_can_be_removed(current_item, defender_form)
+                        ):
                             new_item = None
                         key = (
                             new_hp,
@@ -2756,12 +3363,15 @@ def calculate_self_damage_details(
     attacker_form: Mapping[str, Any],
     defender_form: Mapping[str, Any],
     attacker_stats: Mapping[str, int],
+    defender_stats: Mapping[str, int] | None = None,
     *,
     attacker_ability: str | None = None,
     defender_ability: str | None = None,
     attacker_item: str | None = None,
     defender_item: str | None = None,
     field_modifiers: Mapping[str, Any] | None = None,
+    attacker_stat_stages: Mapping[str, int] | None = None,
+    defender_stat_stages: Mapping[str, int] | None = None,
     selected_hit_count: int | None = None,
     damage_outcomes: tuple[tuple[int, float], ...] | None = None,
 ) -> dict[str, Any] | None:
@@ -2787,8 +3397,21 @@ def calculate_self_damage_details(
     effective_defender_item = None if room == "magic-room" else defender_item
     attacker_ability = _calculation_ability(attacker_ability)
     defender_ability = _calculation_ability(defender_ability)
+    move_name = str(move.get("api_name") or "").casefold()
+    damage_item = None if move_name == "fling" else effective_attacker_item
     components: list[tuple[str, tuple[int, int]]] = []
     target_was_damaged = any(value > 0 for value in damage_values)
+    move_category = str(move.get("category") or "status").casefold()
+    if (
+        str(move.get("api_name") or "").casefold() == "shellsidearm"
+        and isinstance(defender_stats, Mapping)
+    ):
+        move_category = _shell_sidearm_category(
+            attacker_stats,
+            defender_stats,
+            attacker_stat_stages,
+            defender_stat_stages,
+        ) or "special"
 
     recoil_fraction = _move_recoil_fraction(move)
     if recoil_fraction and target_was_damaged and attacker_ability not in RECOIL_BLOCKING_ABILITIES:
@@ -2805,7 +3428,7 @@ def calculate_self_damage_details(
     if target_was_damaged and _life_orb_recoil_applies(
         move,
         attacker_ability,
-        effective_attacker_item,
+        damage_item,
     ):
         life_orb_damage = max(1, attacker_max_hp // 10)
         components.append(("life_orb", (life_orb_damage, life_orb_damage)))
@@ -2827,7 +3450,7 @@ def calculate_self_damage_details(
 
     properties = {str(value).casefold() for value in move.get("properties", [])}
     contact_allowed = (
-        "contact" in properties
+        _move_is_contact(move, move_category)
         and target_was_damaged
         and attacker_ability not in CONTACT_SUPPRESSING_ABILITIES
         and effective_attacker_item not in CONTACT_SUPPRESSING_ITEMS
@@ -2951,11 +3574,14 @@ def calculate_damage_result(
         attacker_form,
         defender_form,
         attacker_stats,
+        defender_stats,
         attacker_ability=attacker_ability,
         defender_ability=defender_ability,
         attacker_item=attacker_item,
         defender_item=defender_item,
         field_modifiers=field_modifiers,
+        attacker_stat_stages=attacker_stat_stages,
+        defender_stat_stages=defender_stat_stages,
         selected_hit_count=selected_hit_count,
         damage_outcomes=outcomes,
     )
@@ -3053,6 +3679,28 @@ def _post_hit_berry_effects(
     return hp, item_id
 
 
+def _post_fling_item_effects(
+    hp: int,
+    max_hp: int,
+    item_id: str | None,
+    effectiveness: float,
+    damage_dealt: int,
+) -> tuple[int, int]:
+    """Apply immediate HP recovery from an item activated by Schleuder."""
+    if hp <= 0 or not item_id or damage_dealt <= 0:
+        return hp, 0
+
+    if item_id == "enigma-berry" and effectiveness > 1:
+        recovery = max(1, max_hp // 4)
+        return min(max_hp, hp + recovery), recovery
+
+    recovery = RECOVERY_BERRIES.get(item_id)
+    if recovery and hp <= max_hp // 2:
+        healed_hp = min(max_hp, hp + _healing_amount(recovery[1], max_hp))
+        return healed_hp, max(0, healed_hp - hp)
+    return hp, 0
+
+
 def _end_turn_hp_update(
     hp: int,
     max_hp: int,
@@ -3129,6 +3777,11 @@ def _ko_effect_keys(
     magic_room = room == "magic-room"
     effective_attacker_item = None if magic_room else attacker_item
     effective_item = None if room == "magic-room" else defender_item
+    attacker_ability = _calculation_ability(attacker_ability)
+    defender_ability = _effective_defender_ability(
+        attacker_ability,
+        _calculation_ability(defender_ability),
+    )
     attacker_grounded = _is_grounded(
         attacker_form,
         attacker_ability,
@@ -3138,8 +3791,14 @@ def _ko_effect_keys(
     weather_for_attacker = (
         None
         if _utility_umbrella_active(effective_attacker_item, magic_room)
+        or _weather_is_suppressed(attacker_ability, defender_ability)
         else weather
     )
+    if attacker_ability == "mega-sol" and not _weather_is_suppressed(
+        attacker_ability,
+        defender_ability,
+    ):
+        weather_for_attacker = "sun"
     grounded = _is_grounded(
         defender_form,
         defender_ability,
@@ -3150,6 +3809,7 @@ def _ko_effect_keys(
 
     move_effects = _move_effects(move)
     move_name = str(move.get("api_name") or "").casefold()
+    damage_item = None if move_name == "fling" else effective_attacker_item
     if move_name == "naturepower":
         category = "special"
     critical_hit = bool(
@@ -3172,6 +3832,8 @@ def _ko_effect_keys(
         terrain,
         weather_for_attacker,
         attacker_grounded,
+        attacker_form,
+        attacker_side,
     )
 
     if move_name in HP_DEPENDENT_POWER_MOVES:
@@ -3179,7 +3841,24 @@ def _ko_effect_keys(
     if move_name in HP_DEPENDENT_DAMAGE_MOVES:
         effects.append("current_hp_damage")
     if move_effects.get("dynamic_power") or move_name == "beatup":
-        effects.append("dynamic_power")
+        if move_name == "fling":
+            if _fling_is_available(
+                effective_attacker_item,
+                attacker_side,
+                attacker_ability,
+            ):
+                effects.append(f"fling_item:{effective_attacker_item}")
+                item_record = _side_item_record(
+                    attacker_side,
+                    effective_attacker_item,
+                )
+                fling_effect = str(
+                    item_record.get("fling_effect") or ""
+                ).casefold() if item_record else ""
+                if fling_effect:
+                    effects.append(f"fling_effect:{fling_effect}")
+        else:
+            effects.append("dynamic_power")
     if move_name in {"lowkick", "grassknot", "heavyslam", "heatcrash"}:
         effects.append("weight_power")
     if move_name in {"electroball", "gyroball"}:
@@ -3243,6 +3922,14 @@ def _ko_effect_keys(
 
     if attacker_side.get("helping_hand") and not has_fixed_damage:
         effects.append("helping_hand")
+    if _rivalry_multiplier(attacker_side) != 1.0:
+        effects.append("rivalry")
+    if attacker_side.get("analytic") and not has_fixed_damage:
+        effects.append("analytic")
+    if _side_int(attacker_side, "field_commander", "supreme_overlord") > 0:
+        effects.append("field_commander")
+    if _parental_bond_applies(move, attacker_ability):
+        effects.append("parental_bond")
     if defender_side.get("friend_guard"):
         effects.append("friend_guard")
     if (
@@ -3255,6 +3942,7 @@ def _ko_effect_keys(
         move,
         attacker_ability,
         defender_side,
+        category,
     )
     if defender_side.get("protect"):
         if protection_multiplier == 0:
@@ -3307,6 +3995,8 @@ def _ko_effect_keys(
         effects.append("black_sludge" if "poison" in defender_types else "black_sludge_damage")
     if effective_item in RECOVERY_BERRIES:
         effects.append(str(effective_item))
+    if effective_item == FOCUS_SASH_ITEM and defender_at_full_hp:
+        effects.append(FOCUS_SASH_ITEM)
     if (
         protection_multiplier > 0
         and not has_fixed_damage
@@ -3340,7 +4030,7 @@ def _ko_effect_keys(
         and _life_orb_recoil_applies(
             move,
             attacker_ability,
-            effective_attacker_item,
+            damage_item,
         )
     ):
         effects.append("life_orb")
@@ -3348,7 +4038,7 @@ def _ko_effect_keys(
         effects.append("self_hp_loss")
     move_properties = {str(value).casefold() for value in move.get("properties", [])}
     if (
-        "contact" in move_properties
+        _move_is_contact(move, category)
         and attacker_ability not in CONTACT_SUPPRESSING_ABILITIES
         and effective_attacker_item not in CONTACT_SUPPRESSING_ITEMS
         and attacker_ability != "magic-guard"
@@ -3415,6 +4105,10 @@ def calculate_ko_summary(
     effective_defender_item = None if room == "magic-room" else defender_item
     attacker_ability_for_calculation = _calculation_ability(attacker_ability)
     defender_ability_for_grounding = _calculation_ability(defender_ability)
+    defender_ability_for_calculation = _effective_defender_ability(
+        attacker_ability_for_calculation,
+        defender_ability_for_grounding,
+    )
     attacker_grounded = _is_grounded(
         attacker_form,
         attacker_ability_for_calculation,
@@ -3423,7 +4117,7 @@ def calculate_ko_summary(
     )
     defender_grounded = _is_grounded(
         defender_form,
-        defender_ability_for_grounding,
+        defender_ability_for_calculation,
         effective_defender_item,
         gravity,
     )
@@ -3451,6 +4145,14 @@ def calculate_ko_summary(
         field_modifiers=field_modifiers,
         defender_at_full_hp=target_is_full_for_ability,
     )
+    ko_category = str(move.get("category") or "status")
+    if move_name == "shellsidearm":
+        ko_category = _shell_sidearm_category(
+            attacker_stats,
+            defender_stats,
+            attacker_stat_stages,
+            defender_stat_stages,
+        ) or "special"
     considered_effects = _ko_effect_keys(
         move,
         attacker_form,
@@ -3459,7 +4161,7 @@ def calculate_ko_summary(
         defender_form,
         defender_ability_for_grounding,
         effective_defender_item,
-        str(move.get("category") or "status"),
+        ko_category,
         effectiveness,
         battle_mode,
         field_modifiers,
@@ -3502,19 +4204,34 @@ def calculate_ko_summary(
     weather_for_attacker = (
         None
         if _utility_umbrella_active(effective_attacker_item, room == "magic-room")
+        or _weather_is_suppressed(
+            attacker_ability_for_calculation,
+            defender_ability_for_calculation,
+        )
         else weather
     )
     weather_for_defender = (
         None
         if _utility_umbrella_active(effective_defender_item, room == "magic-room")
+        or _weather_is_suppressed(
+            attacker_ability_for_calculation,
+            defender_ability_for_calculation,
+        )
         else weather
     )
+    if attacker_ability_for_calculation == "mega-sol" and not _weather_is_suppressed(
+        attacker_ability_for_calculation,
+        defender_ability_for_calculation,
+    ):
+        weather_for_attacker = "sun"
     move_type_for_charge, _ = _resolve_move_type(
         move,
         attacker_ability_for_calculation,
         _field_id(field.get("terrain")),
         weather_for_attacker,
         attacker_grounded,
+        attacker_form,
+        attacker_side,
     )
     charge_available = bool(attacker_side.get("charge"))
     charge_consumed_by_move = (
@@ -3542,19 +4259,28 @@ def calculate_ko_summary(
     # hit index leaves room for callbacks such as Triple Kick to be added
     # without making the cache subtly stale.
     roll_cache: dict[
-        tuple[str | None, int, bool, bool, int, bool],
+        tuple[str | None, str | None, int, bool, bool, int, bool],
         tuple[tuple[tuple[int, ...], float], ...] | None,
     ] = {}
 
     def rolls_for(
-        item_id: str | None,
+        attacker_item_id: str | None,
+        defender_item_id: str | None,
         current_hp: int,
         at_full_hp: bool,
         charge_active: bool,
         hit_index: int,
         hit_is_critical: bool,
     ) -> tuple[tuple[tuple[int, ...], float], ...] | None:
-        cache_key = (item_id, current_hp, at_full_hp, charge_active, hit_index, hit_is_critical)
+        cache_key = (
+            attacker_item_id,
+            defender_item_id,
+            current_hp,
+            at_full_hp,
+            charge_active,
+            hit_index,
+            hit_is_critical,
+        )
         if cache_key not in roll_cache:
             calculation_field: Mapping[str, Any] = field
             if bool(attacker_side.get("charge")) != charge_active:
@@ -3570,8 +4296,8 @@ def calculate_ko_summary(
                 defender_stats,
                 attacker_ability=attacker_ability,
                 defender_ability=defender_ability,
-                attacker_item=attacker_item,
-                defender_item=item_id,
+                attacker_item=attacker_item_id,
+                defender_item=defender_item_id,
                 attacker_stat_stages=attacker_stat_stages,
                 defender_stat_stages=defender_stat_stages,
                 attacker_burned=attacker_burned,
@@ -3582,20 +4308,34 @@ def calculate_ko_summary(
                 field_modifiers=calculation_field,
                 critical_hit=hit_is_critical,
                 move_hit_index=hit_index,
+                parental_bond_second_hit=(
+                    hit_index == 1
+                    and _parental_bond_applies(
+                        move,
+                        _calculation_ability(attacker_ability),
+                    )
+                ),
                 allow_multi_hit=True,
             )
         return roll_cache[cache_key]
 
     sturdy_available = bool(
-        defender_ability_for_grounding == "sturdy" and target_is_full_for_ability
+        defender_ability_for_calculation == "sturdy" and target_is_full_for_ability
     )
 
-    # State values are (current HP, held item, charge still available, Sturdy
-    # still available).  The
+    # State values are (current HP, defender item, charge still available,
+    # Sturdy still available, attacker item).  The attacker item is part of
+    # the state because Schleuder consumes it after its first use.
     # probabilities are kept as floats because variable hit-count moves have
     # non-binary 35/35/15/15 probabilities.
-    states: dict[tuple[int, str | None, bool, bool], float] = {
-        (starting_hp, effective_defender_item, charge_available, sturdy_available): 1.0,
+    states: dict[tuple[int, str | None, bool, bool, str | None], float] = {
+        (
+            starting_hp,
+            effective_defender_item,
+            charge_available,
+            sturdy_available,
+            effective_attacker_item,
+        ): 1.0,
     }
     type_effectiveness_applies = (
         move_effects.get("fixed_damage") is None
@@ -3604,23 +4344,40 @@ def calculate_ko_summary(
 
     first_success: tuple[int, float] | None = None
     for attack_number in range(1, max_hits + 1):
-        next_states: dict[tuple[int, str | None, bool], float] = {}
+        next_states: dict[tuple[int, str | None, bool, bool, str | None], float] = {}
         successful_probability = 0.0
-        for (state_hp, state_item, state_charge, state_sturdy), state_probability in states.items():
+        for (
+            state_hp,
+            state_item,
+            state_charge,
+            state_sturdy,
+            state_attacker_item,
+        ), state_probability in states.items():
             for hit_count, hit_count_probability in hit_count_distribution:
-                hit_states: dict[tuple[int, str | None, bool], float] = {
-                    (state_hp, state_item, state_sturdy): state_probability * hit_count_probability,
+                hit_states: dict[tuple[int, str | None, bool, str | None], float] = {
+                    (
+                        state_hp,
+                        state_item,
+                        state_sturdy,
+                        state_attacker_item,
+                    ): state_probability * hit_count_probability,
                 }
                 for hit_index in range(hit_count):
-                    next_hit_states: dict[tuple[int, str | None], float] = {}
+                    next_hit_states: dict[tuple[int, str | None, bool, str | None], float] = {}
                     if move_effects.get("always_critical"):
                         hit_is_critical = True
                     elif critical_hit_count is not None:
                         hit_is_critical = hit_index < critical_hit_count
                     else:
                         hit_is_critical = bool(critical_hit)
-                    for (current_hp, current_item, current_sturdy), hit_state_probability in hit_states.items():
+                    for (
+                        current_hp,
+                        current_item,
+                        current_sturdy,
+                        current_attacker_item,
+                    ), hit_state_probability in hit_states.items():
                         variants = rolls_for(
+                            current_attacker_item,
                             current_item,
                             current_hp,
                             bool(defender_at_full_hp and current_hp >= defender_hp),
@@ -3645,30 +4402,56 @@ def calculate_ko_summary(
                                 new_hp = current_hp - damage
                                 path_probability = roll_probability
                                 sturdy_after_hit = current_sturdy
+                                item_after_hit = current_item
                                 if new_hp <= 0:
                                     if sturdy_after_hit and current_hp >= defender_hp:
                                         new_hp = 1
                                         sturdy_after_hit = False
+                                    elif item_after_hit == FOCUS_SASH_ITEM and current_hp >= defender_hp:
+                                        new_hp = 1
+                                        item_after_hit = None
                                     else:
                                         successful_probability += path_probability
                                         continue
                                 new_hp, new_item = _post_hit_berry_effects(
                                     new_hp,
                                     defender_hp,
-                                    current_item,
+                                    item_after_hit,
                                     effectiveness,
                                     damage,
                                     type_effectiveness_applies,
                                 )
-                                if move_name == "knockoff" and damage > 0:
+                                if move_name == "fling" and current_attacker_item:
+                                    new_hp, _fling_recovered = _post_fling_item_effects(
+                                        new_hp,
+                                        defender_hp,
+                                        current_attacker_item,
+                                        effectiveness,
+                                        damage,
+                                    )
+                                if (
+                                    move_name == "knockoff"
+                                    and damage > 0
+                                    and _item_can_be_removed(current_item, defender_form)
+                                ):
                                     new_item = None
-                                next_key = (new_hp, new_item, sturdy_after_hit)
+                                next_key = (
+                                    new_hp,
+                                    new_item,
+                                    sturdy_after_hit,
+                                    current_attacker_item,
+                                )
                                 next_hit_states[next_key] = next_hit_states.get(next_key, 0.0) + path_probability
                     hit_states = next_hit_states
                     if not hit_states:
                         break
 
-                for (surviving_hp, surviving_item, surviving_sturdy), path_probability in hit_states.items():
+                for (
+                    surviving_hp,
+                    surviving_item,
+                    surviving_sturdy,
+                    surviving_attacker_item,
+                ), path_probability in hit_states.items():
                     end_hp = _end_turn_hp_update(
                         surviving_hp,
                         defender_hp,
@@ -3688,7 +4471,18 @@ def calculate_ko_summary(
                     if move_name == "finalgambit":
                         continue
                     next_charge = state_charge and not charge_consumed_by_move
-                    next_key = (end_hp, surviving_item, next_charge, surviving_sturdy)
+                    next_attacker_item = (
+                        None
+                        if move_name == "fling"
+                        else surviving_attacker_item
+                    )
+                    next_key = (
+                        end_hp,
+                        surviving_item,
+                        next_charge,
+                        surviving_sturdy,
+                        next_attacker_item,
+                    )
                     next_states[next_key] = next_states.get(next_key, 0.0) + path_probability
 
         if successful_probability > 0:

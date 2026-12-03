@@ -339,6 +339,9 @@ function normalizeMove(move, valueSource) {
     .filter(([, value]) => typeof value === 'function')
     .map(([key]) => key)
     .sort();
+  const dynamicPowerSource = move.id === 'fling'
+    ? 'attacker_item.fling_power'
+    : null;
 
   return {
     move_id: move.num,
@@ -403,10 +406,11 @@ function normalizeMove(move, valueSource) {
       pseudo_weather: move.pseudoWeather ?? null,
       side_condition: move.sideCondition ?? null,
       slot_condition: move.slotCondition ?? null,
-      dynamic_power: (
+      dynamic_power: Boolean(dynamicPowerSource) || (
         typeof move.basePowerCallback === 'function' ||
         typeof move.onBasePower === 'function'
       ),
+      ...(dynamicPowerSource ? {dynamic_power_source: dynamicPowerSource} : {}),
       dynamic_damage: typeof move.damageCallback === 'function',
       has_custom_logic: callbackFields.length > 0,
       callback_fields: callbackFields,

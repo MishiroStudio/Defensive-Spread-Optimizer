@@ -29762,7 +29762,15 @@
                     "spe": 67
                 },
                 "weight_kg": 570.0,
-                "abilities": [],
+                "abilities": [
+                    {
+                        "api_name": "water-compaction",
+                        "name_en": "Water Compaction",
+                        "name_de": "Verklumpen",
+                        "is_hidden": false,
+                        "slot": 1
+                    }
+                ],
                 "sprites": {
                     "home": "assets/sprites/home/normal/heatran-mega.png",
                     "home_shiny": "assets/sprites/home/shiny/heatran-mega.png"
@@ -36666,7 +36674,7 @@
                     {
                         "api_name": "eelevate",
                         "name_en": "Eelevate",
-                        "name_de": "Eelevate",
+                        "name_de": "Emporwindung",
                         "is_hidden": false,
                         "slot": 1
                     }
@@ -40458,7 +40466,7 @@
                     {
                         "api_name": "fire-mane",
                         "name_en": "Fire Mane",
-                        "name_de": "Fire Mane",
+                        "name_de": "Flammenmähne",
                         "is_hidden": false,
                         "slot": 1
                     }
@@ -58390,7 +58398,15 @@
                     "spe": 92
                 },
                 "weight_kg": 24.0,
-                "abilities": [],
+                "abilities": [
+                    {
+                        "api_name": "special-order",
+                        "name_en": "Special Order",
+                        "name_de": "Special Order",
+                        "is_hidden": false,
+                        "slot": 1
+                    }
+                ],
                 "sprites": {
                     "home": "assets/sprites/home/normal/tatsugiri-curly-mega.png",
                     "home_shiny": "assets/sprites/home/shiny/tatsugiri-curly-mega.png"
@@ -58415,7 +58431,15 @@
                     "spe": 92
                 },
                 "weight_kg": 24.0,
-                "abilities": [],
+                "abilities": [
+                    {
+                        "api_name": "special-order",
+                        "name_en": "Special Order",
+                        "name_de": "Special Order",
+                        "is_hidden": false,
+                        "slot": 1
+                    }
+                ],
                 "sprites": {
                     "home": "assets/sprites/home/normal/tatsugiri-droopy-mega.png",
                     "home_shiny": "assets/sprites/home/shiny/tatsugiri-droopy-mega.png"
@@ -58440,7 +58464,15 @@
                     "spe": 92
                 },
                 "weight_kg": 24.0,
-                "abilities": [],
+                "abilities": [
+                    {
+                        "api_name": "special-order",
+                        "name_en": "Special Order",
+                        "name_de": "Special Order",
+                        "is_hidden": false,
+                        "slot": 1
+                    }
+                ],
                 "sprites": {
                     "home": "assets/sprites/home/normal/tatsugiri-stretchy-mega.png",
                     "home_shiny": "assets/sprites/home/shiny/tatsugiri-stretchy-mega.png"
@@ -59971,7 +60003,7 @@
                     "spd": 80,
                     "spe": 40
                 },
-                "weight_kg": 9.7,
+                "weight_kg": 4.4,
                 "abilities": [
                     {
                         "api_name": "supersweet-syrup",

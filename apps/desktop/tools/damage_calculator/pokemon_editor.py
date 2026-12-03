@@ -73,6 +73,13 @@ class PokemonEditor(QWidget):
         self.stat_points = {stat: 0 for stat in STAT_KEYS}
         self.move_ids: list[str | None] = [None, None, None, None]
         self.ability_id: str | None = None
+        # Ability-specific battle controls.  They live with the selected
+        # Pokémon so changing the active team slot restores that slot's own
+        # calculation state.
+        self.field_commander_stacks = 1
+        self.rivalry_modifier = 0
+        self.protean_type: str | None = None
+        self.analytic_active = False
         self._ability_description_open = False
         self._ability_has_been_clicked = False
         self.item_id: str | None = None
@@ -175,6 +182,29 @@ class PokemonEditor(QWidget):
         self.ability_container = QWidget()
         self.ability_container.setLayout(self.ability_buttons_layout)
         ability_row.addWidget(self.ability_container, 1)
+        self.ability_modifier_container = QWidget()
+        self.ability_modifier_container.setObjectName("abilityModifierContainer")
+        ability_modifier_layout = QHBoxLayout(self.ability_modifier_container)
+        ability_modifier_layout.setContentsMargins(0, 0, 0, 0)
+        ability_modifier_layout.setSpacing(4)
+        self.ability_modifier_label = QLabel()
+        self.ability_modifier_label.setObjectName("abilityModifierLabel")
+        ability_modifier_layout.addWidget(self.ability_modifier_label)
+        self.ability_modifier_combo = CompactArrowComboBox()
+        self.ability_modifier_combo.setObjectName("abilityModifierCombo")
+        self.ability_modifier_combo.setProperty("compactChevron", True)
+        self.ability_modifier_combo.setMinimumWidth(58)
+        self.ability_modifier_combo.currentIndexChanged.connect(
+            self._ability_modifier_changed
+        )
+        ability_modifier_layout.addWidget(self.ability_modifier_combo)
+        self.ability_modifier_button = QPushButton()
+        self.ability_modifier_button.setObjectName("abilityModifierButton")
+        self.ability_modifier_button.setCheckable(True)
+        self.ability_modifier_button.clicked.connect(self._analytic_toggle_clicked)
+        ability_modifier_layout.addWidget(self.ability_modifier_button)
+        self.ability_modifier_container.setVisible(False)
+        ability_row.addWidget(self.ability_modifier_container, 0)
         self.ability_empty_label = QLabel()
         self.ability_empty_label.setObjectName("mutedLabel")
         self.ability_empty_label.setVisible(False)
@@ -519,6 +549,11 @@ class PokemonEditor(QWidget):
         self.form = None
         self.item_id = None
         self.ability_id = None
+        self.ability_modifier_container.setVisible(False)
+        self.field_commander_stacks = 1
+        self.rivalry_modifier = 0
+        self.protean_type = None
+        self.analytic_active = False
         self._current_hp_is_default = True
         self.pokemon_combo.blockSignals(True)
         self.pokemon_combo.setCurrentIndex(-1)
@@ -609,6 +644,7 @@ class PokemonEditor(QWidget):
             self._set_empty_state()
             return
         self._set_content_visibility(True)
+        self._refresh_ability_modifier_controls()
         self._refill_items(preserve=True)
         self._refill_moves()
         self._refresh_nature_name()
@@ -644,6 +680,10 @@ class PokemonEditor(QWidget):
             # appear to jump by several hundred percent because Crits ignore
             # negative offensive stages.
             self._reset_stat_stages()
+            self.field_commander_stacks = 1
+            self.rivalry_modifier = 0
+            self.protean_type = None
+            self.analytic_active = False
         self.form = form
         self._current_hp_is_default = True
         self.setObjectName("editorCard")
@@ -718,6 +758,110 @@ class PokemonEditor(QWidget):
         self.ability_empty_label.setText(DAMAGE_UI_TEXT[self.language]["no_ability"])
         self.ability_empty_label.setVisible(not has_selectable_ability)
         self._refresh_ability_description()
+        self._refresh_ability_modifier_controls()
+
+    def _refresh_ability_modifier_controls(self) -> None:
+        """Show the compact control belonging to the selected ability."""
+        ability_id = str(self.ability_id or "").casefold()
+        self.ability_modifier_combo.blockSignals(True)
+        self.ability_modifier_combo.clear()
+        self.ability_modifier_label.clear()
+        self.ability_modifier_button.setText(
+            "Aktiv" if self.language == "de" else "Active"
+        )
+        self.ability_modifier_button.blockSignals(True)
+        self.ability_modifier_button.setChecked(bool(self.analytic_active))
+        self.ability_modifier_button.blockSignals(False)
+        self.ability_modifier_combo.hide()
+        self.ability_modifier_label.hide()
+        self.ability_modifier_button.hide()
+
+        if self.form is None:
+            self.ability_modifier_container.hide()
+            self.ability_modifier_combo.blockSignals(False)
+            return
+
+        if ability_id == "supreme-overlord":
+            self.ability_modifier_label.setText(DAMAGE_UI_TEXT[self.language]["stacks"])
+            for count in range(1, 6):
+                self.ability_modifier_combo.addItem(str(count), count)
+            selected = max(1, min(5, int(self.field_commander_stacks)))
+            self.ability_modifier_combo.setCurrentIndex(selected - 1)
+            self.ability_modifier_label.show()
+            self.ability_modifier_combo.show()
+        elif ability_id == "rivalry":
+            self.ability_modifier_label.setText(
+                "Rivalität" if self.language == "de" else "Rivalry"
+            )
+            for label, value in (("+25%", 1), ("+-0%", 0), ("-25%", -1)):
+                self.ability_modifier_combo.addItem(label, value)
+            selected = max(-1, min(1, int(self.rivalry_modifier)))
+            self.ability_modifier_combo.setCurrentIndex({1: 0, 0: 1, -1: 2}[selected])
+            self.ability_modifier_label.show()
+            self.ability_modifier_combo.show()
+        elif ability_id in {"protean", "libero"}:
+            self.ability_modifier_label.setText(
+                "Typ" if self.language == "de" else "Type"
+            )
+            available_types = tuple(TYPE_ORDER)
+            if self.protean_type not in available_types:
+                form_types = [
+                    str(value).casefold()
+                    for value in ((self.form or {}).get("types") or [])
+                ]
+                self.protean_type = next(
+                    (value for value in form_types if value in available_types),
+                    "normal",
+                )
+            for type_id in available_types:
+                self.ability_modifier_combo.addItem(
+                    TYPE_LABELS[self.language].get(type_id, type_id.title()),
+                    type_id,
+                )
+            selected_index = self.ability_modifier_combo.findData(self.protean_type)
+            self.ability_modifier_combo.setCurrentIndex(max(0, selected_index))
+            self.ability_modifier_label.show()
+            self.ability_modifier_combo.show()
+        elif ability_id == "analytic":
+            self.ability_modifier_button.show()
+
+        visible = any(
+            widget.isVisible()
+            for widget in (
+                self.ability_modifier_label,
+                self.ability_modifier_combo,
+                self.ability_modifier_button,
+            )
+        )
+        self.ability_modifier_container.setVisible(visible)
+        self.ability_modifier_combo.blockSignals(False)
+
+    def _ability_modifier_changed(self, index: int) -> None:
+        if index < 0:
+            return
+        ability_id = str(self.ability_id or "").casefold()
+        value = self.ability_modifier_combo.currentData()
+        if ability_id == "supreme-overlord":
+            try:
+                self.field_commander_stacks = max(1, min(5, int(value)))
+            except (TypeError, ValueError):
+                self.field_commander_stacks = 1
+        elif ability_id == "rivalry":
+            try:
+                self.rivalry_modifier = max(-1, min(1, int(value)))
+            except (TypeError, ValueError):
+                self.rivalry_modifier = 0
+        elif ability_id in {"protean", "libero"}:
+            self.protean_type = str(value or "normal").casefold()
+        else:
+            return
+        self.changed()
+
+    def _analytic_toggle_clicked(self, checked: bool) -> None:
+        if str(self.ability_id or "").casefold() != "analytic":
+            return
+        self.analytic_active = bool(checked)
+        self.changed()
 
     def _refresh_type_labels(self) -> None:
         while self.type_row.count():
@@ -785,6 +929,7 @@ class PokemonEditor(QWidget):
         else:
             self._ability_description_open = False
         self._refresh_ability_description()
+        self._refresh_ability_modifier_controls()
         self._notify_field_effect()
         self.changed()
 
