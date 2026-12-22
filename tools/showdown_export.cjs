@@ -1,7 +1,8 @@
-/* Cordys Lab – shared Showdown exporter, version 1. */
+/* Cordys Lab – shared Showdown exporter, version 2. */
 'use strict';
 const path = require('node:path');
 const fs = require('node:fs');
+const {exportLearnsetSources} = require('./showdown_learnsets.cjs');
 const {execFileSync} = require('node:child_process');
 const toID = value => String(value ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const present = value => typeof value === 'string' && value.trim().length > 0;
@@ -90,7 +91,7 @@ function exportSnapshot(root) {
   }
   const formats = formatCandidates(Dex);
   if (!formats.length) throw new Error('No Champions regulation candidates found');
-  return {schema_version:1, mod:dex.currentMod, commit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(), tables, learnsets, type_chart:typeChart, natures, names, format_candidates:formats};
+  return {schema_version:1, mod:dex.currentMod, commit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(), tables, learnsets, learnset_sources:exportLearnsetSources(Dex), type_chart:typeChart, natures, names, format_candidates:formats};
 }
 if (require.main === module) {
   try {

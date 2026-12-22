@@ -17,3 +17,27 @@ assert.deepEqual(serializable({power:40,onHit(){},nested:{onTry(){},flag:true}},
 assert.deepEqual(omitted,['onHit','nested.onTry']);
 assert.equal(formatCandidates({formats:{all:()=>[{id:'gen9championsvgc2026regmd',name:'Champions VGC Regulation M-D',mod:'champions'},{id:'gen9vgc',name:'VGC',mod:'gen9'}]}}).length,1);
 console.log('Exporter unit tests passed');
+
+// Learnset resolver: current Champions uses Showdown's resolved pool, not
+// raw base-game learnsets or an independently merged pre-evolution pool.
+const {getChampionsMoves, getFallbackMoves} = require('../tools/showdown_learnsets.cjs');
+const species = {id:'sample', name:'Sample', baseSpecies:'Sample', exists:true};
+const moves = {
+  legal:{id:'legal', num:1, exists:true},
+  removed:{id:'removed', num:2, exists:true, isNonstandard:'Past'},
+  old:{id:'old', num:3, exists:true},
+  fictional:{id:'fictional', num:1000, exists:true},
+};
+let called = false;
+const fixtureDex = {
+  species:{
+    getMovePool(id){assert.equal(id, 'sample'); called = true; return new Set(['legal','removed','fictional']);},
+    get:id=>({...species,id}),
+    getLearnsetData:()=>({learnset:{legal:['9M'],old:['8L1'],removed:['9M']}}),
+  },
+  moves:{get:id=>moves[id] || {exists:false}},
+};
+assert.deepEqual(getChampionsMoves(fixtureDex,species).moves,[{move_id:1,api_name:'legal'}]);
+assert.equal(called,true);
+assert.deepEqual(getFallbackMoves(fixtureDex,species,8).moves,[{move_id:3,api_name:'old'}]);
+console.log('Resolved learnset exporter tests passed');

@@ -1,0 +1,44 @@
+{
+    "snapshot_commit": "8d01c971dc3896917e331e34fa43fe266fc71f93",
+    "current_regulation_id": "reg-m-d",
+    "regulation_form_counts": {
+        "reg-m-d": 382,
+        "reg-m-b": 315,
+        "reg-m-c": 382,
+        "reg-m-a": 277
+    },
+    "current_regulation_forms": 382,
+    "champions_forms_across_regulations": 382,
+    "historical_only_champions_forms": 0,
+    "forms": 1260,
+    "move_links": 69274,
+    "previous_move_links": 69274,
+    "source_counts": {
+        "scarlet-violet": 605,
+        "champions": 382,
+        "sword-shield": 225,
+        "bdsp": 37,
+        "none": 11
+    },
+    "inherited_form_matches": 41,
+    "mechanical_form_matches": 4,
+    "changed_movepools": 0,
+    "forms_with_source_or_movepool_changes": 0,
+    "new_forms": [],
+    "removed_forms": [],
+    "forms_without_learnsets": [
+        "rattata-alola",
+        "raticate-alola",
+        "pikachu-starter",
+        "eevee-starter",
+        "patrat",
+        "pansage",
+        "pansear",
+        "panpour",
+        "greninja-ash",
+        "necrozma-ultra",
+        "eternatus-eternamax"
+    ],
+    "blockers": [],
+    "changes": []
+}
