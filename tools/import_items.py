@@ -1,35 +1,16 @@
-"""Cordy's Lab item importer — version 6 (import_items.py).
+"""Cordy's Lab item importer — version 7 (import_items.py).
 
-Importer schema version 6.
-
-Build ``data/items.json`` for the Team Builder from PokéAPI.
-
-The catalog contains every held item legal in either Generation VIII,
-Generation IX, or one of the Pokémon Champions regulations stored in
-``data/regulations.json``. PokéAPI supplies IDs, localized names, descriptions,
-categories, attributes and fling data. Pokémon Showdown is the source of truth
-for game and regulation legality. Current Champions mods use the exact commit
-pinned by ``import_regulations.py``; removed regulation mods use the stable npm
-package as an isolated archive runtime.
-
-Run from the project root with:
-
-    python3 tools/import_items.py
-
-A limited test import writes ``data/items_preview.json`` so preview data cannot
-overwrite the complete catalog.
+Update the existing bilingual held-item catalog from one pinned Showdown
+snapshot. Existing PokéAPI identities/metadata and regulation legality remain
+stable. Preview is the default; --apply writes only a validated catalog.
+Regulation membership and new item identities are a separate import stage.
 """
 
 from __future__ import annotations
 
 import argparse
-import io
 import json
 import re
-import shutil
-import subprocess
-import tarfile
-import tempfile
 import time
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -44,29 +25,16 @@ if __package__:
         build_item_mechanics,
         validate_item_mechanics,
     )
-    from tools.import_moves import (
-        load_showdown_commit,
-        overlay_live_showdown_mods,
-        showdown_snapshot_version,
-    )
 else:
     from item_mechanics import (  # type: ignore[no-redef]
         build_item_mechanics,
         validate_item_mechanics,
     )
-    from import_moves import (  # type: ignore[no-redef]
-        load_showdown_commit,
-        overlay_live_showdown_mods,
-        showdown_snapshot_version,
-    )
 
 
-IMPORTER_VERSION = "v6"
+IMPORTER_VERSION = "v7"
 IMPORTER_FILE_VERSION = "import_items.py"
 POKEAPI_BASE_URL = "https://pokeapi.co/api/v2"
-SHOWDOWN_PACKAGE_METADATA_URL = (
-    "https://registry.npmjs.org/pokemon-showdown/latest"
-)
 
 PROJECT_DIRECTORY = Path(__file__).resolve().parent.parent
 DATA_DIRECTORY = PROJECT_DIRECTORY / "data"
@@ -519,131 +487,6 @@ def validate_item_effect_categories(
         raise ValueError(f"Unsorted effect_categories for {item_name}")
 
 
-NODE_EXPORT_SCRIPT = r"""
-const path = require('path');
-
-const packageDirectory = process.argv[1];
-const sources = JSON.parse(process.argv[2]);
-const {Dex} = require(path.join(packageDirectory, 'dist', 'sim', 'dex'));
-
-function toId(value) {
-  return String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
-}
-
-function normalizeMegaStone(value) {
-  if (!value) return {};
-  if (typeof value === 'string') return {result: toId(value)};
-  if (typeof value !== 'object' || Array.isArray(value)) return {};
-  return Object.fromEntries(
-    Object.entries(value).map(([base, result]) => [toId(base), toId(result)])
-  );
-}
-
-function itemClass(item) {
-  if (item.megaStone) return 'mega-stone';
-  if (item.isBerry) return 'berry';
-  return 'held-item';
-}
-
-function createRecord(item, source) {
-  const callbackFields = Object.entries(item)
-    .filter(([, value]) => typeof value === 'function')
-    .map(([key]) => key)
-    .sort();
-
-  return {
-    showdown_id: item.id,
-    showdown_num: item.num,
-    showdown_name: item.name,
-    showdown_description_en: item.shortDesc || item.desc || '',
-    mechanics_source_key: source.key,
-    mechanics_source_mod: source.mod,
-    item_class: itemClass(item),
-    showdown_fling_power: item.fling && item.fling.basePower != null
-      ? item.fling.basePower
-      : null,
-    restricted_to: (item.itemUser || []).map(toId).sort(),
-    mega_stone: normalizeMegaStone(item.megaStone),
-    is_choice_item: Boolean(item.isChoice),
-    has_custom_logic: callbackFields.length > 0,
-    callback_fields: callbackFields,
-    legal_in_games: [],
-    legal_in_regulations: [],
-  };
-}
-
-function mergeRecord(record, item) {
-  if (record.showdown_num !== item.num) {
-    throw new Error(
-      `Showdown number mismatch for ${item.id}: ` +
-      `${record.showdown_num} and ${item.num}`
-    );
-  }
-
-  record.restricted_to = [...new Set([
-    ...record.restricted_to,
-    ...(item.itemUser || []).map(toId),
-  ])].sort();
-  record.mega_stone = {
-    ...record.mega_stone,
-    ...normalizeMegaStone(item.megaStone),
-  };
-  record.is_choice_item ||= Boolean(item.isChoice);
-
-  const callbackFields = Object.entries(item)
-    .filter(([, value]) => typeof value === 'function')
-    .map(([key]) => key);
-  record.callback_fields = [...new Set([
-    ...record.callback_fields,
-    ...callbackFields,
-  ])].sort();
-  record.has_custom_logic = record.callback_fields.length > 0;
-}
-
-const itemsById = new Map();
-
-for (const source of sources) {
-  let dex;
-  try {
-    dex = Dex.mod(source.mod);
-  } catch (error) {
-    throw new Error(
-      `Showdown mod ${source.mod} for ${source.key} is unavailable in ` +
-      `${packageDirectory}: ${error.message}`
-    );
-  }
-
-  for (const item of dex.items.all()) {
-    if (
-      !item.exists ||
-      item.isNonstandard ||
-      item.num <= 0 ||
-      item.isPokeball
-    ) continue;
-
-    let record = itemsById.get(item.id);
-    if (!record) {
-      record = createRecord(item, source);
-      itemsById.set(item.id, record);
-    } else {
-      mergeRecord(record, item);
-    }
-
-    const target = source.kind === 'regulation'
-      ? record.legal_in_regulations
-      : record.legal_in_games;
-    if (!target.includes(source.key)) target.push(source.key);
-  }
-}
-
-const items = [...itemsById.values()].sort(
-  (left, right) => left.showdown_id.localeCompare(right.showdown_id)
-);
-
-process.stdout.write(JSON.stringify(items));
-"""
-
-
 def get_bytes(url: str) -> bytes:
     """Download bytes with retries for temporary network failures."""
     request = Request(url, headers={"User-Agent": USER_AGENT})
@@ -721,170 +564,6 @@ def load_regulation_sources(path: Path) -> list[dict[str, str]]:
         )
 
     return sources
-
-
-def require_node() -> str:
-    """Return the Node.js executable required by Showdown's Dex loader."""
-    node_executable = shutil.which("node")
-    if node_executable is None:
-        raise RuntimeError(
-            "Node.js was not found. Install Node.js before running the "
-            "item importer; Showdown's own Dex loader requires it."
-        )
-    return node_executable
-
-
-def download_showdown_package() -> tuple[bytes, str]:
-    """Download the latest stable Pokémon Showdown npm package."""
-    print("Loading Pokémon Showdown package metadata...")
-    metadata = get_json(SHOWDOWN_PACKAGE_METADATA_URL)
-    version = str(metadata["version"])
-    tarball_url = str(metadata["dist"]["tarball"])
-
-    print(f"Downloading Pokémon Showdown {version}...")
-    return get_bytes(tarball_url), version
-
-
-def extract_showdown_dist(tarball: bytes, destination: Path) -> Path:
-    """Safely extract only Showdown's compiled runtime files."""
-    destination = destination.resolve()
-
-    with tarfile.open(fileobj=io.BytesIO(tarball), mode="r:gz") as archive:
-        members = [
-            member
-            for member in archive.getmembers()
-            if member.name.startswith("package/dist/")
-        ]
-        if not members:
-            raise RuntimeError(
-                "The Showdown package does not contain compiled data."
-            )
-
-        for member in members:
-            if member.issym() or member.islnk():
-                raise RuntimeError(
-                    f"Refusing link in Showdown package: {member.name}"
-                )
-
-            target = (destination / member.name).resolve()
-            try:
-                target.relative_to(destination)
-            except ValueError as error:
-                raise RuntimeError(
-                    f"Unsafe path in Showdown package: {member.name}"
-                ) from error
-
-        archive.extractall(destination, members=members, filter="data")
-
-    return destination / "package"
-
-
-def export_items(
-    showdown_package: Path,
-    node_executable: str,
-    sources: list[dict[str, str]],
-) -> list[dict[str, Any]]:
-    """Return the union of game- and regulation-legal held items."""
-    try:
-        result = subprocess.run(
-            [
-                node_executable,
-                "-e",
-                NODE_EXPORT_SCRIPT,
-                str(showdown_package),
-                json.dumps(sources),
-            ],
-            check=True,
-            capture_output=True,
-            text=True,
-        )
-    except subprocess.CalledProcessError as error:
-        details = error.stderr.strip() or "No Node.js error output."
-        raise RuntimeError(
-            f"Showdown item export failed:\n{details}"
-        ) from error
-
-    try:
-        items = json.loads(result.stdout)
-    except json.JSONDecodeError as error:
-        raise RuntimeError("Showdown returned invalid item JSON.") from error
-
-    if not isinstance(items, list):
-        raise RuntimeError("Showdown did not return an item list.")
-    return items
-
-
-def merge_showdown_item_exports(
-    *exports: list[dict[str, Any]],
-) -> list[dict[str, Any]]:
-    """Merge isolated live/archive exports, preserving live mechanics.
-
-    The first export has priority for descriptions and mechanics metadata.
-    Legality and collection-valued mechanics are combined across runtimes.
-    """
-    items_by_id: dict[str, dict[str, Any]] = {}
-
-    for exported_items in exports:
-        for incoming in exported_items:
-            showdown_id = str(incoming.get("showdown_id", ""))
-            if not showdown_id:
-                raise ValueError("Showdown returned an item without an ID.")
-
-            existing = items_by_id.get(showdown_id)
-            if existing is None:
-                items_by_id[showdown_id] = {
-                    **incoming,
-                    "restricted_to": list(incoming["restricted_to"]),
-                    "mega_stone": dict(incoming["mega_stone"]),
-                    "callback_fields": list(incoming["callback_fields"]),
-                    "legal_in_games": list(incoming["legal_in_games"]),
-                    "legal_in_regulations": list(
-                        incoming["legal_in_regulations"]
-                    ),
-                }
-                continue
-
-            if existing["showdown_num"] != incoming["showdown_num"]:
-                raise ValueError(
-                    "Showdown number mismatch across live/archive data for "
-                    f"{showdown_id}: {existing['showdown_num']} and "
-                    f"{incoming['showdown_num']}"
-                )
-
-            for key in (
-                "restricted_to",
-                "callback_fields",
-                "legal_in_games",
-                "legal_in_regulations",
-            ):
-                existing[key] = sorted(
-                    set(existing[key]) | set(incoming[key])
-                )
-
-            existing["mega_stone"] = {
-                **incoming["mega_stone"],
-                **existing["mega_stone"],
-            }
-            existing["is_choice_item"] = bool(
-                existing["is_choice_item"]
-                or incoming["is_choice_item"]
-            )
-            existing["has_custom_logic"] = bool(
-                existing["callback_fields"]
-            )
-            if not existing["showdown_description_en"]:
-                existing["showdown_description_en"] = incoming[
-                    "showdown_description_en"
-                ]
-            if existing["showdown_fling_power"] is None:
-                existing["showdown_fling_power"] = incoming[
-                    "showdown_fling_power"
-                ]
-
-    return sorted(
-        items_by_id.values(),
-        key=lambda item: str(item["showdown_id"]),
-    )
 
 
 def to_showdown_id(value: str) -> str:
@@ -1192,181 +871,71 @@ def write_json_atomically(
 
 
 def import_items(
+    snapshot: dict[str, Any],
     *,
-    limit: int | None = None,
-    workers: int = 12,
-) -> tuple[Path, list[dict[str, Any]], str]:
-    """Build, localize, validate and write the full item catalog."""
-    if limit is not None and limit < 1:
-        raise ValueError("--limit must be at least 1.")
-    if workers < 1:
-        raise ValueError("--workers must be at least 1.")
+    apply: bool = False,
+    data_directory: Path = DATA_DIRECTORY,
+    cache_directory: Path = PROJECT_DIRECTORY / ".cache" / "item-migration" / "step3b",
+) -> tuple[Path, list[dict[str, Any]], dict[str, Any]]:
+    """Preview or apply the full Showdown-centered catalog refresh."""
+    if __package__:
+        from tools.import_items_showdown import migrate_catalog, atomic_write, json_text
+    else:
+        from import_items_showdown import migrate_catalog, atomic_write, json_text
 
-    regulation_sources = load_regulation_sources(REGULATIONS_FILE)
-    regulation_ids = {source["key"] for source in regulation_sources}
-
-    node_executable = require_node()
-    showdown_commit = load_showdown_commit(REGULATIONS_FILE)
-    tarball, npm_version = download_showdown_package()
-    showdown_version = showdown_snapshot_version(
-        npm_version,
-        showdown_commit,
-    )
-
-    with tempfile.TemporaryDirectory(
-        prefix="cordys-showdown-"
-    ) as temporary_directory:
-        temporary_root = Path(temporary_directory)
-        live_package = extract_showdown_dist(
-            tarball,
-            temporary_root / "live",
-        )
-
-        regulation_mods = {
-            str(source["mod"])
-            for source in regulation_sources
-        }
-        live_mods = overlay_live_showdown_mods(
-            live_package,
-            showdown_commit,
-            regulation_mods | {"champions"},
-            required_mods={"champions"},
-        )
-        live_regulation_sources = [
-            source
-            for source in regulation_sources
-            if source["mod"] in live_mods
-        ]
-        archive_regulation_sources = [
-            source
-            for source in regulation_sources
-            if source["mod"] not in live_mods
-        ]
-
-        live_items = export_items(
-            live_package,
-            node_executable,
-            [*live_regulation_sources, *GAME_SOURCES],
-        )
-
-        archive_items: list[dict[str, Any]] = []
-        if archive_regulation_sources:
-            print(
-                "Loading archived Showdown regulation mod(s) from npm: "
-                + ", ".join(
-                    str(source["mod"])
-                    for source in archive_regulation_sources
-                )
-            )
-            archive_package = extract_showdown_dist(
-                tarball,
-                temporary_root / "archive",
-            )
-            try:
-                archive_items = export_items(
-                    archive_package,
-                    node_executable,
-                    archive_regulation_sources,
-                )
-            except RuntimeError as error:
-                archived_mods = ", ".join(
-                    str(source["mod"])
-                    for source in archive_regulation_sources
-                )
-                raise RuntimeError(
-                    "Archived regulation data is absent from both the "
-                    "pinned Showdown commit and the stable npm package "
-                    f"({archived_mods}). Preserve the last generated item "
-                    "snapshot or configure another archive source."
-                ) from error
-
-        showdown_items = merge_showdown_item_exports(
-            live_items,
-            archive_items,
-        )
-
-    if limit is not None:
-        showdown_items = showdown_items[:limit]
-
-    items = fetch_pokeapi_records(showdown_items, workers=workers)
-    for item in items:
-        item["source"] = {
-            "database": "pokeapi",
-            "legality_database": "pokemon-showdown",
-            "showdown_version": showdown_version,
-            "showdown_npm_version": npm_version,
-            "showdown_commit": showdown_commit,
-        }
-
+    items_path = data_directory / "items.json"
+    regulations = load_json(data_directory / "regulations.json")
+    previous = load_json(items_path)
+    regulation_ids = {reg["id"] for reg in regulations["regulations"]}
+    validate_items(previous, regulation_ids)
+    items, report = migrate_catalog(previous, snapshot, regulations)
+    preview = cache_directory / "items_preview.json"
+    report_path = cache_directory / "items_import_report.json"
+    # Report blockers even when preview cannot be applied; never change live data.
+    atomic_write(preview, json_text(items))
+    atomic_write(report_path, json_text(report))
+    if report["blockers"]:
+        raise ValueError(f"Item migration blocked; inspect {report_path}")
     validate_items(items, regulation_ids)
-
-    output_file = PREVIEW_OUTPUT_FILE if limit is not None else OUTPUT_FILE
-    write_json_atomically(items, output_file)
-    return output_file, items, showdown_version
+    if apply:
+        # Keep a versioned backup of the last pre-migration catalog; don't
+        # overwrite the original backup on an idempotent subsequent import.
+        backup = cache_directory / "items.json.before-step3b"
+        if not backup.exists():
+            atomic_write(backup, items_path.read_text(encoding="utf-8"))
+        if items != previous:
+            atomic_write(items_path, json_text(items))
+        return items_path, items, report
+    return preview, items, report
 
 
 def parse_arguments() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description=(
-            "Import the PokéAPI catalog for held items legal in "
-            "Generation VIII, Generation IX or a Champions regulation."
-        )
-    )
-    parser.add_argument(
-        "--limit",
-        type=int,
-        help=(
-            "Import only the first N items and write items_preview.json."
-        ),
-    )
-    parser.add_argument(
-        "--workers",
-        type=int,
-        default=12,
-        help="Parallel PokéAPI requests (default: 12).",
-    )
+    parser = argparse.ArgumentParser(description=__doc__)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--snapshot", type=Path, help="Local output of tools/showdown_data.py")
+    source.add_argument("--ref", help="Download/cache a Showdown Git ref via the shared snapshot importer")
+    parser.add_argument("--apply", action="store_true", help="Write the validated data/items.json")
     return parser.parse_args()
 
 
 def main() -> None:
-    print(
-        f"Cordy's Lab item importer {IMPORTER_VERSION} "
-        f"({IMPORTER_FILE_VERSION})"
-    )
     arguments = parse_arguments()
-    output_file, items, showdown_version = import_items(
-        limit=arguments.limit,
-        workers=arguments.workers,
-    )
-
-    game_counts = {
-        game: sum(game in item["legal_in_games"] for item in items)
-        for game in sorted(GAME_KEYS)
-    }
-    regulation_counts: dict[str, int] = {}
-    for item in items:
-        for regulation_id in item["legal_in_regulations"]:
-            regulation_counts[regulation_id] = (
-                regulation_counts.get(regulation_id, 0) + 1
-            )
-
-    name_fallbacks = sum(item["name_de_is_fallback"] for item in items)
-    description_fallbacks = sum(
-        item["description_de_is_fallback"] for item in items
-    )
-
-    print()
-    print(
-        f"Done! Imported {len(items)} PokéAPI items with legality from "
-        f"Pokémon Showdown {showdown_version}."
-    )
-    for game, count in game_counts.items():
-        print(f"{game}: {count}")
-    for regulation_id, count in sorted(regulation_counts.items()):
-        print(f"{regulation_id}: {count}")
-    print(f"German-name fallbacks: {name_fallbacks}")
-    print(f"German-description fallbacks: {description_fallbacks}")
-    print(f"Saved to: {output_file}")
+    if __package__:
+        from tools.showdown_data import load_snapshot
+    else:
+        from showdown_data import load_snapshot
+    snapshot = load_json(arguments.snapshot) if arguments.snapshot else load_snapshot(arguments.ref)
+    try:
+        path, items, report = import_items(snapshot, apply=arguments.apply)
+    except ValueError as error:
+        raise SystemExit(str(error)) from error
+    print(f"Cordy's Lab item importer {IMPORTER_VERSION}")
+    print(json.dumps({key: value for key, value in report.items()
+                      if key not in {"changes", "review_items", "name_conflicts"}},
+                     ensure_ascii=False, indent=2))
+    print(f"{'Applied' if arguments.apply else 'Preview validated'}: {path}")
+    if not arguments.apply:
+        print("Production files unchanged. Run with --apply after reviewing the report.")
 
 
 if __name__ == "__main__":

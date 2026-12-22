@@ -1,0 +1,3263 @@
+{
+    "step": "3b",
+    "commit": "8d01c971dc3896917e331e34fa43fe266fc71f93",
+    "current_regulation": "reg-m-d",
+    "catalog_size": 451,
+    "current_legal_items": 178,
+    "changed_items": 451,
+    "regulation_counts": {
+        "reg-m-a": 117,
+        "reg-m-b": 152,
+        "reg-m-c": 178,
+        "reg-m-d": 178
+    },
+    "source_counts": {
+        "battle_metadata:existing_game_catalog": 273,
+        "battle_metadata:showdown_champions": 178,
+        "description_de:existing_catalog_de": 431,
+        "description_de:reviewed_translation": 20,
+        "description_en:showdown_en": 451,
+        "fling_power:existing_catalog": 183,
+        "fling_power:showdown": 268,
+        "name_de:existing_catalog_de": 85,
+        "name_de:reviewed_name_override": 4,
+        "name_de:showdown_de": 362,
+        "name_en:showdown_en": 451
+    },
+    "new_mod_available_items": [],
+    "current_legal_not_mod_available": [],
+    "missing_current_mechanics": [],
+    "blockers": [],
+    "review_items": [],
+    "name_conflicts": [
+        {
+            "api_name": "macho-brace",
+            "showdown_de": "Machoband",
+            "retained": "Machoschiene"
+        },
+        {
+            "api_name": "deep-sea-scale",
+            "showdown_de": "Abyssplatte",
+            "retained": "Abyssschuppe"
+        },
+        {
+            "api_name": "dragon-scale",
+            "showdown_de": "Drachenhaut",
+            "retained": "Drachenschuppe"
+        },
+        {
+            "api_name": "up-grade",
+            "showdown_de": "Up-Grade",
+            "retained": "Upgrade"
+        }
+    ],
+    "changes": [
+        {
+            "api_name": "berry-juice",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "sun-stone",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "moon-stone",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "fire-stone",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "thunder-stone",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "water-stone",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "leaf-stone",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "rare-bone",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "shiny-stone",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "dusk-stone",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "dawn-stone",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "oval-stone",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "adamant-orb",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "lustrous-orb",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "cheri-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "chesto-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "pecha-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "rawst-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "aspear-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "leppa-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "oran-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "persim-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "lum-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "sitrus-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "figy-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "wiki-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "mago-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "aguav-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "iapapa-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "pomeg-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "kelpsy-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "qualot-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "hondew-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "grepa-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tamato-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "occa-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "passho-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "wacan-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "rindo-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "yache-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "chople-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "kebia-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "shuca-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "coba-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "payapa-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tanga-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "charti-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "kasib-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "haban-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "colbur-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "babiri-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "chilan-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "liechi-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "ganlon-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "salac-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "petaya-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "apicot-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "lansat-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "starf-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "enigma-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "micle-berry",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "custap-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "jaboca-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "rowap-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "bright-powder",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "white-herb",
+            "changed_fields": [
+                "callback_fields",
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "macho-brace",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "quick-claw",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "mental-herb",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "choice-band",
+            "changed_fields": [
+                "source"
+            ]
+        },
+        {
+            "api_name": "kings-rock",
+            "changed_fields": [
+                "description_en",
+                "name_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "silver-powder",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "soul-dew",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "deep-sea-tooth",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "deep-sea-scale",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "focus-band",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "scope-lens",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "metal-coat",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "leftovers",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "dragon-scale",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "light-ball",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "soft-sand",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "hard-stone",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "miracle-seed",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "black-glasses",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "black-belt",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "magnet",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "mystic-water",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "sharp-beak",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "poison-barb",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "never-melt-ice",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "spell-tag",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "twisted-spoon",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "charcoal",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "dragon-fang",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "silk-scarf",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "up-grade",
+            "changed_fields": [
+                "description_en",
+                "name_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "shell-bell",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "sea-incense",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "lax-incense",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "metal-powder",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "thick-club",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "stick",
+            "changed_fields": [
+                "source"
+            ]
+        },
+        {
+            "api_name": "wide-lens",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "muscle-band",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "wise-glasses",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "expert-belt",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "light-clay",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "life-orb",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "power-herb",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "toxic-orb",
+            "changed_fields": [
+                "source"
+            ]
+        },
+        {
+            "api_name": "flame-orb",
+            "changed_fields": [
+                "source"
+            ]
+        },
+        {
+            "api_name": "quick-powder",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "focus-sash",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "zoom-lens",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "metronome",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "iron-ball",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "lagging-tail",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "destiny-knot",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "black-sludge",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "icy-rock",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "smooth-rock",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "heat-rock",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "damp-rock",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "grip-claw",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "choice-scarf",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "sticky-barb",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "power-bracer",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "power-belt",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "power-lens",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "power-band",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "power-anklet",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "power-weight",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "shed-shell",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "big-root",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "choice-specs",
+            "changed_fields": [
+                "source"
+            ]
+        },
+        {
+            "api_name": "flame-plate",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "splash-plate",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "zap-plate",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "meadow-plate",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "icicle-plate",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "fist-plate",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "toxic-plate",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "earth-plate",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "sky-plate",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "mind-plate",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "insect-plate",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "stone-plate",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "spooky-plate",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "draco-plate",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "dread-plate",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "iron-plate",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "odd-incense",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "rock-incense",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "full-incense",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "wave-incense",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "rose-incense",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "protector",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "electirizer",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "magmarizer",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "dubious-disc",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "reaper-cloth",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "razor-claw",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "razor-fang",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "griseous-orb",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "douse-drive",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "shock-drive",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "burn-drive",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "chill-drive",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "prism-scale",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "eviolite",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "float-stone",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "rocky-helmet",
+            "changed_fields": [
+                "source"
+            ]
+        },
+        {
+            "api_name": "air-balloon",
+            "changed_fields": [
+                "source"
+            ]
+        },
+        {
+            "api_name": "red-card",
+            "changed_fields": [
+                "source"
+            ]
+        },
+        {
+            "api_name": "ring-target",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "binding-band",
+            "changed_fields": [
+                "source"
+            ]
+        },
+        {
+            "api_name": "absorb-bulb",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "cell-battery",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "eject-button",
+            "changed_fields": [
+                "source"
+            ]
+        },
+        {
+            "api_name": "pretty-wing",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "big-nugget",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "normal-gem",
+            "changed_fields": [
+                "source"
+            ]
+        },
+        {
+            "api_name": "weakness-policy",
+            "changed_fields": [
+                "source"
+            ]
+        },
+        {
+            "api_name": "assault-vest",
+            "changed_fields": [
+                "source"
+            ]
+        },
+        {
+            "api_name": "pixie-plate",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "whipped-dream",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "sachet",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "luminous-moss",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "snowball",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "safety-goggles",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "gengarite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "gardevoirite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "ampharosite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "venusaurite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "charizardite-x",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "blastoisinite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "blazikenite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "medichamite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "houndoominite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "aggronite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "banettite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tyranitarite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "scizorite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "pinsirite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "aerodactylite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "lucarionite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "abomasite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "kangaskhanite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "gyaradosite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "absolite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "charizardite-y",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "alakazite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "heracronite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "mawilite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "manectite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "garchompite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "kee-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "maranga-berry",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "latiasite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "latiosite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "swampertite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "sceptilite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "sablenite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "altarianite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "galladite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "audinite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "metagrossite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "sharpedonite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "slowbronite",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "steelixite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "pidgeotite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "glalitite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "cameruptite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "lopunnite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "salamencite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "beedrillite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "bottle-cap",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "gold-bottle-cap",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "adrenaline-orb",
+            "changed_fields": [
+                "source"
+            ]
+        },
+        {
+            "api_name": "ice-stone",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "terrain-extender",
+            "changed_fields": [
+                "source"
+            ]
+        },
+        {
+            "api_name": "protective-pads",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "electric-seed",
+            "changed_fields": [
+                "source"
+            ]
+        },
+        {
+            "api_name": "psychic-seed",
+            "changed_fields": [
+                "source"
+            ]
+        },
+        {
+            "api_name": "misty-seed",
+            "changed_fields": [
+                "source"
+            ]
+        },
+        {
+            "api_name": "grassy-seed",
+            "changed_fields": [
+                "source"
+            ]
+        },
+        {
+            "api_name": "fighting-memory",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "flying-memory",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "poison-memory",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "ground-memory",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "rock-memory",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "bug-memory",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "ghost-memory",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "steel-memory",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "fire-memory",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "water-memory",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "grass-memory",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "electric-memory",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "psychic-memory",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "ice-memory",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "dragon-memory",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "dark-memory",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "fairy-memory",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "rusted-sword",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "rusted-shield",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "fossilized-bird",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "fossilized-fish",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "fossilized-drake",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "fossilized-dino",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "strawberry-sweet",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "love-sweet",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "berry-sweet",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "clover-sweet",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "flower-sweet",
+            "changed_fields": [
+                "description_en",
+                "fling_power",
+                "source"
+            ]
+        },
+        {
+            "api_name": "star-sweet",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "ribbon-sweet",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "sweet-apple",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tart-apple",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "throat-spray",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "eject-pack",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "heavy-duty-boots",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "blunder-policy",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "room-service",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "utility-umbrella",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr00",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr01",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr02",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr03",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr04",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr05",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr06",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr07",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr08",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr09",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr10",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr11",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr12",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr13",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr14",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr15",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr16",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr17",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr18",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr19",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr20",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr21",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr22",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr23",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr24",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr25",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr26",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr27",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr28",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr29",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr30",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr31",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr32",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr33",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr34",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr35",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr36",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr37",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr38",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr39",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr40",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr41",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr42",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr43",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr44",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr45",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr46",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr47",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr48",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr49",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr50",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr51",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr52",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr53",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr54",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr55",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr56",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr57",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr58",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr59",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr60",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr61",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr62",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr63",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr64",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr65",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr66",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr67",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr68",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr69",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr70",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr71",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr72",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr73",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr74",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr75",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr76",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr77",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr78",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr79",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr80",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr81",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr82",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr83",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr84",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr85",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr86",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr87",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr88",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr89",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr90",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr91",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr92",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr93",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr94",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr95",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr96",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr97",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr98",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tr99",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "cracked-pot",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "chipped-pot",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "galarica-cuff",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "galarica-wreath",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "adamant-crystal",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "lustrous-globe",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "griseous-core",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "malicious-armor",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "booster-energy",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "ability-shield",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "clear-amulet",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "mirror-herb",
+            "changed_fields": [
+                "source"
+            ]
+        },
+        {
+            "api_name": "punching-glove",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "covert-cloak",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "loaded-dice",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "auspicious-armor",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "fairy-feather",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "wellspring-mask",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "hearthflame-mask",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "cornerstone-mask",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "source"
+            ]
+        },
+        {
+            "api_name": "syrupy-apple",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "unremarkable-teacup",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "masterpiece-teacup",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "metal-alloy",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "clefablite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "victreebelite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "starminite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "dragoninite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "meganiumite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "feraligite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "skarmorite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "froslassite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "heatranite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "emboarite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "excadrite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "scolipite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "scraftinite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "eelektrossite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "chandelurite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "chesnaughtite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "delphoxite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "greninjite",
+            "changed_fields": [
+                "description_en",
+                "mechanics",
+                "mega_stone",
+                "source"
+            ]
+        },
+        {
+            "api_name": "pyroarite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "floettite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "malamarite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "barbaracite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "dragalgite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "hawluchanite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "drampanite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "falinksite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "raichunite-x",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "raichunite-y",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "chimechite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "absolite-z",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "staraptite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "garchompite-z",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "lucarionite-z",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "golurkite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "meowsticite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "crabominite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "golisopite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "scovillainite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "baxcalibrite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tatsugirinite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "glimmoranite",
+            "changed_fields": [
+                "description_en",
+                "source"
+            ]
+        },
+        {
+            "api_name": "roseli-berry",
+            "changed_fields": [
+                "source"
+            ]
+        }
+    ]
+}

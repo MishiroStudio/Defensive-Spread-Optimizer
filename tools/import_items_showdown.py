@@ -1,13 +1,11 @@
-"""Cordy's Lab — targeted Showdown item migration, version 1 (step 3a).
+"""Cordy's Lab — full Showdown item migration, version 2 (step 3b).
 
-Preview by default. Only the 20 reviewed missing mechanics are changed;
-all identities, legality, categories and other item records stay intact.
---apply also installs a guarded extension hook in the legacy importer and
-restores the strict current-regulation unit test. No network is used.
+Pure merge of a validated current Champions snapshot and the existing catalog.
+Use tools/import_items.py (or this script as a compatibility alias).
+The former step 3a patch helpers are retained for its regression tests.
 """
 from __future__ import annotations
 
-import argparse
 import ast
 import copy
 import json
@@ -17,9 +15,9 @@ import textwrap
 import os
 
 if __package__:
-    from .item_mechanics_champions import DE, reviewed_rules, fingerprint, REVIEWED_EFFECT_HASHES
+    from .item_mechanics_champions import DE, reviewed_rules
 else:
-    from item_mechanics_champions import DE, reviewed_rules, fingerprint, REVIEWED_EFFECT_HASHES
+    from item_mechanics_champions import DE, reviewed_rules
 
 ROOT = Path(__file__).resolve().parents[1]
 MARKER = "# Step 3a: reviewed Champions item mechanics"
@@ -46,76 +44,244 @@ def atomic_write(path, content):
         temporary.unlink(missing_ok=True)
 
 
+# Known name conflicts: main-series German names already held in the existing
+# PokéAPI catalog versus older or conflicting Showdown localization. Override
+# only the exact known conflicting translation, not a future corrected one.
+NAME_CONFLICTS = {
+    "macho-brace": ("Machoband", "Machoschiene"),
+    "deep-sea-scale": ("Abyssplatte", "Abyssschuppe"),
+    "dragon-scale": ("Drachenhaut", "Drachenschuppe"),
+    "up-grade": ("Up-Grade", "Upgrade"),
+}
+
+# Reviewed clarification, not a changed effect: Slowbronite was already
+# restricted to base Slowbro by mega_stone and its structured transformation.
+REVIEWED_CLARIFICATIONS = {
+    "slowbronite": (
+        "If held by a Slowbro, this item allows it to Mega Evolve in battle.",
+        "If held by a Slowbro (not Galarian Slowbro), this item allows it to Mega Evolve.",
+    )
+}
+
+IDENTITY_AND_LEGALITY = (
+    "item_id", "api_name", "showdown_id", "showdown_num",
+    "legal_in_games", "legal_in_regulations", "category", "attributes",
+    "fling_effect",
+)
+
+
+def canonical_effect(value):
+    """Only normalize whitespace and the mathematical multiplication sign."""
+    return " ".join(value.replace("×", "x").split())
+
+
+def localized(entry, language, fields):
+    text = entry["text"].get(language, {})
+    status = entry["text"].get("de_status", {})
+    for field in fields:
+        value = text.get(field)
+        if isinstance(value, str) and value.strip():
+            if language != "de" or status.get(field) == "showdown_de":
+                return " ".join(value.split())
+    return ""
+
+
 def en_effect(entry):
-    en = entry.get("text", {}).get("en", {})
-    return en.get("shortDesc") or en.get("desc") or ""
+    return localized(entry, "en", ("shortDesc", "desc"))
 
 
-def migrate(records, snapshot, current_id):
-    if snapshot.get("schema_version") != 1 or snapshot.get("mod") != "champions":
-        raise ValueError("Expected schema 1 Champions snapshot")
+def eligible_in_mod(entry):
+    """Availability in the mod, NOT proof of legality in a named format."""
+    data = entry["data"]
+    return (not data.get("isNonstandard") and
+            isinstance(data.get("num"), int) and data["num"] > 0 and
+            not data.get("isPokeball"))
+
+
+def migrate_catalog(records, snapshot, regulations):
+    from collections import Counter
+    if __package__:
+        from .showdown_data import validate_snapshot
+        from .import_items import to_showdown_id, build_item_effect_categories
+        from .item_mechanics import build_item_mechanics
+    else:
+        from showdown_data import validate_snapshot
+        from import_items import to_showdown_id, build_item_effect_categories
+        from item_mechanics import build_item_mechanics
+
+    validate_snapshot(snapshot, snapshot.get("commit", ""))
+    current_id = regulations["current_regulation_id"]
+    reg_ids = {reg["id"] for reg in regulations["regulations"]}
+    if current_id not in reg_ids:
+        raise ValueError(f"Unknown current regulation: {current_id}")
     table = snapshot["tables"]["Items"]
-    result = copy.deepcopy(records)
-    changes = []
-    audit = []
-    encountered = set()
-    blockers = []
-    for item in result:
+    by_id = {item["showdown_id"]: item for item in records}
+    if len(by_id) != len(records):
+        raise ValueError("Duplicate Showdown IDs in existing catalog")
+    unknown_available = sorted(key for key, entry in table.items()
+                               if eligible_in_mod(entry) and key not in by_id)
+    blockers = [f"New Champions-available item needs catalog identity and legality: {key}"
+                for key in unknown_available]
+    changes, review_items, name_conflicts = [], [], []
+    source_counts = Counter()
+    updated = []
+    for old in records:
+        item = copy.deepcopy(old)
+        updated.append(item)
         name = item["api_name"]
-        if name in encountered:
-            raise ValueError(f"Duplicate item {name}")
-        encountered.add(name)
         entry = table.get(item["showdown_id"])
-        if name not in DE:
-            if item.get("legal_in_regulations"):
-                before = item.get("mechanics", {}).get("summary_en", "")
-                current = en_effect(entry) if entry else ""
-                if not current or fingerprint(before) != fingerprint(current):
-                    audit.append({"api_name": name, "previous_summary_en": before, "snapshot_summary_en": current or None})
-            continue
         if not entry:
-            blockers.append(f"{name}: missing Showdown entry")
-            continue
-        en = entry["text"]["en"]
-        de = entry["text"]["de"]
-        statuses = entry["text"]["de_status"]
-        description = en_effect(entry)
-        curated = reviewed_rules({**item, "showdown_description_en": description})
-        if curated is None:
-            blockers.append(f"{name}: Showdown description differs from reviewed mechanics")
+            blockers.append(f"{name}: item missing from Showdown snapshot")
             continue
         data = entry["data"]
-        if data.get("num") != item.get("showdown_num"):
-            blockers.append(f"{name}: Showdown number mismatch")
+        if data.get("num") != item["showdown_num"]:
+            blockers.append(f"{name}: Showdown number mismatch; preserve PokéAPI identity")
             continue
-        tags, rules = curated
-        before = copy.deepcopy(item)
-        item["name_en"] = en.get("name") or data["name"]
-        if statuses.get("name") == "showdown_de" and de.get("name"):
-            item["name_de"] = de["name"]
-            item["name_de_is_fallback"] = False
+
+        description = en_effect(entry)
+        en_name = localized(entry, "en", ("name",)) or data.get("name")
+        if not description or not en_name:
+            blockers.append(f"{name}: missing English Showdown name or description")
+            continue
+
+        mechanics = item["mechanics"]
+        old_summary = mechanics["summary_en"]
+        equal_effect = canonical_effect(old_summary) == canonical_effect(description)
+        reviewed_clarification = REVIEWED_CLARIFICATIONS.get(name) == (old_summary, description)
+        safe_effect = equal_effect or reviewed_clarification
+        champions = bool(item["legal_in_regulations"])
+        structured = mechanics["status"] == "structured"
+        if not safe_effect:
+            review_items.append({"api_name": name, "old_summary_en": old_summary,
+                                 "new_summary_en": description, "structured": structured})
+            if structured or champions:
+                blockers.append(f"{name}: changed battle effect needs review before applying")
+
+        # Keep the original API ID, slug, art mapping and legacy membership.
+        item["name_en"] = en_name
         item["description_en"] = description
-        translation = next((de[key] for key in ("shortDesc", "desc") if statuses.get(key) == "showdown_de" and de.get(key)), None)
-        item["description_de"] = translation or DE[name]
-        item["description_de_is_fallback"] = False  # German text, not English fallback
-        item["mechanics"] = {"schema_version": 1, "status": "structured", "source": {"database": "pokemon-showdown", "mod": "champions"}, "summary_en": description, "tags": sorted(set(tags)), "rules": rules}
-        item["is_choice_item"] = bool(data.get("isChoice", False))
-        changes.append({"api_name": name, "changed_fields": sorted(k for k in item if before.get(k) != item[k]), "description_de_source": "showdown_de" if translation else "curated_translation", "rules": rules})
-    missing = sorted(set(DE) - encountered)
-    if missing:
-        blockers.append("Missing reviewed catalog items: " + ", ".join(missing))
-    current = [item for item in result if current_id in item.get("legal_in_regulations", [])]
+        fields = {"name_en": "showdown_en", "description_en": "showdown_en"}
+        de_name = localized(entry, "de", ("name",))
+        conflict = NAME_CONFLICTS.get(name)
+        if conflict and de_name == conflict[0]:
+            name_conflicts.append({"api_name": name, "showdown_de": de_name,
+                                   "retained": conflict[1]})
+            item["name_de"], item["name_de_is_fallback"] = conflict[1], False
+            fields["name_de"] = "reviewed_name_override"
+        elif de_name:
+            item["name_de"], item["name_de_is_fallback"] = de_name, False
+            fields["name_de"] = "showdown_de"
+        elif not old["name_de_is_fallback"] and old["name_de"].strip():
+            fields["name_de"] = "existing_catalog_de"
+        else:
+            item["name_de"], item["name_de_is_fallback"] = en_name, True
+            fields["name_de"] = "english_fallback"
+
+        de_description = localized(entry, "de", ("shortDesc", "desc"))
+        # Reuse the reviewed Champions translations only with matching EN text.
+        if de_description:
+            item["description_de"], item["description_de_is_fallback"] = de_description, False
+            fields["description_de"] = "showdown_de"
+        elif name in DE and reviewed_rules({**item, "showdown_description_en": description}):
+            item["description_de"], item["description_de_is_fallback"] = DE[name], False
+            fields["description_de"] = "reviewed_translation"
+        elif safe_effect and not old["description_de_is_fallback"] and old["description_de"].strip():
+            fields["description_de"] = "existing_catalog_de"
+        else:
+            # A changed effect must not carry a stale German description.
+            item["description_de"], item["description_de_is_fallback"] = description, True
+            fields["description_de"] = "english_fallback"
+
+        # Raw snapshot properties are authoritative for Champions; for
+        # main-series-only items retain historical mechanics/holder restrictions.
+        # Fling is a partial raw table: absent basePower is NOT a zero.
+        fling = data.get("fling") or {}
+        if isinstance(fling.get("basePower"), int) and not isinstance(fling["basePower"], bool):
+            if champions or safe_effect:
+                item["fling_power"] = fling["basePower"]
+                fields["fling_power"] = "showdown"
+            else:
+                fields["fling_power"] = "existing_catalog"
+        else:
+            fields["fling_power"] = "existing_catalog"
+
+        callbacks = entry.get("omitted_callbacks", [])
+        if champions:
+            mega = data.get("megaStone") or {}
+            if isinstance(mega, str):
+                mega = {"result": mega}
+            if not isinstance(mega, dict):
+                blockers.append(f"{name}: unsupported megaStone value")
+                continue
+            mega_map = {to_showdown_id(base): to_showdown_id(target) for base, target in mega.items()}
+            holders = sorted({to_showdown_id(holder) for holder in data.get("itemUser", [])})
+            item_class = "mega-stone" if mega_map else "berry" if data.get("isBerry") else "held-item"
+            choice = bool(data.get("isChoice"))
+            if structured and (item_class != old["item_class"] or choice != old["is_choice_item"]
+                               or (holders != old["restricted_to"] and not mega_map)):
+                blockers.append(f"{name}: changed structured metadata needs review")
+            item.update(mega_stone=mega_map, restricted_to=holders,
+                        item_class=item_class, is_choice_item=choice,
+                        callback_fields=sorted({cb for cb in callbacks if "." not in cb}),
+                        has_custom_logic=bool(callbacks))
+            if item_class != old["item_class"] or bool(mega_map) != bool(old["mega_stone"]):
+                item["effect_categories"] = build_item_effect_categories(item)
+            fields["battle_metadata"] = "showdown_champions"
+            if mega_map and safe_effect and mega_map != old["mega_stone"]:
+                # Mega evolution is directly representable from Showdown's map;
+                # regenerate only that rule instead of overwriting other rules.
+                mechanics = build_item_mechanics({
+                    **item, "showdown_description_en": description,
+                    "mechanics_source_mod": "champions",
+                })
+                item["mechanics"] = mechanics
+        else:
+            fields["battle_metadata"] = "existing_game_catalog"
+
+        if champions or safe_effect:
+            item["mechanics"]["summary_en"] = description
+        if champions:
+            item["mechanics"]["source"]["mod"] = "champions"
+
+        # Source metadata differentiates this snapshot from older legality.
+        prev_source = old.get("source", {})
+        item["source"] = {
+            "database": "pokemon-showdown",
+            "showdown_commit": snapshot["commit"],
+            "showdown_version": "git-" + snapshot["commit"],
+            "legality_database": prev_source.get("legality_database", "pokemon-showdown"),
+            "legality_showdown_commit": prev_source.get("legality_showdown_commit",
+                prev_source.get("showdown_commit") or regulations.get("source", {}).get("commit")),
+            "metadata_database": "pokeapi",
+            "field_sources": fields,
+        }
+        source_counts.update(f"{field}:{source}" for field, source in fields.items())
+        for field in IDENTITY_AND_LEGALITY:
+            if old[field] != item[field]:
+                raise ValueError(f"{name}: unexpectedly changed {field}")
+        changed = sorted(key for key in item if old.get(key) != item[key])
+        if changed:
+            changes.append({"api_name": name, "changed_fields": changed})
+
+    current = [item for item in updated if current_id in item["legal_in_regulations"]]
+    missing_rules = sorted(item["api_name"] for item in current if item["mechanics"]["status"] != "structured")
     if not current:
         blockers.append(f"No legal items in {current_id}")
-    unstructured = sorted(item["api_name"] for item in current if item.get("mechanics", {}).get("status") != "structured")
-    if unstructured:
-        blockers.append("Remaining unstructured legal items: " + ", ".join(unstructured))
-    for old, new in zip(records, result):
-        for field in ("item_id", "api_name", "showdown_id", "showdown_num", "legal_in_regulations", "legal_in_games", "effect_categories", "mega_stone", "restricted_to"):
-            if old.get(field) != new.get(field):
-                raise ValueError(f"Unexpected change to {field}: {old['api_name']}")
-    report = {"commit": snapshot["commit"], "current_regulation": current_id, "catalog_size": len(result), "current_legal_items": len(current), "reviewed_items": len(changes), "changed_items": sum(bool(x["changed_fields"]) for x in changes), "remaining_unstructured": unstructured, "blockers": blockers, "changes": changes, "other_champions_description_differences_for_review": audit}
-    return result, report
+    if missing_rules:
+        blockers.append("Missing structured mechanics: " + ", ".join(missing_rules))
+    return updated, {
+        "step": "3b", "commit": snapshot["commit"],
+        "current_regulation": current_id, "catalog_size": len(updated),
+        "current_legal_items": len(current), "changed_items": len(changes),
+        "regulation_counts": {reg: sum(reg in item["legal_in_regulations"] for item in updated)
+                              for reg in sorted(reg_ids)},
+        "source_counts": dict(sorted(source_counts.items())),
+        "new_mod_available_items": unknown_available,
+        "current_legal_not_mod_available": [item["api_name"] for item in current
+            if item["showdown_id"] not in table or not eligible_in_mod(table[item["showdown_id"]])],
+        "missing_current_mechanics": missing_rules, "blockers": blockers,
+        "review_items": review_items, "name_conflicts": name_conflicts, "changes": changes,
+    }
 
 
 def patch_mechanics(source):
@@ -182,50 +348,12 @@ def patch_test(source):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--snapshot", type=Path, required=True)
-    parser.add_argument("--apply", action="store_true", help="Write the validated catalog and restore strict tests")
-    args = parser.parse_args()
-    items_path = ROOT / "data" / "items.json"
-    regs = read_json(ROOT / "data" / "regulations.json")
-    current_id = regs["current_regulation_id"]
-    result, report = migrate(read_json(items_path), read_json(args.snapshot), current_id)
-    cache = ROOT / ".cache" / "item-migration"
-    atomic_write(cache / "items_preview.json", json_text(result))
-    atomic_write(cache / "items_import_report.json", json_text(report))
-    print(json.dumps({k: v for k, v in report.items() if k not in {"changes", "other_champions_description_differences_for_review"}}, indent=2, ensure_ascii=False))
-    print(f"Report: {cache / 'items_import_report.json'}")
-    if report["blockers"]:
-        raise SystemExit("Migration blocked; production files untouched.")
-    # Use the actual installed project validator (not a substitute schema).
+    """Compatibility entry point; all full imports use the production importer."""
     if __package__:
-        from .import_items import validate_items
+        from .import_items import main as importer_main
     else:
-        from import_items import validate_items
-    validate_items(result, {reg["id"] for reg in regs["regulations"]})
-    if not args.apply:
-        print("Preview validated; no production files changed.")
-        return
-    mechanics_path = ROOT / "tools" / "item_mechanics.py"
-    test_path = ROOT / "tests" / "test_items.py"
-    # Prepare and compile both patches before touching any production file.
-    new_mechanics = patch_mechanics(mechanics_path.read_text(encoding="utf-8"))
-    new_test = patch_test(test_path.read_text(encoding="utf-8"))
-    compile(new_mechanics, str(mechanics_path), "exec")
-    compile(new_test, str(test_path), "exec")
-    # Preserve originals in ignored cache; rollback if an actual write fails.
-    paths = (items_path, mechanics_path, test_path)
-    previous = {path: path.read_text(encoding="utf-8") for path in paths}
-    for path, content in previous.items():
-        atomic_write(cache / (path.name + ".before-step3a"), content)
-    try:
-        for path, content in zip(paths, (json_text(result), new_mechanics, new_test)):
-            atomic_write(path, content)
-    except BaseException:
-        for path, content in previous.items():
-            atomic_write(path, content)
-        raise
-    print("Applied. Run Python and PWA tests before committing.")
+        from import_items import main as importer_main
+    importer_main()
 
 
 if __name__ == "__main__":
