@@ -1,0 +1,633 @@
+{
+    "commit": "8d01c971dc3896917e331e34fa43fe266fc71f93",
+    "current_regulation": "reg-m-d",
+    "catalog_size": 451,
+    "current_legal_items": 178,
+    "reviewed_items": 20,
+    "changed_items": 20,
+    "remaining_unstructured": [],
+    "blockers": [],
+    "changes": [
+        {
+            "api_name": "choice-band",
+            "changed_fields": [
+                "description_de",
+                "description_en",
+                "mechanics"
+            ],
+            "description_de_source": "curated_translation",
+            "rules": [
+                {
+                    "type": "stat-multiplier",
+                    "trigger": "calculate-stat",
+                    "stat": "attack",
+                    "multiplier": {
+                        "numerator": 3,
+                        "denominator": 2
+                    }
+                },
+                {
+                    "type": "choice-lock",
+                    "trigger": "after-first-move-selected",
+                    "lock_to": "first-executed-move"
+                }
+            ]
+        },
+        {
+            "api_name": "stick",
+            "changed_fields": [
+                "description_de",
+                "description_en",
+                "mechanics"
+            ],
+            "description_de_source": "curated_translation",
+            "rules": [
+                {
+                    "type": "critical-hit-stage-modifier",
+                    "trigger": "calculate-critical-hit-rate",
+                    "stages": 2,
+                    "conditions": {
+                        "holder_base_species": [
+                            "farfetchd",
+                            "sirfetchd"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "api_name": "toxic-orb",
+            "changed_fields": [
+                "description_de",
+                "description_en",
+                "mechanics"
+            ],
+            "description_de_source": "curated_translation",
+            "rules": [
+                {
+                    "type": "inflict-status",
+                    "trigger": "end-of-turn",
+                    "target": "holder",
+                    "status": "bad-poison",
+                    "conditions": {
+                        "respect_status_immunity": true
+                    }
+                }
+            ]
+        },
+        {
+            "api_name": "flame-orb",
+            "changed_fields": [
+                "description_de",
+                "description_en",
+                "mechanics"
+            ],
+            "description_de_source": "curated_translation",
+            "rules": [
+                {
+                    "type": "inflict-status",
+                    "trigger": "end-of-turn",
+                    "target": "holder",
+                    "status": "burn",
+                    "conditions": {
+                        "respect_status_immunity": true
+                    }
+                }
+            ]
+        },
+        {
+            "api_name": "choice-specs",
+            "changed_fields": [
+                "description_de",
+                "description_en",
+                "mechanics"
+            ],
+            "description_de_source": "curated_translation",
+            "rules": [
+                {
+                    "type": "stat-multiplier",
+                    "trigger": "calculate-stat",
+                    "stat": "special-attack",
+                    "multiplier": {
+                        "numerator": 3,
+                        "denominator": 2
+                    }
+                },
+                {
+                    "type": "choice-lock",
+                    "trigger": "after-first-move-selected",
+                    "lock_to": "first-executed-move"
+                }
+            ]
+        },
+        {
+            "api_name": "rocky-helmet",
+            "changed_fields": [
+                "description_de",
+                "description_en",
+                "mechanics"
+            ],
+            "description_de_source": "curated_translation",
+            "rules": [
+                {
+                    "type": "hp-loss",
+                    "trigger": "after-contact-hit",
+                    "target": "attacker",
+                    "amount": {
+                        "kind": "fraction",
+                        "value": {
+                            "numerator": 1,
+                            "denominator": 6
+                        },
+                        "basis": "attacker-base-max-hp"
+                    },
+                    "conditions": {
+                        "requires_contact": true,
+                        "respect_indirect_damage_immunity": true
+                    }
+                }
+            ]
+        },
+        {
+            "api_name": "air-balloon",
+            "changed_fields": [
+                "description_de",
+                "description_en",
+                "mechanics"
+            ],
+            "description_de_source": "curated_translation",
+            "rules": [
+                {
+                    "type": "airborne-holder",
+                    "trigger": "determine-grounded-state",
+                    "conditions": {
+                        "respect_grounding_effects": true
+                    }
+                },
+                {
+                    "type": "remove-item",
+                    "trigger": "after-damaging-hit-or-substitute-hit",
+                    "target": "holder",
+                    "consume_item": true
+                }
+            ]
+        },
+        {
+            "api_name": "red-card",
+            "changed_fields": [
+                "description_de",
+                "description_en",
+                "mechanics"
+            ],
+            "description_de_source": "curated_translation",
+            "rules": [
+                {
+                    "type": "force-switch",
+                    "trigger": "after-damaging-move",
+                    "target": "attacker",
+                    "replacement": "random-ally",
+                    "conditions": {
+                        "holder_survives": true,
+                        "attacker_has_available_ally": true,
+                        "attacker_is_active": true,
+                        "attacker_survives": true,
+                        "no_pending_forced_switch": true
+                    },
+                    "consume_even_if_drag_out_blocked": true,
+                    "consume_item": true
+                }
+            ]
+        },
+        {
+            "api_name": "binding-band",
+            "changed_fields": [
+                "description_de",
+                "description_en",
+                "mechanics"
+            ],
+            "description_de_source": "curated_translation",
+            "rules": [
+                {
+                    "type": "partial-trap-damage-override",
+                    "trigger": "partial-trap-residual",
+                    "amount": {
+                        "kind": "fraction",
+                        "value": {
+                            "numerator": 1,
+                            "denominator": 6
+                        },
+                        "basis": "target-base-max-hp"
+                    }
+                }
+            ]
+        },
+        {
+            "api_name": "eject-button",
+            "changed_fields": [
+                "description_de",
+                "description_en",
+                "mechanics"
+            ],
+            "description_de_source": "curated_translation",
+            "rules": [
+                {
+                    "type": "force-switch",
+                    "trigger": "after-damaging-move",
+                    "target": "holder",
+                    "replacement": "chosen-ally",
+                    "conditions": {
+                        "holder_survives": true,
+                        "holder_has_available_ally": true,
+                        "excludes_future_move": true,
+                        "no_pending_switch": true
+                    },
+                    "cancel_attacker_switch_on_use": true,
+                    "consume_item": true
+                }
+            ]
+        },
+        {
+            "api_name": "normal-gem",
+            "changed_fields": [
+                "description_de",
+                "description_en",
+                "mechanics"
+            ],
+            "description_de_source": "curated_translation",
+            "rules": [
+                {
+                    "type": "base-power-multiplier",
+                    "trigger": "modify-base-power",
+                    "multiplier": {
+                        "numerator": 5325,
+                        "denominator": 4096
+                    },
+                    "conditions": {
+                        "move_types": [
+                            "normal"
+                        ],
+                        "move_categories": [
+                            "physical",
+                            "special"
+                        ],
+                        "requires_successful_primary_hit": true,
+                        "excludes_self_target": true,
+                        "excludes_pledge_combo": true
+                    },
+                    "duration": "current-move",
+                    "consume_item": true
+                }
+            ]
+        },
+        {
+            "api_name": "weakness-policy",
+            "changed_fields": [
+                "description_de",
+                "description_en",
+                "mechanics"
+            ],
+            "description_de_source": "curated_translation",
+            "rules": [
+                {
+                    "type": "boost-stat-stages",
+                    "trigger": "after-damaging-hit",
+                    "stages": {
+                        "attack": 2,
+                        "special-attack": 2
+                    },
+                    "conditions": {
+                        "requires_super_effective": true
+                    },
+                    "consume_item": true
+                }
+            ]
+        },
+        {
+            "api_name": "assault-vest",
+            "changed_fields": [
+                "description_de",
+                "description_en",
+                "mechanics"
+            ],
+            "description_de_source": "curated_translation",
+            "rules": [
+                {
+                    "type": "stat-multiplier",
+                    "trigger": "calculate-stat",
+                    "stat": "special-defense",
+                    "multiplier": {
+                        "numerator": 3,
+                        "denominator": 2
+                    }
+                },
+                {
+                    "type": "restrict-move-selection",
+                    "trigger": "select-move",
+                    "allowed_categories": [
+                        "physical",
+                        "special"
+                    ]
+                }
+            ]
+        },
+        {
+            "api_name": "adrenaline-orb",
+            "changed_fields": [
+                "description_de",
+                "description_en",
+                "mechanics",
+                "name_de"
+            ],
+            "description_de_source": "curated_translation",
+            "rules": [
+                {
+                    "type": "boost-stat-stages",
+                    "trigger": "after-stat-stage-change",
+                    "stages": {
+                        "speed": 1
+                    },
+                    "conditions": {
+                        "source_ability": "intimidate",
+                        "holder_speed_below_max": true,
+                        "attack_change_not_zero": true
+                    },
+                    "consume_item": true
+                }
+            ]
+        },
+        {
+            "api_name": "terrain-extender",
+            "changed_fields": [
+                "description_de",
+                "description_en",
+                "mechanics"
+            ],
+            "description_de_source": "curated_translation",
+            "rules": [
+                {
+                    "type": "duration-override",
+                    "trigger": "create-field-effect",
+                    "effects": [
+                        "electric-terrain",
+                        "grassy-terrain",
+                        "misty-terrain",
+                        "psychic-terrain"
+                    ],
+                    "turns": 8
+                }
+            ]
+        },
+        {
+            "api_name": "electric-seed",
+            "changed_fields": [
+                "description_de",
+                "description_en",
+                "mechanics"
+            ],
+            "description_de_source": "curated_translation",
+            "rules": [
+                {
+                    "type": "boost-stat-stages",
+                    "trigger": "on-terrain-present",
+                    "stages": {
+                        "defense": 1
+                    },
+                    "conditions": {
+                        "terrain": "electric-terrain"
+                    },
+                    "consume_item": true
+                }
+            ]
+        },
+        {
+            "api_name": "psychic-seed",
+            "changed_fields": [
+                "description_de",
+                "description_en",
+                "mechanics"
+            ],
+            "description_de_source": "curated_translation",
+            "rules": [
+                {
+                    "type": "boost-stat-stages",
+                    "trigger": "on-terrain-present",
+                    "stages": {
+                        "special-defense": 1
+                    },
+                    "conditions": {
+                        "terrain": "psychic-terrain"
+                    },
+                    "consume_item": true
+                }
+            ]
+        },
+        {
+            "api_name": "misty-seed",
+            "changed_fields": [
+                "description_de",
+                "description_en",
+                "mechanics"
+            ],
+            "description_de_source": "curated_translation",
+            "rules": [
+                {
+                    "type": "boost-stat-stages",
+                    "trigger": "on-terrain-present",
+                    "stages": {
+                        "special-defense": 1
+                    },
+                    "conditions": {
+                        "terrain": "misty-terrain"
+                    },
+                    "consume_item": true
+                }
+            ]
+        },
+        {
+            "api_name": "grassy-seed",
+            "changed_fields": [
+                "description_de",
+                "description_en",
+                "mechanics"
+            ],
+            "description_de_source": "curated_translation",
+            "rules": [
+                {
+                    "type": "boost-stat-stages",
+                    "trigger": "on-terrain-present",
+                    "stages": {
+                        "defense": 1
+                    },
+                    "conditions": {
+                        "terrain": "grassy-terrain"
+                    },
+                    "consume_item": true
+                }
+            ]
+        },
+        {
+            "api_name": "mirror-herb",
+            "changed_fields": [
+                "description_de",
+                "description_en",
+                "mechanics"
+            ],
+            "description_de_source": "curated_translation",
+            "rules": [
+                {
+                    "type": "copy-stat-stage-increases",
+                    "trigger": "after-opposing-stat-stage-increase",
+                    "target": "holder",
+                    "consume_item": true
+                }
+            ]
+        }
+    ],
+    "other_champions_description_differences_for_review": [
+        {
+            "api_name": "bright-powder",
+            "previous_summary_en": "The accuracy of attacks against the holder is 0.9x.",
+            "snapshot_summary_en": "The accuracy of attacks against the holder is 0.9×."
+        },
+        {
+            "api_name": "silver-powder",
+            "previous_summary_en": "Holder's Bug-type attacks have 1.2x power.",
+            "snapshot_summary_en": "Holder's Bug-type attacks have 1.2× power."
+        },
+        {
+            "api_name": "metal-coat",
+            "previous_summary_en": "Holder's Steel-type attacks have 1.2x power.",
+            "snapshot_summary_en": "Holder's Steel-type attacks have 1.2× power."
+        },
+        {
+            "api_name": "soft-sand",
+            "previous_summary_en": "Holder's Ground-type attacks have 1.2x power.",
+            "snapshot_summary_en": "Holder's Ground-type attacks have 1.2× power."
+        },
+        {
+            "api_name": "hard-stone",
+            "previous_summary_en": "Holder's Rock-type attacks have 1.2x power.",
+            "snapshot_summary_en": "Holder's Rock-type attacks have 1.2× power."
+        },
+        {
+            "api_name": "miracle-seed",
+            "previous_summary_en": "Holder's Grass-type attacks have 1.2x power.",
+            "snapshot_summary_en": "Holder's Grass-type attacks have 1.2× power."
+        },
+        {
+            "api_name": "black-glasses",
+            "previous_summary_en": "Holder's Dark-type attacks have 1.2x power.",
+            "snapshot_summary_en": "Holder's Dark-type attacks have 1.2× power."
+        },
+        {
+            "api_name": "black-belt",
+            "previous_summary_en": "Holder's Fighting-type attacks have 1.2x power.",
+            "snapshot_summary_en": "Holder's Fighting-type attacks have 1.2× power."
+        },
+        {
+            "api_name": "magnet",
+            "previous_summary_en": "Holder's Electric-type attacks have 1.2x power.",
+            "snapshot_summary_en": "Holder's Electric-type attacks have 1.2× power."
+        },
+        {
+            "api_name": "mystic-water",
+            "previous_summary_en": "Holder's Water-type attacks have 1.2x power.",
+            "snapshot_summary_en": "Holder's Water-type attacks have 1.2× power."
+        },
+        {
+            "api_name": "sharp-beak",
+            "previous_summary_en": "Holder's Flying-type attacks have 1.2x power.",
+            "snapshot_summary_en": "Holder's Flying-type attacks have 1.2× power."
+        },
+        {
+            "api_name": "poison-barb",
+            "previous_summary_en": "Holder's Poison-type attacks have 1.2x power.",
+            "snapshot_summary_en": "Holder's Poison-type attacks have 1.2× power."
+        },
+        {
+            "api_name": "never-melt-ice",
+            "previous_summary_en": "Holder's Ice-type attacks have 1.2x power.",
+            "snapshot_summary_en": "Holder's Ice-type attacks have 1.2× power."
+        },
+        {
+            "api_name": "spell-tag",
+            "previous_summary_en": "Holder's Ghost-type attacks have 1.2x power.",
+            "snapshot_summary_en": "Holder's Ghost-type attacks have 1.2× power."
+        },
+        {
+            "api_name": "twisted-spoon",
+            "previous_summary_en": "Holder's Psychic-type attacks have 1.2x power.",
+            "snapshot_summary_en": "Holder's Psychic-type attacks have 1.2× power."
+        },
+        {
+            "api_name": "charcoal",
+            "previous_summary_en": "Holder's Fire-type attacks have 1.2x power.",
+            "snapshot_summary_en": "Holder's Fire-type attacks have 1.2× power."
+        },
+        {
+            "api_name": "dragon-fang",
+            "previous_summary_en": "Holder's Dragon-type attacks have 1.2x power.",
+            "snapshot_summary_en": "Holder's Dragon-type attacks have 1.2× power."
+        },
+        {
+            "api_name": "silk-scarf",
+            "previous_summary_en": "Holder's Normal-type attacks have 1.2x power.",
+            "snapshot_summary_en": "Holder's Normal-type attacks have 1.2× power."
+        },
+        {
+            "api_name": "wide-lens",
+            "previous_summary_en": "The accuracy of attacks by the holder is 1.1x.",
+            "snapshot_summary_en": "The accuracy of attacks by the holder is 1.1×."
+        },
+        {
+            "api_name": "muscle-band",
+            "previous_summary_en": "Holder's physical attacks have 1.1x power.",
+            "snapshot_summary_en": "Holder's physical attacks have 1.1× power."
+        },
+        {
+            "api_name": "wise-glasses",
+            "previous_summary_en": "Holder's special attacks have 1.1x power.",
+            "snapshot_summary_en": "Holder's special attacks have 1.1× power."
+        },
+        {
+            "api_name": "expert-belt",
+            "previous_summary_en": "Holder's attacks that are super effective against the target do 1.2x damage.",
+            "snapshot_summary_en": "Holder's attacks that are super effective against the target do 1.2× damage."
+        },
+        {
+            "api_name": "life-orb",
+            "previous_summary_en": "Holder's attacks do 1.3x damage, and it loses 1/10 its max HP after the attack.",
+            "snapshot_summary_en": "Holder's attacks do 1.3× damage, and it loses 1/10 its max HP after the attack."
+        },
+        {
+            "api_name": "zoom-lens",
+            "previous_summary_en": "The accuracy of attacks by the holder is 1.2x if it moves after its target.",
+            "snapshot_summary_en": "The accuracy of attacks by the holder is 1.2× if it moves after its target."
+        },
+        {
+            "api_name": "metronome",
+            "previous_summary_en": "Damage of moves used on consecutive turns is increased. Max 2x after 5 turns.",
+            "snapshot_summary_en": "Damage of moves used on consecutive turns is increased. Max 2× after 5 turns."
+        },
+        {
+            "api_name": "choice-scarf",
+            "previous_summary_en": "Holder's Speed is 1.5x, but it can only select the first move it executes.",
+            "snapshot_summary_en": "Holder's Speed is 1.5×, but it can only select the first move it executes."
+        },
+        {
+            "api_name": "big-root",
+            "previous_summary_en": "Holder gains 1.3x HP from draining/Aqua Ring/Ingrain/Leech Seed/Strength Sap.",
+            "snapshot_summary_en": "Holder gains 1.3× HP from draining/Aqua Ring/Ingrain/Leech Seed/Strength Sap."
+        },
+        {
+            "api_name": "slowbronite",
+            "previous_summary_en": "If held by a Slowbro, this item allows it to Mega Evolve in battle.",
+            "snapshot_summary_en": "If held by a Slowbro (not Galarian Slowbro), this item allows it to Mega Evolve."
+        },
+        {
+            "api_name": "fairy-feather",
+            "previous_summary_en": "Holder's Fairy-type attacks have 1.2x power.",
+            "snapshot_summary_en": "Holder's Fairy-type attacks have 1.2× power."
+        }
+    ]
+}

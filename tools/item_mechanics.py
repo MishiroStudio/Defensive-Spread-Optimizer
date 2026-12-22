@@ -702,6 +702,21 @@ def build_item_mechanics(item: dict[str, Any]) -> dict[str, Any]:
             rules,
         )
 
+    # Step 3a: reviewed Champions item mechanics
+    if __package__:
+        from .item_mechanics_champions import reviewed_rules
+    else:
+        from item_mechanics_champions import reviewed_rules
+    additional = reviewed_rules(item)
+    if additional is not None:
+        tags, rules = additional
+        return structured(
+            item["showdown_description_en"],
+            item["mechanics_source_mod"],
+            tags,
+            rules,
+        )
+
     return unstructured(
         item["showdown_description_en"],
         item["mechanics_source_mod"],

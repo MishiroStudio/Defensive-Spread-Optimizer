@@ -95,37 +95,7 @@ class ItemCatalogTests(unittest.TestCase):
         current_items = [item for item in self.records if current_id in item["legal_in_regulations"]]
         self.assertTrue(current_items, f"No legal items for {current_id}")
         unstructured = [item["api_name"] for item in current_items if item["mechanics"]["status"] != "structured"]
-        # TODO: Remove exceptions after item migration (step 3).
-        known_missing = {
-            "choice-band",
-            "stick",
-            "toxic-orb",
-            "flame-orb",
-            "choice-specs",
-            "rocky-helmet",
-            "air-balloon",
-            "red-card",
-            "binding-band",
-            "eject-button",
-            "normal-gem",
-            "weakness-policy",
-            "assault-vest",
-            "adrenaline-orb",
-            "terrain-extender",
-            "electric-seed",
-            "psychic-seed",
-            "misty-seed",
-            "grassy-seed",
-            "mirror-herb",
-        } if current_id == "reg-m-d" else set()
-
-        unexpected = sorted(set(unstructured) - known_missing)
-
-        self.assertEqual(
-            unexpected,
-            [],
-            f"Unexpected missing item mechanics in {current_id}",
-        )
+        self.assertEqual(unstructured, [], f"Items with missing structured mechanics in {current_id}")
 
     def test_life_orb_has_damage_and_hp_loss_rules(self) -> None:
         mechanics = self.records_by_api_name["life-orb"]["mechanics"]

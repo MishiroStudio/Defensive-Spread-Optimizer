@@ -4405,8 +4405,8 @@
         "name_en": "Choice Band",
         "name_de": "Wahlband",
         "name_de_is_fallback": false,
-        "description_en": "Held: Increases Attack by 50%, but restricts the holder to only one move.",
-        "description_de": "Ein Item zum Tragen. Erhöht den Angriff, aber nur eine Attacke ist einsetzbar.",
+        "description_en": "Holder's Attack is 1.5×, but it can only select the first move it executes.",
+        "description_de": "Erhöht den Angriff des Trägers auf das 1,5-Fache. Es kann nur die zuerst ausgeführte Attacke gewählt werden.",
         "description_de_is_fallback": false,
         "category": "choice",
         "item_class": "held-item",
@@ -4435,14 +4435,32 @@
         ],
         "mechanics": {
             "schema_version": 1,
-            "status": "unstructured",
+            "status": "structured",
             "source": {
                 "database": "pokemon-showdown",
                 "mod": "champions"
             },
-            "summary_en": "Holder's Attack is 1.5x, but it can only select the first move it executes.",
-            "tags": [],
-            "rules": []
+            "summary_en": "Holder's Attack is 1.5×, but it can only select the first move it executes.",
+            "tags": [
+                "choice-lock",
+                "stat-boost"
+            ],
+            "rules": [
+                {
+                    "type": "stat-multiplier",
+                    "trigger": "calculate-stat",
+                    "stat": "attack",
+                    "multiplier": {
+                        "numerator": 3,
+                        "denominator": 2
+                    }
+                },
+                {
+                    "type": "choice-lock",
+                    "trigger": "after-first-move-selected",
+                    "lock_to": "first-executed-move"
+                }
+            ]
         },
         "effect_categories": [
             "stat-boost"
@@ -6701,8 +6719,8 @@
         "name_en": "Leek",
         "name_de": "Lauchstange",
         "name_de_is_fallback": false,
-        "description_en": "Raises Farfetch’d’s critical hit ratio by two stages.",
-        "description_de": "Ein Item, das von Porenta und Lauchzelot getragen werden kann. Diese lange Lauchstange erhöht die Volltrefferquote stark.",
+        "description_en": "If held by a Farfetch’d or Sirfetch’d, its critical hit ratio is raised by 2 stages.",
+        "description_de": "Erhöht bei Porenta (einschliesslich Galar-Porenta) und Lauchzelot die Volltrefferquote um zwei Stufen.",
         "description_de_is_fallback": false,
         "category": "species-specific",
         "item_class": "held-item",
@@ -6731,14 +6749,29 @@
         ],
         "mechanics": {
             "schema_version": 1,
-            "status": "unstructured",
+            "status": "structured",
             "source": {
                 "database": "pokemon-showdown",
                 "mod": "champions"
             },
             "summary_en": "If held by a Farfetch’d or Sirfetch’d, its critical hit ratio is raised by 2 stages.",
-            "tags": [],
-            "rules": []
+            "tags": [
+                "critical-hit",
+                "species-specific"
+            ],
+            "rules": [
+                {
+                    "type": "critical-hit-stage-modifier",
+                    "trigger": "calculate-critical-hit-rate",
+                    "stages": 2,
+                    "conditions": {
+                        "holder_base_species": [
+                            "farfetchd",
+                            "sirfetchd"
+                        ]
+                    }
+                }
+            ]
         },
         "effect_categories": [
             "other"
@@ -7271,8 +7304,8 @@
         "name_en": "Toxic Orb",
         "name_de": "Toxik-Orb",
         "name_de_is_fallback": false,
-        "description_en": "Held: Inflicts Toxic on the holder at the end of the turn. Activates after Poison damage would occur.",
-        "description_de": "Ein Item zum Tragen. Dieser bizarre Orb vergiftet seinen Träger im Kampf schwer.",
+        "description_en": "At the end of every turn, this item attempts to badly poison the holder.",
+        "description_de": "Versucht am Ende jeder Runde, den Träger schwer zu vergiften.",
         "description_de_is_fallback": false,
         "category": "bad-held-items",
         "item_class": "held-item",
@@ -7299,14 +7332,27 @@
         ],
         "mechanics": {
             "schema_version": 1,
-            "status": "unstructured",
+            "status": "structured",
             "source": {
                 "database": "pokemon-showdown",
                 "mod": "champions"
             },
             "summary_en": "At the end of every turn, this item attempts to badly poison the holder.",
-            "tags": [],
-            "rules": []
+            "tags": [
+                "end-of-turn",
+                "status"
+            ],
+            "rules": [
+                {
+                    "type": "inflict-status",
+                    "trigger": "end-of-turn",
+                    "target": "holder",
+                    "status": "bad-poison",
+                    "conditions": {
+                        "respect_status_immunity": true
+                    }
+                }
+            ]
         },
         "effect_categories": [
             "other"
@@ -7327,8 +7373,8 @@
         "name_en": "Flame Orb",
         "name_de": "Heiß-Orb",
         "name_de_is_fallback": false,
-        "description_en": "Held: Inflicts Burn on the holder at the end of the turn. Activates after Burn damage would occur.",
-        "description_de": "Ein Item zum Tragen. Dieser bizarre Orb fügt seinem Träger im Kampf Verbrennungen zu.",
+        "description_en": "At the end of every turn, this item attempts to burn the holder.",
+        "description_de": "Versucht am Ende jeder Runde, den Träger zu verbrennen.",
         "description_de_is_fallback": false,
         "category": "bad-held-items",
         "item_class": "held-item",
@@ -7355,14 +7401,27 @@
         ],
         "mechanics": {
             "schema_version": 1,
-            "status": "unstructured",
+            "status": "structured",
             "source": {
                 "database": "pokemon-showdown",
                 "mod": "champions"
             },
             "summary_en": "At the end of every turn, this item attempts to burn the holder.",
-            "tags": [],
-            "rules": []
+            "tags": [
+                "end-of-turn",
+                "status"
+            ],
+            "rules": [
+                {
+                    "type": "inflict-status",
+                    "trigger": "end-of-turn",
+                    "target": "holder",
+                    "status": "burn",
+                    "conditions": {
+                        "respect_status_immunity": true
+                    }
+                }
+            ]
         },
         "effect_categories": [
             "other"
@@ -8822,8 +8881,8 @@
         "name_en": "Choice Specs",
         "name_de": "Wahlbrille",
         "name_de_is_fallback": false,
-        "description_en": "Held: Increases Special Attack by 50%, but restricts the holder to only one move.",
-        "description_de": "Ein Item zum Tragen. Diese Brille erhöht den Spezial-Angriff, aber nur eine Attacke ist einsetzbar.",
+        "description_en": "Holder's Sp. Atk is 1.5×, but it can only select the first move it executes.",
+        "description_de": "Erhöht den Spezial-Angriff des Trägers auf das 1,5-Fache. Es kann nur die zuerst ausgeführte Attacke gewählt werden.",
         "description_de_is_fallback": false,
         "category": "choice",
         "item_class": "held-item",
@@ -8852,14 +8911,32 @@
         ],
         "mechanics": {
             "schema_version": 1,
-            "status": "unstructured",
+            "status": "structured",
             "source": {
                 "database": "pokemon-showdown",
                 "mod": "champions"
             },
-            "summary_en": "Holder's Sp. Atk is 1.5x, but it can only select the first move it executes.",
-            "tags": [],
-            "rules": []
+            "summary_en": "Holder's Sp. Atk is 1.5×, but it can only select the first move it executes.",
+            "tags": [
+                "choice-lock",
+                "stat-boost"
+            ],
+            "rules": [
+                {
+                    "type": "stat-multiplier",
+                    "trigger": "calculate-stat",
+                    "stat": "special-attack",
+                    "multiplier": {
+                        "numerator": 3,
+                        "denominator": 2
+                    }
+                },
+                {
+                    "type": "choice-lock",
+                    "trigger": "after-first-move-selected",
+                    "lock_to": "first-executed-move"
+                }
+            ]
         },
         "effect_categories": [
             "stat-boost"
@@ -10755,8 +10832,8 @@
         "name_en": "Rocky Helmet",
         "name_de": "Beulenhelm",
         "name_de_is_fallback": false,
-        "description_en": "Held: When the holder is hit by a contact move, the attacking Pokémon takes 1/6 its max HP in damage.",
-        "description_de": "Ein Item zum Tragen. Fügt einem Angreifer Schaden zu, wenn dieser den Träger berührt.",
+        "description_en": "If holder is hit by a contact move, the attacker loses 1/6 of its max HP.",
+        "description_de": "Wird der Träger von einer Kontaktattacke getroffen, verliert der Angreifer 1/6 seiner maximalen KP.",
         "description_de_is_fallback": false,
         "category": "held-items",
         "item_class": "held-item",
@@ -10780,14 +10857,35 @@
         ],
         "mechanics": {
             "schema_version": 1,
-            "status": "unstructured",
+            "status": "structured",
             "source": {
                 "database": "pokemon-showdown",
                 "mod": "champions"
             },
             "summary_en": "If holder is hit by a contact move, the attacker loses 1/6 of its max HP.",
-            "tags": [],
-            "rules": []
+            "tags": [
+                "contact",
+                "hp-loss"
+            ],
+            "rules": [
+                {
+                    "type": "hp-loss",
+                    "trigger": "after-contact-hit",
+                    "target": "attacker",
+                    "amount": {
+                        "kind": "fraction",
+                        "value": {
+                            "numerator": 1,
+                            "denominator": 6
+                        },
+                        "basis": "attacker-base-max-hp"
+                    },
+                    "conditions": {
+                        "requires_contact": true,
+                        "respect_indirect_damage_immunity": true
+                    }
+                }
+            ]
         },
         "effect_categories": [
             "defense"
@@ -10808,8 +10906,8 @@
         "name_en": "Air Balloon",
         "name_de": "Luftballon",
         "name_de_is_fallback": false,
-        "description_en": "Held: Grants immunity to Ground-type moves, Spikes, and Toxic Spikes. Consumed when the holder takes damage from a move.",
-        "description_de": "Gibt man ihn einem Pokémon zum Tragen, fängt es an zu schweben. Wird es von einem Angriff getroffen, platzt der Luftballon.",
+        "description_en": "Holder is immune to Ground-type attacks. Pops when holder is hit.",
+        "description_de": "Der Träger ist gegen Boden-Attacken immun, solange er schwebt. Der Ballon platzt, wenn der Träger getroffen wird.",
         "description_de_is_fallback": false,
         "category": "held-items",
         "item_class": "held-item",
@@ -10835,14 +10933,31 @@
         ],
         "mechanics": {
             "schema_version": 1,
-            "status": "unstructured",
+            "status": "structured",
             "source": {
                 "database": "pokemon-showdown",
                 "mod": "champions"
             },
             "summary_en": "Holder is immune to Ground-type attacks. Pops when holder is hit.",
-            "tags": [],
-            "rules": []
+            "tags": [
+                "consumable",
+                "ground-immunity"
+            ],
+            "rules": [
+                {
+                    "type": "airborne-holder",
+                    "trigger": "determine-grounded-state",
+                    "conditions": {
+                        "respect_grounding_effects": true
+                    }
+                },
+                {
+                    "type": "remove-item",
+                    "trigger": "after-damaging-hit-or-substitute-hit",
+                    "target": "holder",
+                    "consume_item": true
+                }
+            ]
         },
         "effect_categories": [
             "defense"
@@ -10863,8 +10978,8 @@
         "name_en": "Red Card",
         "name_de": "Rote Karte",
         "name_de_is_fallback": false,
-        "description_en": "Held: When the holder takes damage from a move, the opponent switches out for another random party Pokémon. Consumed after use.",
-        "description_de": "Eine Karte mit mysteriösen Kräften. Wird dem Träger Schaden zugefügt, wird der Angreifer des Platzes verwiesen.",
+        "description_en": "If holder survives a hit, attacker is forced to switch to a random ally. Single use.",
+        "description_de": "Überlebt der Träger einen Treffer, wird der Angreifer gegen ein zufälliges verfügbares Pokémon seines Teams ausgewechselt. Einmalig.",
         "description_de_is_fallback": false,
         "category": "held-items",
         "item_class": "held-item",
@@ -10888,14 +11003,33 @@
         ],
         "mechanics": {
             "schema_version": 1,
-            "status": "unstructured",
+            "status": "structured",
             "source": {
                 "database": "pokemon-showdown",
                 "mod": "champions"
             },
             "summary_en": "If holder survives a hit, attacker is forced to switch to a random ally. Single use.",
-            "tags": [],
-            "rules": []
+            "tags": [
+                "consumable",
+                "switching"
+            ],
+            "rules": [
+                {
+                    "type": "force-switch",
+                    "trigger": "after-damaging-move",
+                    "target": "attacker",
+                    "replacement": "random-ally",
+                    "conditions": {
+                        "holder_survives": true,
+                        "attacker_has_available_ally": true,
+                        "attacker_is_active": true,
+                        "attacker_survives": true,
+                        "no_pending_forced_switch": true
+                    },
+                    "consume_even_if_drag_out_blocked": true,
+                    "consume_item": true
+                }
+            ]
         },
         "effect_categories": [
             "other"
@@ -10964,8 +11098,8 @@
         "name_en": "Binding Band",
         "name_de": "Klammerband",
         "name_de_is_fallback": false,
-        "description_en": "Held: Doubles the per-turn damage of multi-turn trapping moves.",
-        "description_de": "Ein Band, das die Stärke aller Klammerattacken des Trägers erhöht.",
+        "description_en": "Holder's partial-trapping moves deal 1/6 max HP per turn instead of 1/8.",
+        "description_de": "Teilweise festsetzende Attacken des Trägers verursachen pro Runde 1/6 statt 1/8 der maximalen KP des Ziels.",
         "description_de_is_fallback": false,
         "category": "held-items",
         "item_class": "held-item",
@@ -10987,14 +11121,30 @@
         ],
         "mechanics": {
             "schema_version": 1,
-            "status": "unstructured",
+            "status": "structured",
             "source": {
                 "database": "pokemon-showdown",
                 "mod": "champions"
             },
             "summary_en": "Holder's partial-trapping moves deal 1/6 max HP per turn instead of 1/8.",
-            "tags": [],
-            "rules": []
+            "tags": [
+                "hp-loss",
+                "trapping"
+            ],
+            "rules": [
+                {
+                    "type": "partial-trap-damage-override",
+                    "trigger": "partial-trap-residual",
+                    "amount": {
+                        "kind": "fraction",
+                        "value": {
+                            "numerator": 1,
+                            "denominator": 6
+                        },
+                        "basis": "target-base-max-hp"
+                    }
+                }
+            ]
         },
         "effect_categories": [
             "other"
@@ -11115,8 +11265,8 @@
         "name_en": "Eject Button",
         "name_de": "Fluchtknopf",
         "name_de_is_fallback": false,
-        "description_en": "Held: When the holder takes damage from a move, it switches out for a party Pokémon of the Trainer’s choice.",
-        "description_de": "Nimmt der Träger dieses Fluchtknopfs durch eine Attacke Schaden, flieht er aus dem Kampf und wird mit einem Team-Pokémon ausgetauscht.",
+        "description_en": "If holder survives a hit, it immediately switches out to a chosen ally. Single use.",
+        "description_de": "Überlebt der Träger einen Treffer, wird er sofort gegen ein ausgewähltes verfügbares Pokémon ausgewechselt. Einmalig.",
         "description_de_is_fallback": false,
         "category": "held-items",
         "item_class": "held-item",
@@ -11140,14 +11290,32 @@
         ],
         "mechanics": {
             "schema_version": 1,
-            "status": "unstructured",
+            "status": "structured",
             "source": {
                 "database": "pokemon-showdown",
                 "mod": "champions"
             },
             "summary_en": "If holder survives a hit, it immediately switches out to a chosen ally. Single use.",
-            "tags": [],
-            "rules": []
+            "tags": [
+                "consumable",
+                "switching"
+            ],
+            "rules": [
+                {
+                    "type": "force-switch",
+                    "trigger": "after-damaging-move",
+                    "target": "holder",
+                    "replacement": "chosen-ally",
+                    "conditions": {
+                        "holder_survives": true,
+                        "holder_has_available_ally": true,
+                        "excludes_future_move": true,
+                        "no_pending_switch": true
+                    },
+                    "cancel_attacker_switch_on_use": true,
+                    "consume_item": true
+                }
+            ]
         },
         "effect_categories": [
             "other"
@@ -11264,8 +11432,8 @@
         "name_en": "Normal Gem",
         "name_de": "Normaljuwel",
         "name_de_is_fallback": false,
-        "description_en": "Held: When the holder uses a damaging Normal-type move, the move has 1.5× power and this item is consumed.",
-        "description_de": "Ein Item zum Tragen. Dieses Juwel verstärkt einmalig eine Attacke vom Typ Normal.",
+        "description_en": "Holder's first successful Normal-type attack will have 1.3× power. Single use.",
+        "description_de": "Verstärkt die erste erfolgreiche Normal-Attacke des Trägers auf das 1,3-Fache ihrer Stärke. Einmalig.",
         "description_de_is_fallback": false,
         "category": "jewels",
         "item_class": "held-item",
@@ -11289,14 +11457,41 @@
         ],
         "mechanics": {
             "schema_version": 1,
-            "status": "unstructured",
+            "status": "structured",
             "source": {
                 "database": "pokemon-showdown",
                 "mod": "champions"
             },
-            "summary_en": "Holder's first successful Normal-type attack will have 1.3x power. Single use.",
-            "tags": [],
-            "rules": []
+            "summary_en": "Holder's first successful Normal-type attack will have 1.3× power. Single use.",
+            "tags": [
+                "consumable",
+                "damage-boost",
+                "type-boost"
+            ],
+            "rules": [
+                {
+                    "type": "base-power-multiplier",
+                    "trigger": "modify-base-power",
+                    "multiplier": {
+                        "numerator": 5325,
+                        "denominator": 4096
+                    },
+                    "conditions": {
+                        "move_types": [
+                            "normal"
+                        ],
+                        "move_categories": [
+                            "physical",
+                            "special"
+                        ],
+                        "requires_successful_primary_hit": true,
+                        "excludes_self_target": true,
+                        "excludes_pledge_combo": true
+                    },
+                    "duration": "current-move",
+                    "consume_item": true
+                }
+            ]
         },
         "effect_categories": [
             "power-boost"
@@ -11317,8 +11512,8 @@
         "name_en": "Weakness Policy",
         "name_de": "Schwächenschutz",
         "name_de_is_fallback": false,
-        "description_en": "Held: When the holder is hit by a super effective move, its Attack and Special Attack raise by two stages.",
-        "description_de": "Erhöht für einige Zeit den Angriff und den Spezial-Angriff des Trägers, wenn er von einer sehr effektiven Attacke getroffen wird.",
+        "description_en": "If holder is hit super effectively, raises Attack, Sp. Atk by 2 stages. Single use.",
+        "description_de": "Wird der Träger sehr effektiv getroffen, steigen Angriff und Spezial-Angriff um je zwei Stufen. Einmalig.",
         "description_de_is_fallback": false,
         "category": "held-items",
         "item_class": "held-item",
@@ -11342,14 +11537,30 @@
         ],
         "mechanics": {
             "schema_version": 1,
-            "status": "unstructured",
+            "status": "structured",
             "source": {
                 "database": "pokemon-showdown",
                 "mod": "champions"
             },
             "summary_en": "If holder is hit super effectively, raises Attack, Sp. Atk by 2 stages. Single use.",
-            "tags": [],
-            "rules": []
+            "tags": [
+                "consumable",
+                "stat-boost"
+            ],
+            "rules": [
+                {
+                    "type": "boost-stat-stages",
+                    "trigger": "after-damaging-hit",
+                    "stages": {
+                        "attack": 2,
+                        "special-attack": 2
+                    },
+                    "conditions": {
+                        "requires_super_effective": true
+                    },
+                    "consume_item": true
+                }
+            ]
         },
         "effect_categories": [
             "stat-boost"
@@ -11370,8 +11581,8 @@
         "name_en": "Assault Vest",
         "name_de": "Offensivweste",
         "name_de_is_fallback": false,
-        "description_en": "Raises the holder’s Special Defense to 1.5×. Prevents the holder from selecting a status move.",
-        "description_de": "Trägt ein Pokémon diese Weste, erhöht sich seine Spezial-Verteidigung, aber es kann keine Status-Attacken mehr einsetzen.",
+        "description_en": "Holder's Sp. Def is 1.5×, but it can only select damaging moves.",
+        "description_de": "Erhöht die Spezial-Verteidigung des Trägers auf das 1,5-Fache. Es können nur schädigende Attacken gewählt werden.",
         "description_de_is_fallback": false,
         "category": "held-items",
         "item_class": "held-item",
@@ -11396,14 +11607,35 @@
         ],
         "mechanics": {
             "schema_version": 1,
-            "status": "unstructured",
+            "status": "structured",
             "source": {
                 "database": "pokemon-showdown",
                 "mod": "champions"
             },
-            "summary_en": "Holder's Sp. Def is 1.5x, but it can only select damaging moves.",
-            "tags": [],
-            "rules": []
+            "summary_en": "Holder's Sp. Def is 1.5×, but it can only select damaging moves.",
+            "tags": [
+                "move-restriction",
+                "stat-boost"
+            ],
+            "rules": [
+                {
+                    "type": "stat-multiplier",
+                    "trigger": "calculate-stat",
+                    "stat": "special-defense",
+                    "multiplier": {
+                        "numerator": 3,
+                        "denominator": 2
+                    }
+                },
+                {
+                    "type": "restrict-move-selection",
+                    "trigger": "select-move",
+                    "allowed_categories": [
+                        "physical",
+                        "special"
+                    ]
+                }
+            ]
         },
         "effect_categories": [
             "stat-boost",
@@ -14990,10 +15222,10 @@
         "showdown_id": "adrenalineorb",
         "showdown_num": 846,
         "name_en": "Adrenaline Orb",
-        "name_de": "Zitter-Orb",
+        "name_de": "Zitterorb",
         "name_de_is_fallback": false,
-        "description_en": "Makes wild Pokémon more likely to summon allies. Held: increases the holder’s Speed by one stage when affected by Intimidate.",
-        "description_de": "Als getragenes Item erhöht er bei Pokémon, die unter dem Einfluss von Bedroher stehen, die Initiative.",
+        "description_en": "Raises holder's Speed by 1 stage if it gets affected by Intimidate. Single use.",
+        "description_de": "Erhöht die Initiative des Trägers um eine Stufe, wenn Bedroher auf ihn einwirkt. Einmalig.",
         "description_de_is_fallback": false,
         "category": "held-items",
         "item_class": "held-item",
@@ -15017,14 +15249,31 @@
         ],
         "mechanics": {
             "schema_version": 1,
-            "status": "unstructured",
+            "status": "structured",
             "source": {
                 "database": "pokemon-showdown",
                 "mod": "champions"
             },
             "summary_en": "Raises holder's Speed by 1 stage if it gets affected by Intimidate. Single use.",
-            "tags": [],
-            "rules": []
+            "tags": [
+                "consumable",
+                "stat-boost"
+            ],
+            "rules": [
+                {
+                    "type": "boost-stat-stages",
+                    "trigger": "after-stat-stage-change",
+                    "stages": {
+                        "speed": 1
+                    },
+                    "conditions": {
+                        "source_ability": "intimidate",
+                        "holder_speed_below_max": true,
+                        "attack_change_not_zero": true
+                    },
+                    "consume_item": true
+                }
+            ]
         },
         "effect_categories": [
             "stat-boost"
@@ -15093,8 +15342,8 @@
         "name_en": "Terrain Extender",
         "name_de": "Feldbeschichtung",
         "name_de_is_fallback": false,
-        "description_en": "Held: Extends the holder’s Terrain effects to 8 turns.",
-        "description_de": "Ein Item zum Tragen. Hat der Träger durch eine Attacke oder eine Fähigkeit ein Feld erzeugt, verlängert sich dessen Dauer.",
+        "description_en": "Holder's use of Electric/Grassy/Misty/Psychic Terrain lasts 8 turns instead of 5.",
+        "description_de": "Ein vom Träger erzeugtes Elektro-, Gras-, Nebel- oder Psychofeld hält acht statt fünf Runden.",
         "description_de_is_fallback": false,
         "category": "held-items",
         "item_class": "held-item",
@@ -15116,14 +15365,29 @@
         ],
         "mechanics": {
             "schema_version": 1,
-            "status": "unstructured",
+            "status": "structured",
             "source": {
                 "database": "pokemon-showdown",
                 "mod": "champions"
             },
             "summary_en": "Holder's use of Electric/Grassy/Misty/Psychic Terrain lasts 8 turns instead of 5.",
-            "tags": [],
-            "rules": []
+            "tags": [
+                "duration",
+                "terrain"
+            ],
+            "rules": [
+                {
+                    "type": "duration-override",
+                    "trigger": "create-field-effect",
+                    "effects": [
+                        "electric-terrain",
+                        "grassy-terrain",
+                        "misty-terrain",
+                        "psychic-terrain"
+                    ],
+                    "turns": 8
+                }
+            ]
         },
         "effect_categories": [
             "effect-duration"
@@ -15192,8 +15456,8 @@
         "name_en": "Electric Seed",
         "name_de": "Elektro-Samen",
         "name_de_is_fallback": false,
-        "description_en": "Held: Consumed on Electric Terrain and raises the holder’s Defense by one stage.",
-        "description_de": "Gibst du den Samen einem Pokémon zum Tragen, setzt es ihn ein, wenn ein Elektrofeld aktiv ist, und erhöht dadurch seine Verteidigung.",
+        "description_en": "If the terrain is Electric Terrain, raises holder's Defense by 1 stage. Single use.",
+        "description_de": "Erhöht bei Elektrofeld die Verteidigung des Trägers um eine Stufe. Einmalig.",
         "description_de_is_fallback": false,
         "category": "held-items",
         "item_class": "held-item",
@@ -15218,14 +15482,30 @@
         ],
         "mechanics": {
             "schema_version": 1,
-            "status": "unstructured",
+            "status": "structured",
             "source": {
                 "database": "pokemon-showdown",
                 "mod": "champions"
             },
             "summary_en": "If the terrain is Electric Terrain, raises holder's Defense by 1 stage. Single use.",
-            "tags": [],
-            "rules": []
+            "tags": [
+                "consumable",
+                "stat-boost",
+                "terrain"
+            ],
+            "rules": [
+                {
+                    "type": "boost-stat-stages",
+                    "trigger": "on-terrain-present",
+                    "stages": {
+                        "defense": 1
+                    },
+                    "conditions": {
+                        "terrain": "electric-terrain"
+                    },
+                    "consume_item": true
+                }
+            ]
         },
         "effect_categories": [
             "stat-boost"
@@ -15246,8 +15526,8 @@
         "name_en": "Psychic Seed",
         "name_de": "Psycho-Samen",
         "name_de_is_fallback": false,
-        "description_en": "Held: Consumed on Psychic Terrain and raises the holder’s Special Defense by one stage.",
-        "description_de": "Gibst du den Samen einem Pokémon zum Tragen, setzt es ihn ein, wenn ein Psychofeld aktiv ist, und erhöht dadurch seine Spezial-Verteidigung.",
+        "description_en": "If the terrain is Psychic Terrain, raises holder's Sp. Def by 1 stage. Single use.",
+        "description_de": "Erhöht bei Psychofeld die Spezial-Verteidigung des Trägers um eine Stufe. Einmalig.",
         "description_de_is_fallback": false,
         "category": "held-items",
         "item_class": "held-item",
@@ -15272,14 +15552,30 @@
         ],
         "mechanics": {
             "schema_version": 1,
-            "status": "unstructured",
+            "status": "structured",
             "source": {
                 "database": "pokemon-showdown",
                 "mod": "champions"
             },
             "summary_en": "If the terrain is Psychic Terrain, raises holder's Sp. Def by 1 stage. Single use.",
-            "tags": [],
-            "rules": []
+            "tags": [
+                "consumable",
+                "stat-boost",
+                "terrain"
+            ],
+            "rules": [
+                {
+                    "type": "boost-stat-stages",
+                    "trigger": "on-terrain-present",
+                    "stages": {
+                        "special-defense": 1
+                    },
+                    "conditions": {
+                        "terrain": "psychic-terrain"
+                    },
+                    "consume_item": true
+                }
+            ]
         },
         "effect_categories": [
             "stat-boost"
@@ -15300,8 +15596,8 @@
         "name_en": "Misty Seed",
         "name_de": "Nebel-Samen",
         "name_de_is_fallback": false,
-        "description_en": "Held: Consumed on Misty Terrain and raises the holder’s Special Defense by one stage.",
-        "description_de": "Gibst du den Samen einem Pokémon zum Tragen, setzt es ihn ein, wenn ein Nebelfeld aktiv ist, und erhöht dadurch seine Spezial-Verteidigung.",
+        "description_en": "If the terrain is Misty Terrain, raises holder's Sp. Def by 1 stage. Single use.",
+        "description_de": "Erhöht bei Nebelfeld die Spezial-Verteidigung des Trägers um eine Stufe. Einmalig.",
         "description_de_is_fallback": false,
         "category": "held-items",
         "item_class": "held-item",
@@ -15326,14 +15622,30 @@
         ],
         "mechanics": {
             "schema_version": 1,
-            "status": "unstructured",
+            "status": "structured",
             "source": {
                 "database": "pokemon-showdown",
                 "mod": "champions"
             },
             "summary_en": "If the terrain is Misty Terrain, raises holder's Sp. Def by 1 stage. Single use.",
-            "tags": [],
-            "rules": []
+            "tags": [
+                "consumable",
+                "stat-boost",
+                "terrain"
+            ],
+            "rules": [
+                {
+                    "type": "boost-stat-stages",
+                    "trigger": "on-terrain-present",
+                    "stages": {
+                        "special-defense": 1
+                    },
+                    "conditions": {
+                        "terrain": "misty-terrain"
+                    },
+                    "consume_item": true
+                }
+            ]
         },
         "effect_categories": [
             "stat-boost"
@@ -15354,8 +15666,8 @@
         "name_en": "Grassy Seed",
         "name_de": "Gras-Samen",
         "name_de_is_fallback": false,
-        "description_en": "Held: Consumed on Grassy Terrain and raises the holder’s Defense by one stage.",
-        "description_de": "Gibst du den Samen einem Pokémon zum Tragen, setzt es ihn ein, wenn ein Grasfeld aktiv ist, und erhöht dadurch seine Verteidigung.",
+        "description_en": "If the terrain is Grassy Terrain, raises holder's Defense by 1 stage. Single use.",
+        "description_de": "Erhöht bei Grasfeld die Verteidigung des Trägers um eine Stufe. Einmalig.",
         "description_de_is_fallback": false,
         "category": "held-items",
         "item_class": "held-item",
@@ -15380,14 +15692,30 @@
         ],
         "mechanics": {
             "schema_version": 1,
-            "status": "unstructured",
+            "status": "structured",
             "source": {
                 "database": "pokemon-showdown",
                 "mod": "champions"
             },
             "summary_en": "If the terrain is Grassy Terrain, raises holder's Defense by 1 stage. Single use.",
-            "tags": [],
-            "rules": []
+            "tags": [
+                "consumable",
+                "stat-boost",
+                "terrain"
+            ],
+            "rules": [
+                {
+                    "type": "boost-stat-stages",
+                    "trigger": "on-terrain-present",
+                    "stages": {
+                        "defense": 1
+                    },
+                    "conditions": {
+                        "terrain": "grassy-terrain"
+                    },
+                    "consume_item": true
+                }
+            ]
         },
         "effect_categories": [
             "stat-boost"
@@ -22549,8 +22877,8 @@
         "name_en": "Mirror Herb",
         "name_de": "Kopierkraut",
         "name_de_is_fallback": false,
-        "description_en": "An item to be held by a Pokémon. This herb will allow the holder to mirror an opponent’s stat increases to boost its own stats—but only once.",
-        "description_de": "Ein Item zum Tragen. Es ermöglicht dem Träger einmalig, die Statuswerterhöhungen eines Gegners zu kopieren.",
+        "description_en": "When an opposing Pokemon raises a stat stage, the holder copies it. Single use.",
+        "description_de": "Kopiert positive Statuswertänderungen eines gegnerischen Pokémon. Einmalig.",
         "description_de_is_fallback": false,
         "category": "held-items",
         "item_class": "held-item",
@@ -22580,14 +22908,24 @@
         ],
         "mechanics": {
             "schema_version": 1,
-            "status": "unstructured",
+            "status": "structured",
             "source": {
                 "database": "pokemon-showdown",
                 "mod": "champions"
             },
             "summary_en": "When an opposing Pokemon raises a stat stage, the holder copies it. Single use.",
-            "tags": [],
-            "rules": []
+            "tags": [
+                "consumable",
+                "stat-boost"
+            ],
+            "rules": [
+                {
+                    "type": "copy-stat-stage-increases",
+                    "trigger": "after-opposing-stat-stage-increase",
+                    "target": "holder",
+                    "consume_item": true
+                }
+            ]
         },
         "effect_categories": [
             "stat-boost"
