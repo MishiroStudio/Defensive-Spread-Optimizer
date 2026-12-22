@@ -1,8 +1,9 @@
-/* Cordys Lab – shared Showdown exporter, version 2. */
+/* Cordys Lab – shared Showdown exporter, version 3. */
 'use strict';
 const path = require('node:path');
 const fs = require('node:fs');
 const {exportLearnsetSources} = require('./showdown_learnsets.cjs');
+const {exportRegulationSources} = require('./showdown_regulations.cjs');
 const {execFileSync} = require('node:child_process');
 const toID = value => String(value ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const present = value => typeof value === 'string' && value.trim().length > 0;
@@ -68,6 +69,7 @@ function formatCandidates(Dex) {
 function exportSnapshot(root) {
   const {Dex} = require(path.join(root, 'dist/sim/dex.js'));
   const {DexText} = require(path.join(root, 'dist/sim/dex-text.js'));
+  const {TeamValidator} = require(path.join(root, 'dist/sim/team-validator.js'));
   const dex = Dex.mod('champions').includeData();
   if (dex.currentMod !== 'champions' || !dex.text?.get || !DexText?.loadRawTextData) throw new Error('Current Champions/text API unavailable');
   const rawEN = DexText.loadRawTextData('en');
@@ -91,7 +93,7 @@ function exportSnapshot(root) {
   }
   const formats = formatCandidates(Dex);
   if (!formats.length) throw new Error('No Champions regulation candidates found');
-  return {schema_version:1, mod:dex.currentMod, commit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(), tables, learnsets, learnset_sources:exportLearnsetSources(Dex), type_chart:typeChart, natures, names, format_candidates:formats};
+  return {schema_version:1, mod:dex.currentMod, commit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(), tables, learnsets, learnset_sources:exportLearnsetSources(Dex), regulation_sources:exportRegulationSources(Dex, TeamValidator), type_chart:typeChart, natures, names, format_candidates:formats};
 }
 if (require.main === module) {
   try {

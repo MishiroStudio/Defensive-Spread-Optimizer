@@ -1,0 +1,332 @@
+{
+    "snapshot_commit": "8d01c971dc3896917e331e34fa43fe266fc71f93",
+    "previous_current_regulation": "reg-m-d",
+    "current_regulation": "reg-m-d",
+    "current_showdown_alias": "gen9championsvgc2026regmd",
+    "discovered_formats": 4,
+    "discovered_regulations": 2,
+    "new_regulations": [],
+    "refreshed_regulations": [
+        "reg-m-d",
+        "reg-m-b"
+    ],
+    "archived_regulations_preserved": [
+        "reg-m-c",
+        "reg-m-a"
+    ],
+    "deferred_regulations_without_independent_pool": [],
+    "counts": {
+        "reg-m-d": {
+            "pokemon": 382,
+            "items": 178
+        },
+        "reg-m-c": {
+            "pokemon": 382,
+            "items": 178
+        },
+        "reg-m-b": {
+            "pokemon": 315,
+            "items": 148
+        },
+        "reg-m-a": {
+            "pokemon": 277,
+            "items": 117
+        }
+    },
+    "changes": {
+        "reg-m-d": {
+            "pokemon_added": [],
+            "pokemon_removed": [],
+            "items_added": [],
+            "items_removed": []
+        },
+        "reg-m-c": {
+            "pokemon_added": [],
+            "pokemon_removed": [],
+            "items_added": [],
+            "items_removed": []
+        },
+        "reg-m-b": {
+            "pokemon_added": [],
+            "pokemon_removed": [],
+            "items_added": [],
+            "items_removed": [
+                "heatranite",
+                "latiasite",
+                "latiosite",
+                "tatsugirinite"
+            ]
+        },
+        "reg-m-a": {
+            "pokemon_added": [],
+            "pokemon_removed": [],
+            "items_added": [],
+            "items_removed": []
+        }
+    },
+    "learnsets_need_refresh": false,
+    "new_champions_forms": [],
+    "represented_variants": {
+        "reg-m-d": [
+            {
+                "showdown_id": "alcremiecaramelswirl",
+                "local_api_name": "alcremie"
+            },
+            {
+                "showdown_id": "alcremielemoncream",
+                "local_api_name": "alcremie"
+            },
+            {
+                "showdown_id": "alcremiematchacream",
+                "local_api_name": "alcremie"
+            },
+            {
+                "showdown_id": "alcremiemintcream",
+                "local_api_name": "alcremie"
+            },
+            {
+                "showdown_id": "alcremierainbowswirl",
+                "local_api_name": "alcremie"
+            },
+            {
+                "showdown_id": "alcremierubycream",
+                "local_api_name": "alcremie"
+            },
+            {
+                "showdown_id": "alcremierubyswirl",
+                "local_api_name": "alcremie"
+            },
+            {
+                "showdown_id": "mausholdfour",
+                "local_api_name": "maushold-family-of-four"
+            },
+            {
+                "showdown_id": "meowsticfmega",
+                "local_api_name": "meowstic-male-mega"
+            },
+            {
+                "showdown_id": "mimikyubusted",
+                "local_api_name": "mimikyu-disguised"
+            },
+            {
+                "showdown_id": "morpekohangry",
+                "local_api_name": "morpeko-full-belly"
+            },
+            {
+                "showdown_id": "polteageistantique",
+                "local_api_name": "polteageist"
+            },
+            {
+                "showdown_id": "sinistchamasterpiece",
+                "local_api_name": "sinistcha"
+            },
+            {
+                "showdown_id": "vivillonarchipelago",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivilloncontinental",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillonelegant",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillonfancy",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillongarden",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillonhighplains",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillonicysnow",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillonjungle",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillonmarine",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillonmodern",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillonmonsoon",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillonocean",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillonpokeball",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillonpolar",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillonriver",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillonsandstorm",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillonsavanna",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillonsun",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillontundra",
+                "local_api_name": "vivillon"
+            }
+        ],
+        "reg-m-b": [
+            {
+                "showdown_id": "alcremiecaramelswirl",
+                "local_api_name": "alcremie"
+            },
+            {
+                "showdown_id": "alcremielemoncream",
+                "local_api_name": "alcremie"
+            },
+            {
+                "showdown_id": "alcremiematchacream",
+                "local_api_name": "alcremie"
+            },
+            {
+                "showdown_id": "alcremiemintcream",
+                "local_api_name": "alcremie"
+            },
+            {
+                "showdown_id": "alcremierainbowswirl",
+                "local_api_name": "alcremie"
+            },
+            {
+                "showdown_id": "alcremierubycream",
+                "local_api_name": "alcremie"
+            },
+            {
+                "showdown_id": "alcremierubyswirl",
+                "local_api_name": "alcremie"
+            },
+            {
+                "showdown_id": "mausholdfour",
+                "local_api_name": "maushold-family-of-four"
+            },
+            {
+                "showdown_id": "meowsticfmega",
+                "local_api_name": "meowstic-male-mega"
+            },
+            {
+                "showdown_id": "mimikyubusted",
+                "local_api_name": "mimikyu-disguised"
+            },
+            {
+                "showdown_id": "morpekohangry",
+                "local_api_name": "morpeko-full-belly"
+            },
+            {
+                "showdown_id": "polteageistantique",
+                "local_api_name": "polteageist"
+            },
+            {
+                "showdown_id": "sinistchamasterpiece",
+                "local_api_name": "sinistcha"
+            },
+            {
+                "showdown_id": "vivillonarchipelago",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivilloncontinental",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillonelegant",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillonfancy",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillongarden",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillonhighplains",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillonicysnow",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillonjungle",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillonmarine",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillonmodern",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillonmonsoon",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillonocean",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillonpokeball",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillonpolar",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillonriver",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillonsandstorm",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillonsavanna",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillonsun",
+                "local_api_name": "vivillon"
+            },
+            {
+                "showdown_id": "vivillontundra",
+                "local_api_name": "vivillon"
+            }
+        ]
+    },
+    "blockers": []
+}

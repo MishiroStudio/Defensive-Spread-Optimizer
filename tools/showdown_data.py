@@ -1,4 +1,4 @@
-"""Cordys Lab – shared Showdown snapshot interface, version 2.
+"""Cordys Lab – shared Showdown snapshot interface, version 3.
 
 Uses the project's existing showdown_runtime.py; never writes production data.
 """
@@ -16,6 +16,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 EXPORTER = Path(__file__).with_name('showdown_export.cjs')
 LEARNSET_EXPORTER = Path(__file__).with_name('showdown_learnsets.cjs')
+REGULATION_EXPORTER = Path(__file__).with_name('showdown_regulations.cjs')
 DEFAULT_CACHE = ROOT / '.cache' / 'showdown-data'
 SCHEMA_VERSION = 1
 COMMIT = re.compile(r'[0-9a-f]{40}')
@@ -64,6 +65,42 @@ def resolved_learnset_sources(snapshot: dict[str, Any]) -> dict[str, list[dict[s
 
 
 
+
+def regulation_sources(snapshot: dict[str, Any]) -> dict[str, Any]:
+    """Validate runtime-exported VGC pools and alias, not raw TS guesses."""
+    section = snapshot.get('regulation_sources')
+    if not isinstance(section, dict) or not isinstance(section.get('formats'), list) or not section['formats']:
+        raise ValueError('Snapshot lacks regulation_sources. Regenerate with tools/showdown_data.py --ref <commit> or use the regulation importer --ref.')
+    seen = set()
+    for entry in section['formats']:
+        if not isinstance(entry, dict):
+            raise ValueError('Invalid regulation source')
+        fid = entry.get('id')
+        if (not isinstance(fid, str) or not fid or fid in seen
+                or not isinstance(entry.get('name'), str) or not entry['name']
+                or not isinstance(entry.get('mod'), str) or not entry['mod'].startswith('champions')
+                or type(entry.get('year')) is not int or entry['year'] < 2000
+                or not isinstance(entry.get('code'), str) or not re.fullmatch(r'[A-Z0-9]+(?:-[A-Z0-9]+)*', entry['code'])
+                or type(entry.get('is_bo3')) is not bool):
+            raise ValueError(f'Invalid/duplicate regulation format: {fid}')
+        seen.add(fid)
+        for pool in ('pokemon', 'items'):
+            values = entry.get(pool)
+            if not isinstance(values, list) or not values:
+                raise ValueError(f'Missing {pool} pool for {fid}')
+            ids = set()
+            for value in values:
+                if (not isinstance(value, dict) or not isinstance(value.get('id'), str) or not value['id']
+                        or value['id'] in ids or type(value.get('num')) is not int or value['num'] <= 0
+                        or type(value.get('legal')) is not bool):
+                    raise ValueError(f'Invalid/duplicate {pool} in {fid}: {value}')
+                ids.add(value['id'])
+            if not any(value['legal'] for value in values):
+                raise ValueError(f'Empty legal {pool} pool for {fid}')
+    if section.get('current_format_id') not in seen:
+        raise ValueError('Showdown vgc alias is missing from regulation sources')
+    return section
+
 def validate_snapshot(snapshot: dict[str, Any], commit: str) -> None:
     if snapshot.get('schema_version') != SCHEMA_VERSION or snapshot.get('mod') != 'champions':
         raise ValueError('Wrong snapshot schema or mod')
@@ -81,12 +118,14 @@ def validate_snapshot(snapshot: dict[str, Any], commit: str) -> None:
             raise ValueError(f'Missing export section: {key}')
     if 'learnset_sources' in snapshot:
         resolved_learnset_sources(snapshot)
+    if 'regulation_sources' in snapshot:
+        regulation_sources(snapshot)
 
 
 def cache_path(cache: Path, commit: str) -> Path:
     if not COMMIT.fullmatch(commit):
         raise ValueError('Expected full Showdown Git SHA')
-    fingerprint = hashlib.sha256(EXPORTER.read_bytes() + LEARNSET_EXPORTER.read_bytes() + Path(__file__).read_bytes()).hexdigest()[:16]
+    fingerprint = hashlib.sha256(EXPORTER.read_bytes() + LEARNSET_EXPORTER.read_bytes() + REGULATION_EXPORTER.read_bytes() + Path(__file__).read_bytes()).hexdigest()[:16]
     return cache / f'{commit}-{fingerprint}.json'
 
 
@@ -128,7 +167,10 @@ def load_snapshot(ref: str = 'master', cache: Path = DEFAULT_CACHE, force: bool 
 
 def summary(data: dict[str, Any]) -> dict[str, Any]:
     from collections import Counter
-    return {'commit': data['commit'], 'mod': data['mod'], 'learnset_sources': {
+    return {'commit': data['commit'], 'mod': data['mod'],
+        'regulation_sources': {'current_format_id': data.get('regulation_sources', {}).get('current_format_id'),
+            'format_count': len(data.get('regulation_sources', {}).get('formats', []))},
+        'learnset_sources': {
         key: len(source['entries']) for key, source in data.get('learnset_sources', {}).items()
     }, 'tables': {
         table: {'entries': len(entries), 'german_field_status': dict(Counter(

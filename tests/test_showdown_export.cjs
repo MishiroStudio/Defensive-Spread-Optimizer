@@ -41,3 +41,24 @@ assert.deepEqual(getChampionsMoves(fixtureDex,species).moves,[{move_id:1,api_nam
 assert.equal(called,true);
 assert.deepEqual(getFallbackMoves(fixtureDex,species,8).moves,[{move_id:3,api_name:'old'}]);
 console.log('Resolved learnset exporter tests passed');
+
+// Format discovery: distinguish VGC doubles from BSS, dedupe in Python.
+const {regulationFormat, exportFormatLegality} = require('../tools/showdown_regulations.cjs');
+const vgc = {id:'gen9championsvgc2027regmebo3', name:'[Gen 9 Champions] VGC 2027 Reg M-E (Bo3)', mod:'champions', gameType:'doubles'};
+assert.equal(regulationFormat(vgc).code,'M-E');
+assert.equal(regulationFormat(vgc).is_bo3,true);
+assert.equal(regulationFormat({...vgc,name:'[Gen 9 Champions] BSS Reg M-E'}),null);
+const samplePokemon = {id:'sample', name:'Sample', num:1, exists:true, baseSpecies:'Sample', tier:'OU', abilities:{'0':'Sample'}};
+const sampleItem = {id:'sampleitem', name:'Sample Item', num:1, exists:true};
+const legalFixture = {
+  dex:{currentMod:'champions',species:{all:()=>[samplePokemon,{...samplePokemon,id:'illegal',tier:'Illegal'}]},
+       items:{all:()=>[sampleItem,{...sampleItem,id:'banned',num:2}] }},
+  checkSpecies:()=>null,
+  checkItem:(_, item)=>item.id==='banned'?'banned':null,
+};
+const validated = exportFormatLegality(legalFixture,regulationFormat(vgc));
+assert.equal(validated.pokemon.find(p=>p.id==='illegal').legal,false);
+assert.equal(validated.pokemon.find(p=>p.id==='sample').legal,true);
+assert.equal(validated.items.find(i=>i.id==='banned').legal,false);
+assert.equal(validated.items.find(i=>i.id==='sampleitem').legal,true);
+console.log('Regulation exporter unit tests passed');

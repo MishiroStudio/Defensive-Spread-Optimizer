@@ -255,6 +255,8 @@ def migrate_catalog(records, snapshot, regulations):
             "metadata_database": "pokeapi",
             "field_sources": fields,
         }
+        if "legality_regulation_commits" in prev_source:
+            item["source"]["legality_regulation_commits"] = copy.deepcopy(prev_source["legality_regulation_commits"])
         source_counts.update(f"{field}:{source}" for field, source in fields.items())
         for field in IDENTITY_AND_LEGALITY:
             if old[field] != item[field]:
