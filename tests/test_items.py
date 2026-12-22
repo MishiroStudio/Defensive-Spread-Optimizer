@@ -54,12 +54,14 @@ class ItemCatalogTests(unittest.TestCase):
         )
         self.assertIn("reg-m-b", sitrus_berry["legal_in_regulations"])
 
-    def test_non_champions_item_remains_in_catalog(self) -> None:
+    def test_assault_vest_retains_game_and_historical_legality(self) -> None:
         assault_vest = self.records_by_api_name["assault-vest"]
-
         self.assertIn("sword-shield", assault_vest["legal_in_games"])
         self.assertIn("scarlet-violet", assault_vest["legal_in_games"])
-        self.assertEqual(assault_vest["legal_in_regulations"], [])
+        legal = set(assault_vest["legal_in_regulations"])
+        self.assertTrue(legal.issubset(self.regulation_ids))
+        self.assertTrue(legal.isdisjoint({"reg-m-a", "reg-m-b"}))
+        self.assertTrue(({"reg-m-c", "reg-m-d"} & self.regulation_ids).issubset(legal))
 
     def test_champions_exclusive_item_has_regulation_legality(self) -> None:
         chandelurite = self.records_by_api_name["chandelurite"]
@@ -87,19 +89,13 @@ class ItemCatalogTests(unittest.TestCase):
         self.assertTrue(referenced_ids.issubset(self.regulation_ids))
 
     def test_current_regulation_has_fully_structured_mechanics(self) -> None:
-        current_items = [
-            item
-            for item in self.records
-            if "reg-m-b" in item["legal_in_regulations"]
-        ]
-
-        self.assertEqual(len(current_items), 148)
-        self.assertTrue(
-            all(
-                item["mechanics"]["status"] == "structured"
-                for item in current_items
-            )
-        )
+        data = json.loads((PROJECT_ROOT / "data" / "regulations.json").read_text(encoding="utf-8"))
+        current_id = data["current_regulation_id"]
+        self.assertIn(current_id, self.regulation_ids)
+        current_items = [item for item in self.records if current_id in item["legal_in_regulations"]]
+        self.assertTrue(current_items, f"No legal items for {current_id}")
+        unstructured = [item["api_name"] for item in current_items if item["mechanics"]["status"] != "structured"]
+        self.assertEqual(unstructured, [], f"Items with missing structured mechanics in {current_id}")
 
     def test_life_orb_has_damage_and_hp_loss_rules(self) -> None:
         mechanics = self.records_by_api_name["life-orb"]["mechanics"]

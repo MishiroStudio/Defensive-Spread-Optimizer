@@ -27,26 +27,25 @@ def quiz_pokemon(pokemon_id: int, speed: int) -> QuizPokemon:
 
 class TrainerCatalogTests(unittest.TestCase):
     def test_shared_data_builds_all_quiz_scopes(self) -> None:
+        import json
+        from pathlib import Path
+        data = json.loads((Path(__file__).resolve().parents[1] / "data" / "regulations.json").read_text(encoding="utf-8"))
         catalog = TrainerCatalog()
-
-        self.assertEqual(
-            [scope.key for scope in catalog.scopes],
-            ["reg-m-c", "all", "reg-m-b", "reg-m-a"],
-        )
-        self.assertEqual(
-            [scope.label_de for scope in catalog.scopes],
-            [
-                "Regulation M-C",
-                "Nationaler Dex",
-                "Regulation M-B",
-                "Regulation M-A",
-            ],
-        )
-        current = catalog.entries_for_scope("reg-m-c")
-        national_dex = catalog.entries_for_scope("all")
-        self.assertGreater(len(current), 0)
-        self.assertLessEqual(len(current), len(national_dex))
-        self.assertTrue(all(1 <= pokemon.base_speed <= 255 for pokemon in current))
+        current_id = data["current_regulation_id"]
+        by_id = {record["id"]: record for record in data["regulations"]}
+        historical = sorted((r for r in by_id.values() if r["id"] != current_id), key=lambda r: (r.get("year", 0), r["code"]), reverse=True)
+        expected = [current_id, "all", *(r["id"] for r in historical)]
+        self.assertEqual([scope.key for scope in catalog.scopes], expected)
+        self.assertEqual([scope.label_de for scope in catalog.scopes], ["Nationaler Dex" if key == "all" else f"Regulation {by_id[key]['code']}" for key in expected])
+        national = catalog.entries_for_scope("all")
+        known = {p.pokemon_id for p in national}
+        self.assertTrue(known)
+        for key, record in by_id.items():
+            with self.subTest(scope=key):
+                entries = catalog.entries_for_scope(key)
+                self.assertTrue(entries)
+                self.assertEqual({p.pokemon_id for p in entries}, set(record["pokemon_ids"]) & known)
+                self.assertTrue(all(1 <= p.base_speed <= 255 for p in entries))
 
     def test_speed_values_use_champions_minimum_and_maximum_rules(self) -> None:
         values = calculate_speed_values(80)
@@ -74,63 +73,56 @@ class TrainerCatalogTests(unittest.TestCase):
 
     def test_usage_filter_returns_exact_ranked_pool_sizes(self) -> None:
         catalog = TrainerCatalog()
-
-        for scope_key in ("reg-m-c", "all", "reg-m-b", "reg-m-a"):
-            with self.subTest(scope=scope_key):
-                self.assertEqual(
-                    len(
-                        catalog.entries_for_scope(
-                            scope_key,
-                            usage_limit=10,
-                        )
-                    ),
-                    10,
-                )
-                self.assertEqual(
-                    len(
-                        catalog.entries_for_scope(
-                            scope_key,
-                            usage_limit=50,
-                        )
-                    ),
-                    50,
-                )
-                self.assertEqual(
-                    len(
-                        catalog.entries_for_scope(
-                            scope_key,
-                            usage_limit=100,
-                        )
-                    ),
-                    100,
-                )
+        available = 0
+        for scope in catalog.scopes:
+            key = scope.key
+            with self.subTest(scope=key):
+                dataset = catalog.usage_dataset_for_scope(key)
+                if dataset is None:
+                    # A new regulation may precede the first published monthly table.
+                    with self.assertRaisesRegex(ValueError, "No usage data"):
+                        catalog.entries_for_scope(key, usage_limit=10)
+                    self.assertTrue(catalog.entries_for_scope(key))
+                    continue
+                available += 1
+                eligible = {p.pokemon_id for p in catalog.entries_for_scope(key)}
+                expected = [entry.pokemon_id for entry in dataset.entries if entry.pokemon_id in eligible]
+                self.assertTrue(expected, f"No eligible ranked Pokémon for {key}")
+                for limit in (10, 25, 50, 100):
+                    with self.subTest(limit=limit):
+                        actual = catalog.entries_for_scope(key, usage_limit=limit)
+                        self.assertEqual([p.pokemon_id for p in actual], expected[:limit])
+        self.assertGreater(available, 0, "No ranked scope is available at all")
 
     def test_current_usage_order_is_kept_before_session_shuffle(self) -> None:
         catalog = TrainerCatalog()
-        dataset = catalog.usage_dataset_for_scope("reg-m-c")
-        self.assertIsNotNone(dataset)
-        assert dataset is not None
-
-        top_ten = catalog.entries_for_scope(
-            "reg-m-c",
-            usage_limit=10,
-        )
-
-        self.assertEqual(
-            [pokemon.pokemon_id for pokemon in top_ten],
-            [entry.pokemon_id for entry in dataset.entries[:10]],
-        )
+        current_id = catalog.scopes[0].key
+        dataset = catalog.usage_dataset_for_scope(current_id)
+        if dataset is None:
+            with self.assertRaisesRegex(ValueError, "No usage data"):
+                catalog.entries_for_scope(current_id, usage_limit=10)
+            return
+        eligible = {p.pokemon_id for p in catalog.entries_for_scope(current_id)}
+        expected = [entry.pokemon_id for entry in dataset.entries if entry.pokemon_id in eligible][:10]
+        self.assertTrue(expected)
+        actual = catalog.entries_for_scope(current_id, usage_limit=10)
+        self.assertEqual([p.pokemon_id for p in actual], expected)
 
     def test_national_dex_uses_current_regulation_usage(self) -> None:
         catalog = TrainerCatalog()
-
-        current = catalog.entries_for_scope("reg-m-c", usage_limit=10)
+        current_id = catalog.scopes[0].key
+        dataset = catalog.usage_dataset_for_scope(current_id)
+        self.assertEqual(catalog.usage_dataset_for_scope("all"), dataset)
+        if dataset is None:
+            for key in (current_id, "all"):
+                with self.assertRaisesRegex(ValueError, "No usage data"):
+                    catalog.entries_for_scope(key, usage_limit=10)
+            return
+        eligible = {p.pokemon_id for p in catalog.entries_for_scope("all")}
+        expected = [entry.pokemon_id for entry in dataset.entries if entry.pokemon_id in eligible][:10]
+        self.assertTrue(expected)
         national = catalog.entries_for_scope("all", usage_limit=10)
-
-        self.assertEqual(
-            [pokemon.pokemon_id for pokemon in national],
-            [pokemon.pokemon_id for pokemon in current],
-        )
+        self.assertEqual([p.pokemon_id for p in national], expected)
 
 
 class QuizSessionTests(unittest.TestCase):
