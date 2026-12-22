@@ -1,4 +1,9 @@
-"""Build the nested Pokédex data file from PokéAPI.
+"""Cordy's Lab Pokémon importer — version 8.
+
+Showdown-first migration for existing catalog identities; legacy PokéAPI helpers
+retained for fallback and compatibility. Preview by default.
+
+Previous implementation:
 
 Version 7: curated form names, explicit cosmetic-form retention, Champions-
 specific ability fallbacks, and resilient weight imports from PokéAPI with a
@@ -1027,5 +1032,285 @@ def main() -> None:
     print(f"Saved to: {output_file}")
 
 
-if __name__ == "__main__":
-    main()
+
+# Version 8 migration: Showdown is authoritative for mechanical values. The
+# existing catalog is an identity registry, not a source of competing stats.
+SHOWDOWN_ALIASES = {
+    'tauros-paldea-combat-breed':'taurospaldeacombat', 'tauros-paldea-blaze-breed':'taurospaldeablaze', 'tauros-paldea-aqua-breed':'taurospaldeaaqua',
+    'deoxys-normal':'deoxys','wormadam-plant':'wormadam','giratina-altered':'giratina','shaymin-land':'shaymin','basculin-red-striped':'basculin','darmanitan-standard':'darmanitan','darmanitan-galar-standard':'darmanitangalar',
+    'frillish-male':'frillish','jellicent-male':'jellicent','tornadus-incarnate':'tornadus','thundurus-incarnate':'thundurus','landorus-incarnate':'landorus','keldeo-ordinary':'keldeo','meloetta-aria':'meloetta','greninja-battle-bond':'greninjabond','pyroar-male':'pyroar',
+    'meowstic-male':'meowstic','meowstic-female':'meowsticf','meowstic-male-mega':'meowsticmmega','meowstic-female-mega':'meowsticfmega','aegislash-shield':'aegislash','pumpkaboo-average':'pumpkaboo','gourgeist-average':'gourgeist',
+    'zygarde-50':'zygarde','zygarde-10-power-construct':'zygarde10','zygarde-50-power-construct':'zygarde','oricorio-baile':'oricorio','rockruff-own-tempo':'rockruffdusk','lycanroc-midday':'lycanroc','wishiwashi-solo':'wishiwashi','minior-red-meteor':'miniormeteor','minior-red':'minior','mimikyu-disguised':'mimikyu',
+    'necrozma-dusk':'necrozmaduskmane','necrozma-dawn':'necrozmadawnwings','toxtricity-amped':'toxtricity','eiscue-ice':'eiscue','indeedee-male':'indeedee','indeedee-female':'indeedeef','morpeko-full-belly':'morpeko','urshifu-single-strike':'urshifu','basculegion-male':'basculegion','basculegion-female':'basculegionf','enamorus-incarnate':'enamorus','oinkologne-male':'oinkologne','oinkologne-female':'oinkolognef',
+    'maushold-family-of-four':'mausholdfour','maushold-family-of-three':'maushold','squawkabilly-green-plumage':'squawkabilly','squawkabilly-blue-plumage':'squawkabillyblue','squawkabilly-yellow-plumage':'squawkabillyyellow','squawkabilly-white-plumage':'squawkabillywhite','palafin-zero':'palafin','tatsugiri-curly':'tatsugiri','dudunsparce-two-segment':'dudunsparce','ogerpon-wellspring-mask':'ogerponwellspring','ogerpon-hearthflame-mask':'ogerponhearthflame','ogerpon-cornerstone-mask':'ogerponcornerstone',
+}
+# Showdown merges alternate abilities into S slots. Cordy's Lab stores the
+# alternate forms separately. Do not duplicate those abilities on base forms.
+SEPARATE_SPECIAL_ABILITIES = {'greninja','zygarde','zygarde-50','zygarde-10','rockruff'}
+
+# Existing catalog omissions at the migration baseline. Do not silently add
+# historical costume, duplicate or battle-only forms as part of this migration.
+# Regulation import must flag any omitted form that becomes legal.
+BASELINE_OMISSIONS = frozenset(
+    "alcremiegmax appletungmax araquanidtotem arceusbug arceusdark arceusdragon arceuselectric arceusfairy arceusfighting arceusfire arceusflying arceusghost arceusgrass arceusground arceusice arceuspoison arceuspsychic arceusrock arceussteel arceuswater blastoisegmax butterfreegmax centiskorchgmax charizardgmax cherrimsunshine cinderacegmax coalossalgmax copperajahgmax corviknightgmax cramorantgorging cramorantgulping drednawgmax dudunsparcethreesegment duraludongmax eeveegmax flapplegmax garbodorgmax genesectburn genesectchill genesectdouse genesectshock gengargmax grimmsnarlgmax gumshoostotem hatterenegmax inteleongmax keldeoresolute kinglergmax kommoototem laprasgmax lurantistotem machampgmax magearnaoriginal magearnaoriginalmega marowakalolatotem maushold melmetalgmax meowsticfmega meowthgmax mimikyubusted mimikyubustedtotem mimikyutotem morpekohangry ogerponcornerstonetera ogerponhearthflametera ogerpontealtera ogerponwellspringtera orbeetlegmax pichuspikyeared pikachualola pikachubelle pikachucosplay pikachugmax pikachuhoenn pikachukalos pikachulibre pikachuoriginal pikachupartner pikachuphd pikachupopstar pikachurockstar pikachusinnoh pikachuunova pikachuworld poltchageistartisan polteageistantique raticatealolatotem ribombeetotem rillaboomgmax salazzletotem sandacondagmax silvallybug silvallydark silvallydragon silvallyelectric silvallyfairy silvallyfighting silvallyfire silvallyflying silvallyghost silvallygrass silvallyground silvallyice silvallypoison silvallypsychic silvallyrock silvallysteel silvallywater sinistchamasterpiece sinisteaantique snorlaxgmax togedemarutotem toxtricitygmax toxtricitylowkeygmax urshifugmax urshifurapidstrikegmax venusaurgmax vikavolttotem vivillonfancy vivillonpokeball xerneasneutral zarudedada".split()
+)
+
+
+
+def snapshot_id(api_name: str) -> str:
+    if api_name.startswith('tatsugiri-'):
+        tokens = set(api_name.split('-'))
+        if 'mega' in tokens:
+            for shape in ('curly','droopy','stretchy'):
+                if shape in tokens:
+                    return 'tatsugiri' + shape + 'mega'
+    return SHOWDOWN_ALIASES.get(api_name, get_showdown_id(api_name))
+
+
+def localized(entry: dict, language: str, field: str) -> str | None:
+    text = entry.get('text', {})
+    value = text.get(language, {}).get(field)
+    if language == 'de' and text.get('de_status', {}).get(field) != 'showdown_de':
+        return None
+    return value if isinstance(value, str) and value.strip() else None
+
+
+def ability_slug(name: str) -> str:
+    return re.sub(r'[^a-z0-9]+','-',name.lower()).strip('-')
+
+
+def snapshot_abilities(form: dict, entry: dict, ability_table: dict, fallback_names: dict, report: dict) -> list:
+    source = entry['data'].get('abilities')
+    if not isinstance(source, dict) or not source:
+        report['fallbacks'].append({'form':form['api_name'],'field':'abilities','source':'existing_catalog'})
+        return form['abilities']
+    special = form['api_name'].endswith('-power-construct')
+    if special:
+        if source.get('S') != 'Power Construct':
+            raise ValueError(f"Missing Power Construct on {form['api_name']}")
+        source = {'0':source['S']}
+    elif form['api_name'] in SEPARATE_SPECIAL_ABILITIES:
+        source = {k:v for k,v in source.items() if k != 'S'}
+    result = []
+    slots = {'0':1,'1':2,'H':3,'S':4}
+    for key, name in sorted(source.items(), key=lambda item:slots.get(item[0],99)):
+        if key not in slots:
+            raise ValueError(f'Unsupported Showdown ability slot: {key}')
+        aid = get_showdown_id(name)
+        old = fallback_names.get(aid,{})
+        text = ability_table.get(aid,{})
+        api_name = old.get('api_name') or ability_slug(name)
+        de = localized(text,'de','name') or old.get('name_de')
+        if not localized(text,'de','name'):
+            report['fallbacks'].append({'form':form['api_name'],'field':'ability_name_de','ability':api_name,'source':'existing_catalog' if de else 'english'})
+        result.append({'api_name':api_name,'name_en':localized(text,'en','name') or name,'name_de':de or name,'is_hidden':key=='H','slot':slots[key]})
+    return result
+
+
+def migrate_catalog(baseline: list, snapshot: dict) -> tuple[list,dict]:
+    from copy import deepcopy
+    import unicodedata
+    catalog = deepcopy(baseline)
+    tables = snapshot['tables']; pokemon = tables['Pokedex']; abilities = tables['Abilities']
+    report = {'commit':snapshot['commit'],'mod':snapshot['mod'],'matched':0,'unmatched':[],'fallbacks':[],'changes':[],'mapping':{},'unrepresented_showdown_forms':[]}
+    ability_names = {}
+    baseline_by_dex = {x['dex']:x for x in baseline}
+    bases = {v['data']['num']:v for v in pokemon.values() if isinstance(v['data'].get('num'),int) and not v['data'].get('baseSpecies')}
+    for species in baseline:
+        for form in species['forms']:
+            for a in form['abilities']:
+                k=get_showdown_id(a['api_name'])
+                if k not in ability_names or (ability_names[k]['name_de']==ability_names[k]['name_en'] and a['name_de']!=a['name_en']):
+                    ability_names[k]=a
+    for species in catalog:
+        dex=species['dex']
+        base=bases.get(dex)
+        if base:
+            for lang in ('en','de'):
+                new=localized(base,lang,'baseSpecies') or (localized(base,lang,'name') if not base['data'].get('baseForme') else None)
+                # Preserve actual gender symbols in the existing UI.
+                if new and dex not in (29,32): species['name_'+lang]=unicodedata.normalize('NFC',new)
+            if 'prevo' in base['data']:
+                pre=pokemon.get(get_showdown_id(base['data']['prevo']),{}).get('data',{}).get('num')
+                if isinstance(pre,int) and pre>0: species['evolves_from_species_id']=pre
+        for form in species['forms']:
+            name=form['api_name']; key=snapshot_id(name); entry=pokemon.get(key)
+            if not entry or entry['data'].get('num')!=dex:
+                report['unmatched'].append({'form':name,'dex':dex,'candidate':key}); continue
+            data=entry['data']; report['matched']+=1; report['mapping'][name]=key
+            old=deepcopy(form)
+            stats=data.get('baseStats')
+            if isinstance(stats,dict) and set(stats)==set(STAT_KEY_ORDER) and all(type(v) is int and v>0 for v in stats.values()):
+                form['base_stats']={k:stats[k] for k in STAT_KEY_ORDER}
+            else: report['fallbacks'].append({'form':name,'field':'base_stats','source':'existing_catalog'})
+            if isinstance(data.get('types'),list) and data['types']:
+                form['types']=[t.lower() for t in data['types']]
+            else: report['fallbacks'].append({'form':name,'field':'types','source':'existing_catalog'})
+            weight=data.get('weightkg')
+            if type(weight) in (float,int) and weight>0: form['weight_kg']=float(weight)
+            else: report['fallbacks'].append({'form':name,'field':'weight_kg','source':'existing_catalog'})
+            form['abilities']=snapshot_abilities(form,entry,abilities,ability_names,report)
+            # Keep curated form presentation (e.g. gender, plumage, Mega labels).
+            # Translate the species portion via Showdown, keeping form suffixes.
+            # If Showdown has an explicit full German form name, use it for
+            # ordinary non-curated forms, except existing parenthesized labels.
+            for lang in ('en','de'):
+                field='name_'+lang; old_name=old[field]
+                base_name=localized(entry,lang,'baseSpecies')
+                full=localized(entry,lang,'name')
+                curated= name in FORM_DISPLAY_NAME_OVERRIDES or get_dynamic_form_display_name_override(name) is not None
+                if dex in (29,32) or curated: continue
+                if ' (' in old_name and base_name:
+                    # Retain the application's consistent parenthesized style.
+                    # Use a genuine translated form label when available.
+                    label=localized(entry,lang,'forme')
+                    if lang=='de' and label and base_name.casefold() not in label.casefold():
+                        form[field]=base_name+' ('+label+')'
+                    else:
+                        form[field]=base_name+' ('+old_name.split(' (',1)[1]
+                elif full and not data.get('forme') and not data.get('baseForme'):
+                    form[field]=full
+                elif base_name and old_name==baseline_by_dex[dex][field]:
+                    form[field]=base_name
+                form[field]=unicodedata.normalize('NFC',form[field])
+                if lang=='de' and not full and not localized(entry,'de','forme'):
+                    report['fallbacks'].append({'form':name,'field':'name_de','source':'existing_catalog_form_label'})
+            # Special labels, IDs, paths and default selection remain intact.
+            for field in ('name_en','name_de','base_stats','types','weight_kg','abilities'):
+                if old[field]!=form[field]:
+                    report['changes'].append({'form':name,'field':field,'before':old[field],'after':form[field]})
+    used=set(report['mapping'].values())
+    for key,entry in pokemon.items():
+        d=entry['data']; num=d.get('num')
+        if key not in used and isinstance(num,int) and num>0:
+            report['unrepresented_showdown_forms'].append({'showdown_id':key,'dex':num,'name':d.get('name'),'forme':d.get('forme'),'placeholder':bool(d.get('placeholderFor')),'baseline_omission':key in BASELINE_OMISSIONS})
+    validate_pokemon_data(catalog)
+    return catalog,report
+
+
+def discover_new_forms(catalog: list, snapshot: dict, report: dict) -> list:
+    """Resolve new Showdown IDs to stable PokéAPI identities, never invent IDs.
+
+    This is opt-in during migration because PokéAPI and Showdown releases can
+    differ. The report lists unresolved candidates for explicit review.
+    """
+    from copy import deepcopy
+    new_catalog=deepcopy(catalog)
+    by_dex={x['dex']:x for x in new_catalog}
+    used_ids={f['pokemon_id'] for x in new_catalog for f in x['forms']}
+    used_names={f['api_name'] for x in new_catalog for f in x['forms']}
+    report['new_forms_added']=[]
+    report['new_forms_unresolved']=[]
+    for candidate in report['unrepresented_showdown_forms']:
+        key=candidate['showdown_id']; dex=candidate['dex']
+        if candidate['baseline_omission'] or candidate['placeholder']:
+            continue
+        try:
+            meta=get_json(f'{API_BASE_URL}/pokemon-species/{dex}')
+            matches=[v for v in meta.get('varieties',[]) if snapshot_id(v['pokemon']['name'])==key]
+            if len(matches)!=1:
+                raise ValueError(f'Expected one PokéAPI identity, found {len(matches)}')
+            variety=matches[0]; pdata=get_json(variety['pokemon']['url']); api_name=pdata['name']
+            if api_name in used_names or pdata['id'] in used_ids:
+                raise ValueError('Existing PokéAPI identity collision')
+            if dex not in by_dex and not variety['is_default']:
+                raise ValueError('New species must have its default form imported first')
+            if dex in by_dex and variety['is_default']:
+                raise ValueError('New form would replace an existing default form')
+            if api_name in EXCLUDED_VARIETY_API_NAMES:
+                raise ValueError('Excluded partner form')
+            raw=snapshot['tables']['Pokedex'][key]
+            data=raw['data']; text=raw['text']; form_name_en=localized(raw,'en','name'); form_name_de=localized(raw,'de','name')
+            if not form_name_en or not form_name_de:
+                fallback_en,fallback_de=get_form_display_names(meta,pdata,bool(data.get('forme')))
+            else: fallback_en,fallback_de=form_name_en,form_name_de
+            form_name_en=form_name_en or fallback_en; form_name_de=form_name_de or fallback_de
+            normal,shiny=get_home_sprite_urls(pdata)
+            stats=data.get('baseStats') or get_base_stats(pdata)
+            weight=data.get('weightkg')
+            if type(weight) not in (int,float) or weight<=0: weight=get_weight_kg(pdata)
+            form={'pokemon_id':pdata['id'],'api_name':api_name,'name_en':form_name_en,'name_de':form_name_de,'is_default':variety['is_default'],'types':[t.lower() for t in data['types']] if data.get('types') else get_types(pdata),'base_stats':stats,'weight_kg':weight,'abilities':[],'sprites':{'home':download_sprite(normal,NORMAL_SPRITE_DIRECTORY/f'{api_name}.png'),'home_shiny':download_sprite(shiny,SHINY_SPRITE_DIRECTORY/f'{api_name}.png')}}
+            ability_names={get_showdown_id(a['api_name']):a for x in new_catalog for f in x['forms'] for a in f['abilities']}
+            if not data.get('abilities'): form['abilities']=get_abilities(pdata)
+            else:
+                form['abilities']=snapshot_abilities(form,raw,snapshot['tables']['Abilities'],ability_names,report)
+                for a in form['abilities']:
+                    if a['name_en']==a['name_de'] and localized(snapshot['tables']['Abilities'].get(get_showdown_id(a['api_name']),{}),'de','name') is None:
+                        try: a['name_de']=get_localized_name(get_json(f"{API_BASE_URL}/ability/{a['api_name']}").get('names',[]),'de') or a['name_de']
+                        except requests.RequestException: pass
+            if dex not in by_dex:
+                base_en,base_de=get_species_names(meta) if not localized(raw,'de','baseSpecies') or not localized(raw,'en','baseSpecies') else ('','')
+                species={'dex':dex,'api_name':meta['name'],'name_en':localized(raw,'en','baseSpecies') or base_en,'name_de':localized(raw,'de','baseSpecies') or base_de,'evolves_from_species_id':get_resource_id(meta.get('evolves_from_species')),'forms':[]}
+                by_dex[dex]=species;new_catalog.append(species)
+            by_dex[dex]['forms'].append(form);used_ids.add(pdata['id']);used_names.add(api_name)
+            report['new_forms_added'].append({'showdown_id':key,'api_name':api_name,'pokemon_id':pdata['id']})
+            report['mapping'][api_name]=key
+        except (requests.RequestException,ValueError,KeyError,TypeError) as error:
+            report['new_forms_unresolved'].append({'showdown_id':key,'dex':dex,'error':str(error)})
+    for x in new_catalog: x['forms'].sort(key=lambda f:(not f['is_default'],f['pokemon_id']))
+    new_catalog.sort(key=lambda x:x['dex'])
+    validate_pokemon_data(new_catalog)
+    return new_catalog
+
+
+def refresh_missing_sprites(catalog: list, report: dict) -> None:
+    """Fetch only absent local HOME assets; leave existing sprite paths intact."""
+    report['sprite_downloads']=[]; report['sprite_missing']=[]
+    for species in catalog:
+        for form in species['forms']:
+            paths=form['sprites']; api_name=form['api_name']
+            missing=[k for k in ('home','home_shiny') if not paths.get(k) or not (PROJECT_DIRECTORY/paths[k]).is_file()]
+            if not missing: continue
+            try:
+                pdata=get_json(f"{API_BASE_URL}/pokemon/{form['pokemon_id']}")
+                normal,shiny=get_home_sprite_urls(pdata)
+                for key,url,directory in [('home',normal,NORMAL_SPRITE_DIRECTORY),('home_shiny',shiny,SHINY_SPRITE_DIRECTORY)]:
+                    if key not in missing: continue
+                    dest=PROJECT_DIRECTORY/paths[key] if paths.get(key) else directory/f'{api_name}.png'
+                    if not dest.resolve().is_relative_to(PROJECT_DIRECTORY.resolve()): raise ValueError('Unsafe sprite path')
+                    local=download_sprite(url,dest)
+                    if local:
+                        paths[key]=local; report['sprite_downloads'].append({'form':api_name,'field':key,'path':local})
+                    else: report['sprite_missing'].append({'form':api_name,'field':key,'reason':'No HOME sprite upstream'})
+            except (requests.RequestException,ValueError,KeyError,TypeError) as error:
+                report['sprite_missing'].append({'form':api_name,'fields':missing,'reason':str(error)})
+
+
+def migration_main() -> None:
+    parser=argparse.ArgumentParser(description='Cordys Lab Pokémon importer v8: Showdown-first migration, preview by default')
+    parser.add_argument('--snapshot',type=Path,help='Use an existing step-1 snapshot without network access')
+    parser.add_argument('--showdown-ref',default='master',help='Showdown ref when no snapshot is provided')
+    parser.add_argument('--baseline',type=Path,default=OUTPUT_FILE)
+    parser.add_argument('--limit',type=int)
+    parser.add_argument('--refresh-missing-sprites',action='store_true',help='Use PokéAPI only to retrieve missing local HOME sprites')
+    parser.add_argument('--discover-new',action='store_true',help='Resolve newly appearing Showdown forms through PokéAPI and download missing sprites')
+    parser.add_argument('--apply',action='store_true',help='Replace production JSON only after reviewing a full preview')
+    args=parser.parse_args()
+    if args.limit is not None and (args.limit<1 or args.apply or args.discover_new): parser.error('--limit must be positive and cannot be combined with --apply or --discover-new')
+    if __package__:
+        from .showdown_data import load_snapshot,validate_snapshot
+    else:
+        from showdown_data import load_snapshot,validate_snapshot
+    if args.snapshot:
+        snapshot=json.loads(args.snapshot.read_text(encoding='utf-8'))
+        validate_snapshot(snapshot,snapshot['commit'])
+    else: snapshot=load_snapshot(args.showdown_ref)
+    baseline=json.loads(args.baseline.read_text(encoding='utf-8'))
+    if args.limit: baseline=baseline[:args.limit]
+    catalog,report=migrate_catalog(baseline,snapshot)
+    if args.discover_new: catalog=discover_new_forms(catalog,snapshot,report)
+    else: report['new_forms_pending']=[c for c in report['unrepresented_showdown_forms'] if not c['baseline_omission'] and not c['placeholder']] if not args.limit else []
+    if args.refresh_missing_sprites: refresh_missing_sprites(catalog,report)
+    report['species']=len(catalog); report['forms']=sum(len(s['forms']) for s in catalog)
+    report_path=DATA_DIRECTORY/'pokemon_v2_import_report.json'
+    write_json_atomically(report,report_path)
+    if args.apply and (report['unmatched'] or report.get('new_forms_unresolved') or report.get('new_forms_pending')):
+        raise RuntimeError(f"Unmatched or unresolved new forms; review {report_path} before applying")
+    output=OUTPUT_FILE if args.apply else PREVIEW_OUTPUT_FILE
+    write_json_atomically(catalog,output)
+    print(json.dumps({k:report[k] for k in ('commit','mod','species','forms','matched')},indent=2))
+    print(f"Unmatched: {len(report['unmatched'])}; changed fields: {len(report['changes'])}; fallback fields: {len(report['fallbacks'])}; other Showdown forms to review: {len(report['unrepresented_showdown_forms'])}")
+    print(f'Saved to: {output}\nReport: {report_path}')
+
+if __name__ == '__main__':
+    migration_main()
