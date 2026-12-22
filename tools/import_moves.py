@@ -1,35 +1,7 @@
-"""Cordy's Lab move importer — version 4 (import_moves.py).
+"""Cordy's Lab move importer — version 5 (step 3d).
 
-Build ``data/moves.json`` for the Pokédex from Pokémon Showdown.
-
-The database contains the union of moves available in:
-
-1. Pokémon Champions
-2. Scarlet/Violet
-3. Sword/Shield
-4. Brilliant Diamond/Shining Pearl
-
-If a move exists in several sources, its displayed values come from the first
-source in that order. Pokémon Showdown's own Dex loader is used so inherited
-move data and Champions overrides are resolved correctly.
-
-The importer also adds:
-- official German move names from PokéAPI, with a small manual supplement;
-- English Showdown short descriptions as ``effects.summary_en``;
-- German short descriptions as ``effects.summary_de`` from the built-in
-  translation catalog below.
-
-The German summary catalog is deliberately part of this single importer file.
-If a future Showdown update introduces a new or changed short description, the
-English text is kept as a temporary fallback and the final console output will
-report ``German-summary fallbacks`` greater than zero.
-
-Run from the project root with:
-
-    python3 tools/import_moves.py
-
-The normal import writes ``data/moves.json``. A limited test import writes
-``data/moves_preview.json`` so preview data cannot overwrite the full file.
+Use the shared current Champions Showdown snapshot. Preview by default; apply
+explicitly. Existing legacy helpers remain for the separate learnset importer.
 """
 
 from __future__ import annotations
@@ -940,160 +912,42 @@ def write_json_atomically(
     temporary_file.replace(output_file)
 
 
-def import_moves(
-    limit: int | None = None,
-    skip_localization: bool = False,
-) -> tuple[
-    Path,
-    int,
-    dict[str, int],
-    int,
-    int,
-    int,
-    str,
-]:
-    """Build, localize, validate and write the prioritized move list."""
-    if limit is not None and limit < 1:
-        raise ValueError("--limit must be at least 1.")
-
-    node_executable = require_node()
-    showdown_commit = load_showdown_commit()
-    tarball, npm_version = download_showdown_package()
-    showdown_version = showdown_snapshot_version(
-        npm_version,
-        showdown_commit,
-    )
-
-    with tempfile.TemporaryDirectory(
-        prefix="cordys-showdown-"
-    ) as temporary_directory:
-        showdown_package = extract_showdown_dist(
-            tarball,
-            Path(temporary_directory),
-        )
-        overlay_live_showdown_mods(
-            showdown_package,
-            showdown_commit,
-            {"champions"},
-            required_mods={"champions"},
-        )
-        moves = export_moves(
-            showdown_package,
-            node_executable,
-        )
-
-    if limit is not None:
-        moves = moves[:limit]
-
-    german_name_fallback_count = 0
-    german_summary_fallback_count = 0
-    move_total = len(moves)
-
-    for position, move in enumerate(moves, start=1):
-        print(
-            f"Localizing move {position}/{move_total}: "
-            f"{move['api_name']}"
-        )
-
-        apply_move_text_overrides(move)
-        german_name_fallback_count += add_german_name(
-            move,
-            skip_localization=skip_localization,
-        )
-        german_summary_fallback_count += add_german_summary(move)
-
-        move["source"] = {
-            "database": "pokemon-showdown",
-            "version": showdown_version,
-            "npm_version": npm_version,
-            "commit": showdown_commit,
-            "mod": VALUE_SOURCE_MODS[move["values_source"]],
-        }
-
-    validate_moves(moves)
-
-    output_file = PREVIEW_OUTPUT_FILE if limit is not None else OUTPUT_FILE
-    write_json_atomically(moves, output_file)
-
-    modified_count = sum(move["champions_modified"] for move in moves)
-    source_counts = {
-        source["key"]: sum(
-            move["values_source"] == source["key"]
-            for move in moves
-        )
-        for source in MOVE_VALUE_SOURCES
-    }
-
-    return (
-        output_file,
-        move_total,
-        source_counts,
-        modified_count,
-        german_name_fallback_count,
-        german_summary_fallback_count,
-        showdown_version,
-    )
+def import_moves(snapshot: dict[str, Any], *, apply: bool = False,
+                 data_directory: Path = DATA_DIRECTORY, cache_directory: Path | None = None):
+    if __package__:
+        from .import_moves_showdown import import_moves as migrate, CACHE
+    else:
+        from import_moves_showdown import import_moves as migrate, CACHE
+    return migrate(snapshot, apply=apply, data_directory=data_directory,
+                   cache_directory=cache_directory if cache_directory is not None else CACHE)
 
 
 def parse_arguments() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description=(
-            "Import the prioritized Champions, Scarlet/Violet, "
-            "Sword/Shield and BDSP move union from Pokémon Showdown, "
-            "plus German names and German short effect descriptions."
-        )
-    )
-    parser.add_argument(
-        "--limit",
-        type=int,
-        help=(
-            "Import only the first N moves and write "
-            "moves_preview.json."
-        ),
-    )
-    parser.add_argument(
-        "--skip-localization",
-        action="store_true",
-        help=(
-            "Do not contact PokéAPI; use English move names as temporary "
-            "German fallbacks. German effect summaries are still generated."
-        ),
-    )
+    parser = argparse.ArgumentParser(description=__doc__)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--snapshot", type=Path, help="Local output of tools/showdown_data.py")
+    source.add_argument("--ref", help="Download/cache Showdown Git ref via shared snapshot importer")
+    parser.add_argument("--apply", action="store_true", help="Write validated offline move catalog")
     return parser.parse_args()
 
 
 def main() -> None:
-    print("Cordy's Lab move importer v4 (import_moves.py)")
-    arguments = parse_arguments()
-
-    (
-        output_file,
-        move_count,
-        source_counts,
-        modified_count,
-        german_name_fallback_count,
-        german_summary_fallback_count,
-        showdown_version,
-    ) = import_moves(
-        limit=arguments.limit,
-        skip_localization=arguments.skip_localization,
-    )
-
-    print()
-    print(
-        f"Done! Imported {move_count} moves from "
-        f"Pokémon Showdown {showdown_version}."
-    )
-    for source in MOVE_VALUE_SOURCES:
-        print(
-            f"Values from {source['label']}: "
-            f"{source_counts[source['key']]}"
-        )
-
-    print(f"Champions-modified moves: {modified_count}")
-    print(f"German-name fallbacks: {german_name_fallback_count}")
-    print(f"German-summary fallbacks: {german_summary_fallback_count}")
-    print(f"Saved to: {output_file}")
+    args = parse_arguments()
+    if __package__:
+        from .showdown_data import load_snapshot
+        from .import_moves_showdown import CACHE
+    else:
+        from showdown_data import load_snapshot
+        from import_moves_showdown import CACHE
+    snapshot = json.loads(args.snapshot.read_text(encoding="utf-8")) if args.snapshot else load_snapshot(args.ref)
+    try:
+        _, report = import_moves(snapshot, apply=args.apply)
+    except ValueError as error:
+        raise SystemExit(str(error)) from error
+    print("Cordy's Lab move importer — v5 (step 3d)")
+    print(json.dumps({k: v for k, v in report.items() if k != "changes"}, ensure_ascii=False, indent=2))
+    print("Applied validated catalog." if args.apply else "Preview validated; production files unchanged.")
+    print(f"Report: {CACHE / 'moves_import_report.json'}")
 
 
 if __name__ == "__main__":
