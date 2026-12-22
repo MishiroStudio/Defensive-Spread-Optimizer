@@ -914,7 +914,7 @@
                     {
                         "api_name": "tangled-feet",
                         "name_en": "Tangled Feet",
-                        "name_de": "Fußangel",
+                        "name_de": "Taumelschritt",
                         "is_hidden": false,
                         "slot": 2
                     },
@@ -970,7 +970,7 @@
                     {
                         "api_name": "tangled-feet",
                         "name_en": "Tangled Feet",
-                        "name_de": "Fußangel",
+                        "name_de": "Taumelschritt",
                         "is_hidden": false,
                         "slot": 2
                     },
@@ -1026,7 +1026,7 @@
                     {
                         "api_name": "tangled-feet",
                         "name_en": "Tangled Feet",
-                        "name_de": "Fußangel",
+                        "name_de": "Taumelschritt",
                         "is_hidden": false,
                         "slot": 2
                     },
@@ -2448,7 +2448,7 @@
                     {
                         "api_name": "snow-warning",
                         "name_en": "Snow Warning",
-                        "name_de": "Hagelalarm",
+                        "name_de": "Schneeschauer",
                         "is_hidden": true,
                         "slot": 3
                     }
@@ -2536,7 +2536,7 @@
                     {
                         "api_name": "snow-warning",
                         "name_en": "Snow Warning",
-                        "name_de": "Hagelalarm",
+                        "name_de": "Schneeschauer",
                         "is_hidden": true,
                         "slot": 3
                     }
@@ -5374,7 +5374,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": false,
                         "slot": 2
                     },
@@ -5420,7 +5420,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": false,
                         "slot": 2
                     },
@@ -5476,7 +5476,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": false,
                         "slot": 2
                     },
@@ -5556,7 +5556,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": false,
                         "slot": 2
                     },
@@ -5826,7 +5826,7 @@
                     {
                         "api_name": "tangled-feet",
                         "name_en": "Tangled Feet",
-                        "name_de": "Fußangel",
+                        "name_de": "Taumelschritt",
                         "is_hidden": true,
                         "slot": 3
                     }
@@ -5882,7 +5882,7 @@
                     {
                         "api_name": "tangled-feet",
                         "name_en": "Tangled Feet",
-                        "name_de": "Fußangel",
+                        "name_de": "Taumelschritt",
                         "is_hidden": true,
                         "slot": 3
                     }
@@ -7393,7 +7393,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": false,
                         "slot": 1
                     },
@@ -13034,7 +13034,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": false,
                         "slot": 2
                     },
@@ -13081,7 +13081,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": false,
                         "slot": 2
                     },
@@ -15308,7 +15308,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": false,
                         "slot": 1
                     },
@@ -17284,7 +17284,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": true,
                         "slot": 3
                     }
@@ -17340,7 +17340,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": true,
                         "slot": 3
                     }
@@ -17396,7 +17396,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": true,
                         "slot": 3
                     }
@@ -18120,7 +18120,7 @@
                     {
                         "api_name": "poison-heal",
                         "name_en": "Poison Heal",
-                        "name_de": "Aufheber",
+                        "name_de": "Giftheilung",
                         "is_hidden": false,
                         "slot": 2
                     },
@@ -18176,7 +18176,7 @@
                     {
                         "api_name": "poison-heal",
                         "name_en": "Poison Heal",
-                        "name_de": "Aufheber",
+                        "name_de": "Giftheilung",
                         "is_hidden": false,
                         "slot": 2
                     },
@@ -20241,7 +20241,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": true,
                         "slot": 3
                     }
@@ -20433,7 +20433,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": false,
                         "slot": 2
                     },
@@ -20488,7 +20488,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": false,
                         "slot": 2
                     },
@@ -20536,14 +20536,14 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": false,
                         "slot": 1
                     },
                     {
                         "api_name": "tangled-feet",
                         "name_en": "Tangled Feet",
-                        "name_de": "Fußangel",
+                        "name_de": "Taumelschritt",
                         "is_hidden": false,
                         "slot": 2
                     },
@@ -26459,7 +26459,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": false,
                         "slot": 2
                     },
@@ -26514,7 +26514,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": false,
                         "slot": 2
                     },
@@ -27001,7 +27001,7 @@
                     {
                         "api_name": "tangled-feet",
                         "name_en": "Tangled Feet",
-                        "name_de": "Fußangel",
+                        "name_de": "Taumelschritt",
                         "is_hidden": false,
                         "slot": 2
                     },
@@ -28070,7 +28070,7 @@
                     {
                         "api_name": "snow-warning",
                         "name_en": "Snow Warning",
-                        "name_de": "Hagelalarm",
+                        "name_de": "Schneeschauer",
                         "is_hidden": false,
                         "slot": 1
                     },
@@ -28119,7 +28119,7 @@
                     {
                         "api_name": "snow-warning",
                         "name_en": "Snow Warning",
-                        "name_de": "Hagelalarm",
+                        "name_de": "Schneeschauer",
                         "is_hidden": false,
                         "slot": 1
                     },
@@ -28159,7 +28159,7 @@
                     {
                         "api_name": "snow-warning",
                         "name_en": "Snow Warning",
-                        "name_de": "Hagelalarm",
+                        "name_de": "Schneeschauer",
                         "is_hidden": false,
                         "slot": 1
                     }
@@ -28305,7 +28305,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": false,
                         "slot": 1
                     },
@@ -28790,7 +28790,7 @@
                     {
                         "api_name": "poison-heal",
                         "name_en": "Poison Heal",
-                        "name_de": "Aufheber",
+                        "name_de": "Giftheilung",
                         "is_hidden": true,
                         "slot": 3
                     }
@@ -29176,7 +29176,7 @@
                     {
                         "api_name": "snow-warning",
                         "name_en": "Snow Warning",
-                        "name_de": "Hagelalarm",
+                        "name_de": "Schneeschauer",
                         "is_hidden": false,
                         "slot": 1
                     }
@@ -33290,7 +33290,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": false,
                         "slot": 2
                     },
@@ -33345,7 +33345,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": false,
                         "slot": 2
                     },
@@ -35601,7 +35601,7 @@
                     {
                         "api_name": "snow-warning",
                         "name_en": "Snow Warning",
-                        "name_de": "Hagelalarm",
+                        "name_de": "Schneeschauer",
                         "is_hidden": false,
                         "slot": 2
                     },
@@ -40508,7 +40508,7 @@
                     {
                         "api_name": "symbiosis",
                         "name_en": "Symbiosis",
-                        "name_de": "Nutznießer",
+                        "name_de": "Symbiose",
                         "is_hidden": true,
                         "slot": 3
                     }
@@ -40556,7 +40556,7 @@
                     {
                         "api_name": "symbiosis",
                         "name_en": "Symbiosis",
-                        "name_de": "Nutznießer",
+                        "name_de": "Symbiose",
                         "is_hidden": true,
                         "slot": 3
                     }
@@ -40595,7 +40595,7 @@
                     {
                         "api_name": "symbiosis",
                         "name_en": "Symbiosis",
-                        "name_de": "Nutznießer",
+                        "name_de": "Symbiose",
                         "is_hidden": true,
                         "slot": 3
                     }
@@ -40675,7 +40675,7 @@
                     {
                         "api_name": "symbiosis",
                         "name_en": "Symbiosis",
-                        "name_de": "Nutznießer",
+                        "name_de": "Symbiose",
                         "is_hidden": true,
                         "slot": 3
                     }
@@ -40978,7 +40978,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": true,
                         "slot": 3
                     }
@@ -42238,7 +42238,7 @@
                     {
                         "api_name": "snow-warning",
                         "name_en": "Snow Warning",
-                        "name_de": "Hagelalarm",
+                        "name_de": "Schneeschauer",
                         "is_hidden": true,
                         "slot": 3
                     }
@@ -42287,7 +42287,7 @@
                     {
                         "api_name": "snow-warning",
                         "name_en": "Snow Warning",
-                        "name_de": "Hagelalarm",
+                        "name_de": "Schneeschauer",
                         "is_hidden": true,
                         "slot": 3
                     }
@@ -43384,7 +43384,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": false,
                         "slot": 1
                     },
@@ -43439,7 +43439,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": false,
                         "slot": 1
                     },
@@ -45458,7 +45458,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": false,
                         "slot": 1
                     }
@@ -45817,7 +45817,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": false,
                         "slot": 1
                     },
@@ -45872,7 +45872,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": false,
                         "slot": 1
                     },
@@ -46678,7 +46678,7 @@
                     {
                         "api_name": "symbiosis",
                         "name_en": "Symbiosis",
-                        "name_de": "Nutznießer",
+                        "name_de": "Symbiose",
                         "is_hidden": true,
                         "slot": 3
                     }
@@ -51942,7 +51942,7 @@
                     {
                         "api_name": "tangled-feet",
                         "name_en": "Tangled Feet",
-                        "name_de": "Fußangel",
+                        "name_de": "Taumelschritt",
                         "is_hidden": false,
                         "slot": 1
                     },
@@ -52523,7 +52523,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": false,
                         "slot": 1
                     },
@@ -55280,7 +55280,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": true,
                         "slot": 3
                     }
@@ -55376,7 +55376,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": false,
                         "slot": 1
                     },
@@ -56127,7 +56127,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": false,
                         "slot": 1
                     },
@@ -57167,7 +57167,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": false,
                         "slot": 2
                     },
@@ -57223,7 +57223,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": false,
                         "slot": 2
                     },
@@ -57279,7 +57279,7 @@
                     {
                         "api_name": "own-tempo",
                         "name_en": "Own Tempo",
-                        "name_de": "Tempomacher",
+                        "name_de": "Gleichmut",
                         "is_hidden": false,
                         "slot": 2
                     },
@@ -58037,7 +58037,7 @@
                     {
                         "api_name": "tangled-feet",
                         "name_en": "Tangled Feet",
-                        "name_de": "Fußangel",
+                        "name_de": "Taumelschritt",
                         "is_hidden": false,
                         "slot": 2
                     },

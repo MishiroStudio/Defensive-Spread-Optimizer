@@ -1,0 +1,4924 @@
+{
+    "step": "3c",
+    "commit": "8d01c971dc3896917e331e34fa43fe266fc71f93",
+    "catalog_size": 315,
+    "existing_records": 314,
+    "changed_records": 314,
+    "new_abilities": [
+        {
+            "api_name": "special-order",
+            "ability_id": 320,
+            "showdown_id": "specialorder"
+        }
+    ],
+    "updated_pokemon_ability_names": 59,
+    "pokemon_ability_reference_count": 2776,
+    "unresolved_pokemon_abilities": [],
+    "new_unmapped_mod_abilities": [],
+    "source_counts": {
+        "description_de:existing_catalog_de": 221,
+        "description_de:reviewed_champions_override": 1,
+        "description_de:reviewed_translation": 93,
+        "description_en:existing_field_effect": 2,
+        "description_en:reviewed_champions_override": 1,
+        "description_en:showdown_aggregate": 1,
+        "description_en:showdown_en": 311,
+        "name_de:english_fallback": 1,
+        "name_de:existing_aggregate": 1,
+        "name_de:existing_catalog_de": 1,
+        "name_de:reviewed_name_override": 5,
+        "name_de:showdown_de": 307,
+        "name_en:existing_aggregate": 1,
+        "name_en:showdown_en": 314
+    },
+    "showdown_number_differences": [
+        {
+            "api_name": "tablets-of-ruin",
+            "ability_id": 286,
+            "showdown_num": 284
+        },
+        {
+            "api_name": "beads-of-ruin",
+            "ability_id": 287,
+            "showdown_num": 284
+        },
+        {
+            "api_name": "minds-eye",
+            "ability_id": 299,
+            "showdown_num": 300
+        },
+        {
+            "api_name": "supersweet-syrup",
+            "ability_id": 300,
+            "showdown_num": 306
+        },
+        {
+            "api_name": "hospitality",
+            "ability_id": 301,
+            "showdown_num": 299
+        },
+        {
+            "api_name": "toxic-chain",
+            "ability_id": 302,
+            "showdown_num": 305
+        },
+        {
+            "api_name": "tera-shift",
+            "ability_id": 304,
+            "showdown_num": 307
+        },
+        {
+            "api_name": "tera-shell",
+            "ability_id": 305,
+            "showdown_num": 308
+        },
+        {
+            "api_name": "teraform-zero",
+            "ability_id": 306,
+            "showdown_num": 309
+        },
+        {
+            "api_name": "poison-puppeteer",
+            "ability_id": 307,
+            "showdown_num": 310
+        },
+        {
+            "api_name": "piercing-drill",
+            "ability_id": 308,
+            "showdown_num": 311
+        },
+        {
+            "api_name": "dragonize",
+            "ability_id": 309,
+            "showdown_num": 312
+        },
+        {
+            "api_name": "mega-sol",
+            "ability_id": 310,
+            "showdown_num": 315
+        },
+        {
+            "api_name": "spicy-spray",
+            "ability_id": 311,
+            "showdown_num": 318
+        },
+        {
+            "api_name": "eelevate",
+            "ability_id": 312,
+            "showdown_num": 313
+        },
+        {
+            "api_name": "fire-mane",
+            "ability_id": 313,
+            "showdown_num": 316
+        }
+    ],
+    "name_de_english_fallbacks": [
+        "special-order"
+    ],
+    "description_de_english_fallbacks": [],
+    "effect_changes_since_previous_snapshot": [],
+    "blockers": [],
+    "changes": [
+        {
+            "api_name": "stench",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "drizzle",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "speed-boost",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "battle-armor",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "sturdy",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "damp",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "limber",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "sand-veil",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "static",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "volt-absorb",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "water-absorb",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "oblivious",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "cloud-nine",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "compound-eyes",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "insomnia",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "color-change",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "immunity",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "flash-fire",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "shield-dust",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "own-tempo",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "suction-cups",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "intimidate",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "shadow-tag",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "rough-skin",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "wonder-guard",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "levitate",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "effect-spore",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "synchronize",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "clear-body",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "natural-cure",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "lightning-rod",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "serene-grace",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "swift-swim",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "chlorophyll",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "illuminate",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "trace",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "huge-power",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "poison-point",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "inner-focus",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "magma-armor",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "water-veil",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "magnet-pull",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "soundproof",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "rain-dish",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "sand-stream",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "pressure",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "thick-fat",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "early-bird",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "flame-body",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "run-away",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "keen-eye",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "hyper-cutter",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "pickup",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "truant",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "hustle",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "cute-charm",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "plus",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "minus",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "forecast",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "sticky-hold",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "shed-skin",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "guts",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "marvel-scale",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "liquid-ooze",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "overgrow",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "blaze",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "torrent",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "swarm",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "rock-head",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "drought",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "arena-trap",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "vital-spirit",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "white-smoke",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "pure-power",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "shell-armor",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "air-lock",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tangled-feet",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "motor-drive",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "rivalry",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "steadfast",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "snow-cloak",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "gluttony",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "anger-point",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "unburden",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "heatproof",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "simple",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "dry-skin",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "download",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "iron-fist",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "poison-heal",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "adaptability",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "skill-link",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "hydration",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "solar-power",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "quick-feet",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "normalize",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "sniper",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "magic-guard",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "no-guard",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "stall",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "technician",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "leaf-guard",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "klutz",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "mold-breaker",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "super-luck",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "aftermath",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "anticipation",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "forewarn",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "unaware",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tinted-lens",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "filter",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "slow-start",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "scrappy",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "storm-drain",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "ice-body",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "solid-rock",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "snow-warning",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "honey-gather",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "frisk",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "reckless",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "multitype",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "flower-gift",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "bad-dreams",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "pickpocket",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "sheer-force",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "contrary",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "unnerve",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "defiant",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "defeatist",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "cursed-body",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "healer",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "friend-guard",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "weak-armor",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "heavy-metal",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "light-metal",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "multiscale",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "toxic-boost",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "flare-boost",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "harvest",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "telepathy",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "moody",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "overcoat",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "poison-touch",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "regenerator",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "big-pecks",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "sand-rush",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "wonder-skin",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "analytic",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "illusion",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "imposter",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "infiltrator",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "mummy",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "moxie",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "justified",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "rattled",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "magic-bounce",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "sap-sipper",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "prankster",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "sand-force",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "iron-barbs",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "zen-mode",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "victory-star",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "turboblaze",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "teravolt",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "aroma-veil",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "flower-veil",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "cheek-pouch",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "protean",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "fur-coat",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "magician",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "bulletproof",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "competitive",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "strong-jaw",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "refrigerate",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "sweet-veil",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "stance-change",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "gale-wings",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "mega-launcher",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "grass-pelt",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "symbiosis",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tough-claws",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "pixilate",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "gooey",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "aerilate",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "parental-bond",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "dark-aura",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "fairy-aura",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "aura-break",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "primordial-sea",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "desolate-land",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "delta-stream",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "stamina",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "wimp-out",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "emergency-exit",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "water-compaction",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "merciless",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "shields-down",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "stakeout",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "water-bubble",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "steelworker",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "berserk",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "slush-rush",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "long-reach",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "liquid-voice",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "triage",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "galvanize",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "surge-surfer",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "schooling",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "disguise",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "battle-bond",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "power-construct",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "corrosion",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "comatose",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "queenly-majesty",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "innards-out",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "dancer",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "battery",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "fluffy",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "dazzling",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "soul-heart",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tangling-hair",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "receiver",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "power-of-alchemy",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "beast-boost",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "rks-system",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "electric-surge",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "psychic-surge",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "misty-surge",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "grassy-surge",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "full-metal-body",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "shadow-shield",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "prism-armor",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "neuroforce",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "intrepid-sword",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "dauntless-shield",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "libero",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "ball-fetch",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "cotton-down",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "propeller-tail",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "mirror-armor",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "gulp-missile",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "stalwart",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "steam-engine",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "punk-rock",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "sand-spit",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "ice-scales",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "ripen",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "ice-face",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "power-spot",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "mimicry",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "screen-cleaner",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "steely-spirit",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "perish-body",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "wandering-spirit",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "gorilla-tactics",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "neutralizing-gas",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "pastel-veil",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "hunger-switch",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "quick-draw",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "unseen-fist",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "curious-medicine",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "transistor",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "dragons-maw",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "name_en",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "chilling-neigh",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "grim-neigh",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "as-one-glastrier",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de",
+                "name_de_is_fallback",
+                "name_en",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "as-one-spectrier",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de",
+                "name_de_is_fallback",
+                "name_en",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "lingering-aroma",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "seed-sower",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "thermal-exchange",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "anger-shell",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "purifying-salt",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "well-baked-body",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "wind-rider",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "guard-dog",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "rocky-payload",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "wind-power",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "zero-to-hero",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "commander",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "electromorphosis",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "protosynthesis",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "quark-drive",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "good-as-gold",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "vessel-of-ruin",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "sword-of-ruin",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tablets-of-ruin",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "beads-of-ruin",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "orichalcum-pulse",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "hadron-engine",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "opportunist",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "cud-chew",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "sharpness",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "supreme-overlord",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "costar",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "toxic-debris",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "armor-tail",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "earth-eater",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "mycelium-might",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "minds-eye",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "name_en",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "supersweet-syrup",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "hospitality",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "toxic-chain",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "embody-aspect",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_variants",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tera-shift",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "tera-shell",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "teraform-zero",
+            "changed_fields": [
+                "description_de",
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "poison-puppeteer",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "piercing-drill",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "dragonize",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "mega-sol",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "spicy-spray",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "eelevate",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "fire-mane",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        },
+        {
+            "api_name": "aura-guard",
+            "changed_fields": [
+                "description_de_is_fallback",
+                "description_en",
+                "name_de_is_fallback",
+                "showdown_flags",
+                "showdown_id",
+                "showdown_nonstandard",
+                "showdown_num",
+                "showdown_omitted_callbacks",
+                "showdown_rating",
+                "source"
+            ]
+        }
+    ]
+}

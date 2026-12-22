@@ -1,12 +1,9 @@
-"""Import localized ability names and descriptions from PokéAPI.
+"""Cordy's Lab ability importer — version 6 (step 3c).
 
-The standalone ``data/abilities.json`` keeps descriptions out of the nested
-Pokémon file, where the same ability would otherwise be repeated for every
-Pokémon and form.
-
-Run from the project root with:
-
-    python3 tools/import_abilities.py
+Refresh bilingual offline ability text from the shared Showdown snapshot.
+Reuse the existing PokéAPI catalog as a fallback, keeping identifiers stable.
+Also synchronize only display names in the nested Pokémon ability references.
+Preview is the default; --apply is explicit.
 """
 
 from __future__ import annotations
@@ -14,19 +11,15 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import time
-from concurrent.futures import ThreadPoolExecutor, as_completed
+import os
+import tempfile
 from pathlib import Path
 from typing import Any
-from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
 
 
-IMPORTER_VERSION = "v5"
-API_BASE_URL = "https://pokeapi.co/api/v2"
+IMPORTER_VERSION = "v6"
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUTPUT = PROJECT_ROOT / "data" / "abilities.json"
-REQUEST_TIMEOUT_SECONDS = 30
 
 # Localized in-game text is retained as a fallback. For the Pokédex itself,
 # the more detailed effect entries are preferred because VGC players need
@@ -514,23 +507,6 @@ CHAMPIONS_ABILITY_OVERRIDES: dict[str, dict[str, Any]] = {
 }
 
 
-def get_json(url: str, attempts: int = 5) -> dict[str, Any]:
-    """Fetch JSON with a short retry for temporary API/network failures."""
-    request = Request(
-        url,
-        headers={"User-Agent": "MISHIRO-Pokedex/0.1"},
-    )
-    for attempt in range(1, attempts + 1):
-        try:
-            with urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
-                return json.load(response)
-        except (HTTPError, URLError, TimeoutError):
-            if attempt == attempts:
-                raise
-            time.sleep(0.5 * attempt)
-    raise RuntimeError(f"Could not load {url}")
-
-
 def clean_api_text(value: object) -> str:
     """Turn PokéAPI formatting and link markup into dialog-friendly text."""
     text = str(value or "").replace("\f", " ").replace("\n", " ")
@@ -623,90 +599,106 @@ def build_record(ability: dict[str, Any]) -> dict[str, Any] | None:
     return record
 
 
-def write_json_atomically(records: list[dict[str, Any]], output: Path) -> None:
-    output.parent.mkdir(parents=True, exist_ok=True)
-    temporary = output.with_name(f"{output.stem}.tmp{output.suffix}")
-    with temporary.open("w", encoding="utf-8") as file:
-        json.dump(records, file, ensure_ascii=False, indent=4)
-        file.write("\n")
-    temporary.replace(output)
+def _json_text(data: Any) -> str:
+    return json.dumps(data, ensure_ascii=False, indent=4) + "\n"
 
 
-def import_abilities(output: Path, workers: int) -> list[dict[str, Any]]:
-    index = get_json(f"{API_BASE_URL}/ability?limit=10000&offset=0")
-    resources = index.get("results", [])
-    records: list[dict[str, Any]] = []
+def _atomic_write(path: Path, content: bytes) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(mode="wb", dir=path.parent, delete=False) as handle:
+        temp = Path(handle.name)
+        handle.write(content)
+    try:
+        if path.exists():
+            temp.chmod(path.stat().st_mode & 0o777)
+        os.replace(temp, path)
+    finally:
+        temp.unlink(missing_ok=True)
 
-    with ThreadPoolExecutor(max_workers=workers) as executor:
-        futures = {
-            executor.submit(get_json, str(resource["url"])): resource
-            for resource in resources
-        }
-        total = len(futures)
-        for position, future in enumerate(as_completed(futures), start=1):
-            resource = futures[future]
-            ability = future.result()
-            record = build_record(ability)
-            if record is not None:
-                records.append(record)
-            print(f"[{position:>3}/{total}] {resource['name']}")
 
-    # Some Champions abilities are not available in PokéAPI yet. Add their
-    # complete records after the API import while avoiding duplicates if they
-    # are added upstream later.
-    known_api_names = {record["api_name"] for record in records}
-    for api_name, override in CHAMPIONS_ABILITY_OVERRIDES.items():
-        if api_name in known_api_names or "ability_id" not in override:
-            continue
-        records.append(
-            {
-                "ability_id": int(override["ability_id"]),
-                "api_name": api_name,
-                "name_en": str(override["name_en"]),
-                "name_de": str(override["name_de"]),
-                "description_en": str(override["description_en"]),
-                "description_de": str(override["description_de"]),
-            }
-        )
-        known_api_names.add(api_name)
+DEFAULT_CACHE = PROJECT_ROOT / ".cache" / "ability-migration" / "step3c"
 
-    records.sort(key=lambda record: int(record["ability_id"]))
-    write_json_atomically(records, output)
-    return records
+
+def import_abilities(
+    snapshot: dict[str, Any],
+    *,
+    apply: bool = False,
+    data_directory: Path = PROJECT_ROOT / "data",
+    cache_directory: Path = DEFAULT_CACHE,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
+    """Validate a preview, then optionally replace both offline files.
+
+    Reject unknown or ambiguous identities before writing production data.
+    Preserve the original backup and restore the first file if the second
+    replacement raises an exception.
+    """
+    if __package__:
+        from .import_abilities_showdown import migrate_catalog
+    else:
+        from import_abilities_showdown import migrate_catalog
+
+    abilities_file = data_directory / "abilities.json"
+    pokemon_file = data_directory / "pokemon_v2.json"
+    inputs = {path: path.read_bytes() for path in (abilities_file, pokemon_file)}
+    records = json.loads(inputs[abilities_file])
+    pokemon = json.loads(inputs[pokemon_file])
+    result, updated_pokemon, report = migrate_catalog(records, pokemon, snapshot)
+    for name, value in (("abilities_preview.json", result), ("pokemon_v2_preview.json", updated_pokemon),
+                        ("abilities_import_report.json", report)):
+        _atomic_write(cache_directory / name, _json_text(value).encode("utf-8"))
+    report_path = cache_directory / "abilities_import_report.json"
+    if report["blockers"]:
+        raise ValueError(f"Ability migration blocked; inspect {report_path}")
+    if apply:
+        # A concurrent edit between reading the input and applying must not
+        # be overwritten.
+        if any(path.read_bytes() != content for path, content in inputs.items()):
+            raise ValueError("Production files changed during the import; rerun the preview")
+        modified = {path: value for path, value, old in
+                    ((abilities_file, result, records), (pokemon_file, updated_pokemon, pokemon))
+                    if value != old}
+        for path in inputs:
+            backup = cache_directory / (path.name + ".before-step3c")
+            if not backup.exists():
+                _atomic_write(backup, inputs[path])
+        written = []
+        try:
+            for path, value in modified.items():
+                _atomic_write(path, _json_text(value).encode("utf-8"))
+                written.append(path)
+        except BaseException:
+            for path in written:
+                _atomic_write(path, inputs[path])
+            raise
+    return result, updated_pokemon, report
 
 
 def parse_arguments() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description=(
-            "Import bilingual main-series ability descriptions from PokéAPI."
-        )
-    )
-    parser.add_argument(
-        "--output",
-        type=Path,
-        default=DEFAULT_OUTPUT,
-        help="Output file (default: data/abilities.json).",
-    )
-    parser.add_argument(
-        "--workers",
-        type=int,
-        default=12,
-        help="Parallel API requests (default: 12).",
-    )
+    parser = argparse.ArgumentParser(description=__doc__)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--snapshot", type=Path, help="Local output of tools/showdown_data.py")
+    source.add_argument("--ref", help="Download/cache Showdown Git ref via the shared snapshot importer")
+    parser.add_argument("--apply", action="store_true", help="Write validated ability catalog and reference names")
     return parser.parse_args()
 
 
 def main() -> None:
     arguments = parse_arguments()
-    if arguments.workers < 1:
-        raise ValueError("--workers must be at least 1.")
-    records = import_abilities(arguments.output, arguments.workers)
-    missing_de = sum(not record["description_de"] for record in records)
-    missing_en = sum(not record["description_en"] for record in records)
-    print()
-    print(f"Importer version: {IMPORTER_VERSION}")
-    print(f"Saved {len(records)} abilities to {arguments.output}")
-    print(f"Missing descriptions: DE {missing_de}, EN {missing_en}")
+    if __package__:
+        from .showdown_data import load_snapshot
+    else:
+        from showdown_data import load_snapshot
+    snapshot = json.loads(arguments.snapshot.read_text(encoding="utf-8")) if arguments.snapshot else load_snapshot(arguments.ref)
+    try:
+        _, _, report = import_abilities(snapshot, apply=arguments.apply)
+    except ValueError as error:
+        raise SystemExit(str(error)) from error
+    print(f"Cordy's Lab ability importer {IMPORTER_VERSION}")
+    print(json.dumps({key: value for key, value in report.items()
+                      if key not in {"changes", "showdown_number_differences", "effect_changes_since_previous_snapshot"}},
+                     ensure_ascii=False, indent=2))
+    print("Applied validated catalog." if arguments.apply else "Preview validated; production files unchanged.")
+    print(f"Report: {DEFAULT_CACHE / 'abilities_import_report.json'}")
 
 
 if __name__ == "__main__":

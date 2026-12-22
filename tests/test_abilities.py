@@ -192,18 +192,27 @@ class AbilityCatalogTests(unittest.TestCase):
                 self.assertNotIn(fragment, description)
             self.assertRegex(description, r"[.!?]$")
 
-    def test_champions_catalog_matches_curated_overrides(self) -> None:
+    def test_champions_catalog_retains_reviewed_names_and_effects(self) -> None:
         records = json.loads(
-            (PROJECT_ROOT / "data" / "abilities.json").read_text(
-                encoding="utf-8"
-            )
+            (PROJECT_ROOT / "data" / "abilities.json").read_text(encoding="utf-8")
         )
         records_by_name = {record["api_name"]: record for record in records}
-
+        # Showdown now supplies updated English wording; don't freeze the
+        # whole legacy PokéAPI override as the only acceptable description.
         for api_name, expected in CHAMPIONS_ABILITY_OVERRIDES.items():
             self.assertIn(api_name, records_by_name)
-            for key, expected_value in expected.items():
-                self.assertEqual(records_by_name[api_name][key], expected_value)
+            for key in ("name_en", "name_de"):
+                self.assertEqual(records_by_name[api_name][key], expected[key])
+        self.assertIn("Auswechseln hindern", records_by_name["run-away"]["description_de"])
+        for api_name, fragments in {
+            "piercing-drill": ("1/4", "Kontaktattacke"),
+            "unseen-fist": ("1/4", "Schutz"),
+            "dragonize": ("20 %", "Drache"),
+            "eelevate": ("Klebenetz", "eine Stufe"),
+            "aura-guard": ("50 %", "Kontakt"),
+        }.items():
+            for fragment in fragments:
+                self.assertIn(fragment, records_by_name[api_name]["description_de"])
 
     def test_champions_override_replaces_incomplete_api_localization(self) -> None:
         record = build_record(
