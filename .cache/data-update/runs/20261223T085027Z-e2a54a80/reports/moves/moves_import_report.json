@@ -1,0 +1,27 @@
+{
+    "snapshot_commit": "8d01c971dc3896917e331e34fa43fe266fc71f93",
+    "previous_count": 772,
+    "move_count": 772,
+    "values_sources": {
+        "champions": 525,
+        "scarlet-violet": 171,
+        "sword-shield": 72,
+        "bdsp": 4
+    },
+    "new_moves": [],
+    "changed_moves": 0,
+    "german_name_sources": {
+        "showdown_de": 772
+    },
+    "champions_german_summary_sources": {
+        "existing_catalog": 516,
+        "translation_catalog": 9
+    },
+    "german_name_fallbacks": [],
+    "german_summary_fallbacks": [],
+    "learnset_count": 1260,
+    "referenced_move_ids": 746,
+    "missing_from_snapshot": [],
+    "blockers": [],
+    "changes": []
+}

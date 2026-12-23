@@ -1,4 +1,4 @@
-"""Cordy's Lab update coordinator v1.
+"""Cordy's Lab update coordinator v2 (step 6).
 
 Preview the complete offline catalog from one Showdown snapshot; publish only
 the exact successful preview. No application runtime dependency on Showdown.
@@ -20,7 +20,7 @@ if __package__:
     from . import (import_pokemon_v2 as pokemon, import_abilities as abilities,
                    import_moves as moves, import_regulations as regulations,
                    import_items as items, import_learnset as learnsets,
-                   import_usage_stats as usage, showdown_data)
+                   import_usage_stats as usage, showdown_data, data_change_report)
 else:
     import import_pokemon_v2 as pokemon
     import import_abilities as abilities
@@ -30,6 +30,7 @@ else:
     import import_learnset as learnsets
     import import_usage_stats as usage
     import showdown_data
+    import data_change_report
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = tuple(f"data/{name}.json" for name in
@@ -177,10 +178,12 @@ def preview(root=ROOT, *, ref=None, snapshot_path=None, discover_new=False,
                 manifest["steps"].append(name)
                 write_json(manifest_path, manifest)
 
+            baseline_catalogs = {}
             for filename in FILES:
                 source = checked_path(root, filename)
                 content = source.read_bytes()
                 manifest["base"][filename] = hashlib.sha256(content).hexdigest()
+                baseline_catalogs[Path(filename).stem] = json.loads(content)
                 atomic_write(stage / filename, content)
             begin("snapshot")
             snapshot = read(snapshot_path) if snapshot_path else showdown_data.load_snapshot(ref or "master")
@@ -253,16 +256,33 @@ def preview(root=ROOT, *, ref=None, snapshot_path=None, discover_new=False,
                 manifest["warnings"].append("Some new forms lack HOME sprites upstream.")
             if report.get("sprite_missing"):
                 manifest["warnings"].append("Some HOME sprites unavailable; inspect Pokémon report.")
+            staged_catalogs = {}
             for filename, original in manifest["base"].items():
                 if digest(checked_path(root, filename)) != original:
                     raise ValueError(f"Production changed during preview: {filename}")
                 result = digest(checked_path(stage, filename))
                 if result is None:
                     raise ValueError(f"Missing staged file: {filename}")
+                if filename in FILES:
+                    staged_content = checked_path(stage, filename).read_bytes()
+                    if hashlib.sha256(staged_content).hexdigest() != result:
+                        raise ValueError(f"Staged file changed during preview: {filename}")
+                    staged_catalogs[Path(filename).stem] = json.loads(staged_content)
                 manifest["staged"][filename] = result
             manifest["changed_files"] = [f for f in manifest["base"]
                                          if manifest["base"][f] != manifest["staged"][f]]
             done("validation")
+            begin("change_report")
+            changes = data_change_report.build_report(
+                baseline_catalogs, staged_catalogs, commit=commit, run_id=run_id,
+                changed_files=manifest["changed_files"], warnings=manifest["warnings"])
+            write_json(stage / "change_report.json", changes)
+            atomic_write(stage / "change_report.md", data_change_report.render_markdown(changes).encode("utf-8"))
+            manifest["change_summary"] = data_change_report.summary(changes)
+            manifest["change_report"] = {"markdown": "change_report.md", "json": "change_report.json",
+                                         "sha256": {name: digest(stage / name) for name in
+                                                    ("change_report.md", "change_report.json")}}
+            done("change_report")
             manifest["status"] = "ready"
             manifest.pop("active_step", None)
             write_json(manifest_path, manifest)
@@ -288,6 +308,13 @@ def apply_preview(root=ROOT):
         if not re.fullmatch(r"[0-9]{8}T[0-9]{6}Z-[0-9a-f]{8}", run_id):
             raise ValueError("Invalid preview run ID")
         stage = directory / "runs" / run_id
+        # Legacy step-5 previews have no change report. New previews bind
+        # both review artifacts to the same candidate as the staged data.
+        if "change_report" in manifest:
+            report_hashes = manifest["change_report"].get("sha256", {})
+            if set(report_hashes) != {"change_report.md", "change_report.json"} or any(
+                    digest(stage / name) != checksum for name, checksum in report_hashes.items()):
+                raise ValueError("Change report changed or is missing; rerun preview.")
         base, staged = manifest["base"], manifest["staged"]
         if set(base) != set(staged) or not set(FILES) <= set(base):
             raise ValueError("Incomplete preview manifest")
@@ -369,7 +396,15 @@ def main():
     print(json.dumps({k: result[k] for k in ("status", "commit", "counts", "changed_files", "warnings")},
                      ensure_ascii=False, indent=2))
     print("Report:", cache(ROOT) / "update_report.json")
-    print("Run directory:", cache(ROOT) / "runs" / result["run_id"])
+    run_directory = cache(ROOT) / "runs" / result["run_id"]
+    print("Run directory:", run_directory)
+    if "change_summary" in result:
+        for name, counts in result["change_summary"]["counts"].items():
+            print(f"  {data_change_report.SECTIONS[name]}: +{counts['added']} / -{counts['removed']} / "
+                  f"{counts['modified']} changed / {counts['metadata_only']} metadata-only "
+                  f"({counts['mechanics']} mechanics, {counts['review']} review)")
+        print("Change report (Markdown):", run_directory / "change_report.md")
+        print("Change report (JSON):", run_directory / "change_report.json")
     if not args.apply:
         print("Production unchanged. Review the report, then run: python3 tools/update_data.py --apply")
 

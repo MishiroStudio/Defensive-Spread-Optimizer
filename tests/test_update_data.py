@@ -16,7 +16,7 @@ class CoordinatorTests(unittest.TestCase):
         self.initial = {}
         for filename in update.FILES:
             value = [] if filename not in ("data/regulations.json", "data/usage_stats.json") else {
-                "current_regulation_id": "reg-m-d", "formats": {},
+                "current_regulation_id": "reg-m-d", "formats": {}, "regulations": [],
             }
             update.write_json(self.root / filename, value)
             self.initial[filename] = (self.root / filename).read_bytes()
@@ -38,8 +38,13 @@ class CoordinatorTests(unittest.TestCase):
                 self.assertTrue(apply)
                 self.assertNotEqual(data_directory, self.root / "data")
                 self.events.append(name)
-                update.write_json(data_directory / (name + ".json"),
-                                  {"current_regulation_id": "reg-m-d"} if name == "regulations" else [name])
+                id_field = {"abilities": "ability_id", "moves": "move_id",
+                            "items": "item_id", "learnsets": "pokemon_id"}
+                value = ({"current_regulation_id": "reg-m-d",
+                          "regulations": [{"id": "reg-m-d", "pokemon_ids": []}]}
+                         if name == "regulations" else
+                         [{id_field[name]: 1, "api_name": name, "name_de": name}])
+                update.write_json(data_directory / (name + ".json"), value)
             return run
         self.importers = {}
         for name, module, function in (
@@ -68,6 +73,11 @@ class CoordinatorTests(unittest.TestCase):
         self.usage.assert_not_called()
         self.loader.side_effect = AssertionError("apply must not fetch")
         stage = update.cache(self.root) / "runs" / result["run_id"]
+        report = update.read(stage / "change_report.json")
+        self.assertEqual(report["snapshot_commit"], self.snapshot["commit"])
+        self.assertEqual(report["sections"]["moves"]["counts"]["added"], 1)
+        self.assertIn("Datenänderungsbericht", (stage / "change_report.md").read_text())
+        self.assertEqual(result["change_summary"]["counts"]["moves"]["added"], 1)
         applied = update.apply_preview(self.root)
         self.assertEqual(applied["status"], "applied")
         for filename in update.FILES:
@@ -174,6 +184,25 @@ class CoordinatorTests(unittest.TestCase):
         self.assertFalse((self.root / filename).exists())
         update.apply_preview(self.root)
         self.assertEqual((self.root / filename).read_bytes(), content)
+
+    def test_change_report_edit_blocks_apply(self):
+        result = update.preview(self.root)
+        stage = update.cache(self.root) / "runs" / result["run_id"]
+        (stage / "change_report.md").write_text("changed")
+        with self.assertRaisesRegex(ValueError, "Change report changed"):
+            update.apply_preview(self.root)
+        self.assert_original()
+
+    def test_report_generation_failure_blocks_apply(self):
+        update.preview(self.root)
+        with patch.object(update.data_change_report, "build_report", side_effect=ValueError("report failure")):
+            with self.assertRaisesRegex(ValueError, "report failure"):
+                update.preview(self.root)
+        self.assertEqual(update.read(self.report)["active_step"], "change_report")
+        self.assertEqual(update.read(self.report)["status"], "blocked")
+        self.assert_original()
+        with self.assertRaisesRegex(ValueError, "No applicable"):
+            update.apply_preview(self.root)
 
     def test_unsafe_manifest_path_rejected(self):
         result = update.preview(self.root)
