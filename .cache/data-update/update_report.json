@@ -1,0 +1,49 @@
+{
+    "schema_version": 1,
+    "run_id": "20261223T081513Z-9bb2ea41",
+    "status": "applied",
+    "steps": [
+        "snapshot",
+        "pokemon",
+        "abilities",
+        "moves",
+        "regulations",
+        "items",
+        "learnsets",
+        "validation"
+    ],
+    "warnings": [
+        "Usage refresh skipped (optional --usage).",
+        "No usage dataset for reg-m-d; previous datasets retained."
+    ],
+    "base": {
+        "data/pokemon_v2.json": "7210f90b56fe76b423c7809bf9190d6c4a0527f199d9e40eecba521fc317b55e",
+        "data/abilities.json": "1e4927506497c01314c7500b73d0c68c60bd3540039a860f6640f03994fad111",
+        "data/moves.json": "dd9ac0c804be5f5b7d5217e8a001a35dc787231897b52ed0b0843499bb2e917d",
+        "data/regulations.json": "e98872a47a252bd400e0ea110a7b8ffb6bbc1b5e078f7f27bc0d40066b4333a7",
+        "data/items.json": "37c4599e2ff39a3f4706d391a96a8d92a7d25be031e2159123e7d75a4589f54f",
+        "data/learnsets.json": "779d185d830b48414f070f219abe1f65173f5867f1c3856d27655718c04aed94",
+        "data/usage_stats.json": "bd9379c83630adada1906e39989f18369022b92fd98373ceaa3ac8f42be30642"
+    },
+    "staged": {
+        "data/pokemon_v2.json": "7210f90b56fe76b423c7809bf9190d6c4a0527f199d9e40eecba521fc317b55e",
+        "data/abilities.json": "1e4927506497c01314c7500b73d0c68c60bd3540039a860f6640f03994fad111",
+        "data/moves.json": "dd9ac0c804be5f5b7d5217e8a001a35dc787231897b52ed0b0843499bb2e917d",
+        "data/regulations.json": "e98872a47a252bd400e0ea110a7b8ffb6bbc1b5e078f7f27bc0d40066b4333a7",
+        "data/items.json": "37c4599e2ff39a3f4706d391a96a8d92a7d25be031e2159123e7d75a4589f54f",
+        "data/learnsets.json": "779d185d830b48414f070f219abe1f65173f5867f1c3856d27655718c04aed94",
+        "data/usage_stats.json": "bd9379c83630adada1906e39989f18369022b92fd98373ceaa3ac8f42be30642"
+    },
+    "commit": "8d01c971dc3896917e331e34fa43fe266fc71f93",
+    "counts": {
+        "pokemon_forms": 1260,
+        "abilities": 315,
+        "moves": 772,
+        "items": 451,
+        "regulations": 4,
+        "legal_forms_across_regulations": 382,
+        "learnsets": 1260,
+        "current_regulation": "reg-m-d"
+    },
+    "changed_files": []
+}

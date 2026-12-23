@@ -1,6 +1,6 @@
-"""Cordy's Lab Pokémon importer — version 8.
+"""Cordy's Lab Pokémon importer — version 9.
 
-Showdown-first migration for existing catalog identities; legacy PokéAPI helpers
+Stage-aware HOME sprite downloads; Showdown-first migration for existing catalog identities; legacy PokéAPI helpers
 retained for fallback and compatibility. Preview by default.
 
 Previous implementation:
@@ -749,6 +749,8 @@ def get_home_sprite_urls(
 def download_sprite(
     url: str | None,
     destination: Path,
+    *,
+    project_directory: Path = PROJECT_DIRECTORY,
 ) -> str | None:
     """Download an original HOME sprite and return its project path."""
     if not url:
@@ -761,7 +763,7 @@ def download_sprite(
         response.raise_for_status()
         destination.write_bytes(response.content)
 
-    return destination.relative_to(PROJECT_DIRECTORY).as_posix()
+    return destination.relative_to(project_directory).as_posix()
 
 
 def build_form(
@@ -1188,7 +1190,8 @@ def migrate_catalog(baseline: list, snapshot: dict) -> tuple[list,dict]:
     return catalog,report
 
 
-def discover_new_forms(catalog: list, snapshot: dict, report: dict) -> list:
+def discover_new_forms(catalog: list, snapshot: dict, report: dict, *,
+                       output_root: Path = PROJECT_DIRECTORY) -> list:
     """Resolve new Showdown IDs to stable PokéAPI identities, never invent IDs.
 
     This is opt-in during migration because PokéAPI and Showdown releases can
@@ -1199,6 +1202,8 @@ def discover_new_forms(catalog: list, snapshot: dict, report: dict) -> list:
     by_dex={x['dex']:x for x in new_catalog}
     used_ids={f['pokemon_id'] for x in new_catalog for f in x['forms']}
     used_names={f['api_name'] for x in new_catalog for f in x['forms']}
+    normal_dir = output_root / NORMAL_SPRITE_DIRECTORY.relative_to(PROJECT_DIRECTORY)
+    shiny_dir = output_root / SHINY_SPRITE_DIRECTORY.relative_to(PROJECT_DIRECTORY)
     report['new_forms_added']=[]
     report['new_forms_unresolved']=[]
     for candidate in report['unrepresented_showdown_forms']:
@@ -1229,7 +1234,7 @@ def discover_new_forms(catalog: list, snapshot: dict, report: dict) -> list:
             stats=data.get('baseStats') or get_base_stats(pdata)
             weight=data.get('weightkg')
             if type(weight) not in (int,float) or weight<=0: weight=get_weight_kg(pdata)
-            form={'pokemon_id':pdata['id'],'api_name':api_name,'name_en':form_name_en,'name_de':form_name_de,'is_default':variety['is_default'],'types':[t.lower() for t in data['types']] if data.get('types') else get_types(pdata),'base_stats':stats,'weight_kg':weight,'abilities':[],'sprites':{'home':download_sprite(normal,NORMAL_SPRITE_DIRECTORY/f'{api_name}.png'),'home_shiny':download_sprite(shiny,SHINY_SPRITE_DIRECTORY/f'{api_name}.png')}}
+            form={'pokemon_id':pdata['id'],'api_name':api_name,'name_en':form_name_en,'name_de':form_name_de,'is_default':variety['is_default'],'types':[t.lower() for t in data['types']] if data.get('types') else get_types(pdata),'base_stats':stats,'weight_kg':weight,'abilities':[],'sprites':{'home':download_sprite(normal,normal_dir/f'{api_name}.png',project_directory=output_root),'home_shiny':download_sprite(shiny,shiny_dir/f'{api_name}.png',project_directory=output_root)}}
             ability_names={get_showdown_id(a['api_name']):a for x in new_catalog for f in x['forms'] for a in f['abilities']}
             if not data.get('abilities'): form['abilities']=get_abilities(pdata)
             else:
@@ -1253,22 +1258,26 @@ def discover_new_forms(catalog: list, snapshot: dict, report: dict) -> list:
     return new_catalog
 
 
-def refresh_missing_sprites(catalog: list, report: dict) -> None:
+def refresh_missing_sprites(catalog: list, report: dict, *,
+                            output_root: Path = PROJECT_DIRECTORY,
+                            existing_root: Path = PROJECT_DIRECTORY) -> None:
     """Fetch only absent local HOME assets; leave existing sprite paths intact."""
     report['sprite_downloads']=[]; report['sprite_missing']=[]
+    normal_dir = output_root / NORMAL_SPRITE_DIRECTORY.relative_to(PROJECT_DIRECTORY)
+    shiny_dir = output_root / SHINY_SPRITE_DIRECTORY.relative_to(PROJECT_DIRECTORY)
     for species in catalog:
         for form in species['forms']:
             paths=form['sprites']; api_name=form['api_name']
-            missing=[k for k in ('home','home_shiny') if not paths.get(k) or not (PROJECT_DIRECTORY/paths[k]).is_file()]
+            missing=[k for k in ('home','home_shiny') if not paths.get(k) or not ((existing_root/paths[k]).is_file() or (output_root/paths[k]).is_file())]
             if not missing: continue
             try:
                 pdata=get_json(f"{API_BASE_URL}/pokemon/{form['pokemon_id']}")
                 normal,shiny=get_home_sprite_urls(pdata)
-                for key,url,directory in [('home',normal,NORMAL_SPRITE_DIRECTORY),('home_shiny',shiny,SHINY_SPRITE_DIRECTORY)]:
+                for key,url,directory in [('home',normal,normal_dir),('home_shiny',shiny,shiny_dir)]:
                     if key not in missing: continue
-                    dest=PROJECT_DIRECTORY/paths[key] if paths.get(key) else directory/f'{api_name}.png'
-                    if not dest.resolve().is_relative_to(PROJECT_DIRECTORY.resolve()): raise ValueError('Unsafe sprite path')
-                    local=download_sprite(url,dest)
+                    dest=output_root/paths[key] if paths.get(key) else directory/f'{api_name}.png'
+                    if not dest.resolve().is_relative_to((output_root / "assets/sprites/home").resolve()): raise ValueError('Unsafe sprite path')
+                    local=download_sprite(url,dest,project_directory=output_root)
                     if local:
                         paths[key]=local; report['sprite_downloads'].append({'form':api_name,'field':key,'path':local})
                     else: report['sprite_missing'].append({'form':api_name,'field':key,'reason':'No HOME sprite upstream'})
@@ -1277,7 +1286,7 @@ def refresh_missing_sprites(catalog: list, report: dict) -> None:
 
 
 def migration_main() -> None:
-    parser=argparse.ArgumentParser(description='Cordys Lab Pokémon importer v8: Showdown-first migration, preview by default')
+    parser=argparse.ArgumentParser(description='Cordys Lab Pokémon importer v9: Showdown-first migration, preview by default')
     parser.add_argument('--snapshot',type=Path,help='Use an existing step-1 snapshot without network access')
     parser.add_argument('--showdown-ref',default='master',help='Showdown ref when no snapshot is provided')
     parser.add_argument('--baseline',type=Path,default=OUTPUT_FILE)

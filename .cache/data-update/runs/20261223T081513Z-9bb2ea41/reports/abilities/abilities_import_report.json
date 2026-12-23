@@ -1,0 +1,117 @@
+{
+    "step": "3c",
+    "commit": "8d01c971dc3896917e331e34fa43fe266fc71f93",
+    "catalog_size": 315,
+    "existing_records": 315,
+    "changed_records": 0,
+    "new_abilities": [],
+    "updated_pokemon_ability_names": 59,
+    "pokemon_ability_reference_count": 2776,
+    "unresolved_pokemon_abilities": [],
+    "new_unmapped_mod_abilities": [],
+    "source_counts": {
+        "description_de:existing_catalog_de": 221,
+        "description_de:reviewed_champions_override": 1,
+        "description_de:reviewed_translation": 93,
+        "description_en:existing_field_effect": 2,
+        "description_en:reviewed_champions_override": 1,
+        "description_en:showdown_aggregate": 1,
+        "description_en:showdown_en": 311,
+        "name_de:english_fallback": 1,
+        "name_de:existing_aggregate": 1,
+        "name_de:existing_catalog_de": 1,
+        "name_de:reviewed_name_override": 5,
+        "name_de:showdown_de": 307,
+        "name_en:existing_aggregate": 1,
+        "name_en:showdown_en": 314
+    },
+    "showdown_number_differences": [
+        {
+            "api_name": "tablets-of-ruin",
+            "ability_id": 286,
+            "showdown_num": 284
+        },
+        {
+            "api_name": "beads-of-ruin",
+            "ability_id": 287,
+            "showdown_num": 284
+        },
+        {
+            "api_name": "minds-eye",
+            "ability_id": 299,
+            "showdown_num": 300
+        },
+        {
+            "api_name": "supersweet-syrup",
+            "ability_id": 300,
+            "showdown_num": 306
+        },
+        {
+            "api_name": "hospitality",
+            "ability_id": 301,
+            "showdown_num": 299
+        },
+        {
+            "api_name": "toxic-chain",
+            "ability_id": 302,
+            "showdown_num": 305
+        },
+        {
+            "api_name": "tera-shift",
+            "ability_id": 304,
+            "showdown_num": 307
+        },
+        {
+            "api_name": "tera-shell",
+            "ability_id": 305,
+            "showdown_num": 308
+        },
+        {
+            "api_name": "teraform-zero",
+            "ability_id": 306,
+            "showdown_num": 309
+        },
+        {
+            "api_name": "poison-puppeteer",
+            "ability_id": 307,
+            "showdown_num": 310
+        },
+        {
+            "api_name": "piercing-drill",
+            "ability_id": 308,
+            "showdown_num": 311
+        },
+        {
+            "api_name": "dragonize",
+            "ability_id": 309,
+            "showdown_num": 312
+        },
+        {
+            "api_name": "mega-sol",
+            "ability_id": 310,
+            "showdown_num": 315
+        },
+        {
+            "api_name": "spicy-spray",
+            "ability_id": 311,
+            "showdown_num": 318
+        },
+        {
+            "api_name": "eelevate",
+            "ability_id": 312,
+            "showdown_num": 313
+        },
+        {
+            "api_name": "fire-mane",
+            "ability_id": 313,
+            "showdown_num": 316
+        }
+    ],
+    "name_de_english_fallbacks": [
+        "special-order"
+    ],
+    "description_de_english_fallbacks": [],
+    "effect_changes_since_previous_snapshot": [],
+    "blockers": [],
+    "changes": []
+}
