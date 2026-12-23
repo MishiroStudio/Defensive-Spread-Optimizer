@@ -1,4 +1,4 @@
-"""Cordy's Lab update coordinator v3 (step 7).
+"""Cordy's Lab update coordinator v4 (step 8).
 
 Preview the complete offline catalog from one Showdown snapshot; publish only
 the exact successful preview. No application runtime dependency on Showdown.
@@ -20,7 +20,8 @@ if __package__:
     from . import (import_pokemon_v2 as pokemon, import_abilities as abilities,
                    import_moves as moves, import_regulations as regulations,
                    import_items as items, import_learnset as learnsets,
-                   import_usage_stats as usage, showdown_data, data_change_report, check_calculator_mechanics as calculator_review)
+                   import_usage_stats as usage, showdown_data, data_change_report, check_calculator_mechanics as calculator_review,
+                   update_thumbnails, verify_data_update)
 else:
     import import_pokemon_v2 as pokemon
     import import_abilities as abilities
@@ -32,6 +33,8 @@ else:
     import showdown_data
     import data_change_report
     import check_calculator_mechanics as calculator_review
+    import update_thumbnails
+    import verify_data_update
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = tuple(f"data/{name}.json" for name in
@@ -87,9 +90,9 @@ def locked(root):
 
 
 def checked_path(root, filename):
-    # Only the seven catalog files and new HOME PNG files may be published.
+    # Only the seven catalog files and new HOME/list PNG files may be published.
     if filename not in FILES and not re.fullmatch(
-            r"assets/sprites/home/(normal|shiny)/[a-zA-Z0-9_-]+\.png", filename):
+            r"assets/sprites/(?:home/(?:normal|shiny)|list/normal)/[a-zA-Z0-9_-]+\.png", filename):
         raise ValueError(f"Unexpected update path: {filename}")
     path = root / filename
     if not path.resolve().is_relative_to(root.resolve()) or path.is_symlink():
@@ -157,7 +160,7 @@ def validate_catalogs(stage, root, commit):
 
 
 def preview(root=ROOT, *, ref=None, snapshot_path=None, discover_new=False,
-            refresh_missing_sprites=False, include_usage=False):
+            refresh_missing_sprites=False, include_usage=False, verify=False):
     root = root.resolve()
     with locked(root):
         directory = cache(root)
@@ -236,10 +239,15 @@ def preview(root=ROOT, *, ref=None, snapshot_path=None, discover_new=False,
             elif stats.get("current_regulation_id") != current:
                 manifest["warnings"].append("Usage metadata points to an earlier regulation; not relabelled.")
 
+            begin("thumbnails")
+            manifest["new_list_sprites"] = update_thumbnails.prepare_thumbnails(root, stage)
+            done("thumbnails")
             begin("validation")
             manifest["counts"] = validate_catalogs(stage, root, commit)
             # New sprites only. No overwrite of existing HOME assets.
-            for path in sorted((stage / SPRITES).rglob("*.png")):
+            staged_sprites = list((stage / SPRITES).rglob("*.png")) + list(
+                (stage / "assets/sprites/list/normal").glob("*.png"))
+            for path in sorted(staged_sprites):
                 filename = path.relative_to(stage).as_posix()
                 target = checked_path(root, filename)
                 if target.exists():
@@ -306,6 +314,17 @@ def preview(root=ROOT, *, ref=None, snapshot_path=None, discover_new=False,
                     f"{review['champions_pending_count']} Champions calculator mechanics need review. "
                     "Inspect calculator_review.md; --apply requires explicit --allow-calculator-review.")
             done("calculator_review")
+            if verify:
+                begin("verification")
+                manifest["verification"] = verify_data_update.verify_staged(root, stage, manifest)
+                # Revalidate base and candidate after the isolated test.
+                for filename, original in manifest["base"].items():
+                    if digest(checked_path(root, filename)) != original or digest(
+                            checked_path(stage, filename)) != manifest["staged"][filename]:
+                        raise ValueError(f"Candidate changed during verification: {filename}")
+                if digest(baseline_path) != baseline_hash:
+                    raise ValueError("Calculator review baseline changed during verification.")
+                done("verification")
             manifest["status"] = "ready"
             manifest.pop("active_step", None)
             write_json(manifest_path, manifest)
@@ -317,7 +336,7 @@ def preview(root=ROOT, *, ref=None, snapshot_path=None, discover_new=False,
             raise
 
 
-def apply_preview(root=ROOT, *, allow_calculator_review=False):
+def apply_preview(root=ROOT, *, allow_calculator_review=False, require_verified=False):
     root = root.resolve()
     with locked(root):
         directory = cache(root)
@@ -352,6 +371,15 @@ def apply_preview(root=ROOT, *, allow_calculator_review=False):
         if review["champions_pending_count"] and not allow_calculator_review:
             raise ValueError("Champions calculator mechanics need review. Inspect calculator_review.md; "
                              "use --apply --allow-calculator-review only to knowingly publish pending changes.")
+        verification = manifest.get("verification")
+        if require_verified and not verification:
+            raise ValueError("No verified candidate; run preview with --verify.")
+        if verification:
+            if (verification.get("status") != "passed"
+                    or verification.get("checks") != ["python", "showdown_exporter", "pwa"]
+                    or digest(stage / "verification.log") != verification.get("log_sha256")
+                    or verify_data_update.fingerprint(root) != verification.get("source_sha256")):
+                raise ValueError("Verification evidence or project inputs changed; rerun preview with --verify.")
         base, staged = manifest["base"], manifest["staged"]
         if set(base) != set(staged) or not set(FILES) <= set(base):
             raise ValueError("Incomplete preview manifest")
@@ -419,19 +447,24 @@ def main():
     parser.add_argument("--discover-new", action="store_true", help="Resolve new Pokémon forms via PokéAPI")
     parser.add_argument("--refresh-missing-sprites", action="store_true", help="Fetch absent HOME PNGs via PokéAPI")
     parser.add_argument("--usage", action="store_true", help="Also try Smogon usage statistics")
+    parser.add_argument("--verify", action="store_true",
+                        help="Also test the preview in an isolated copy: Python, exporter, PWA build")
     parser.add_argument("--apply", action="store_true", help="Publish the exact last successful preview")
+    parser.add_argument("--require-verified", action="store_true",
+                        help="With --apply only: require a successfully verified candidate")
     parser.add_argument("--allow-calculator-review", action="store_true",
                         help="With --apply only: knowingly publish pending Champions mechanics; does not accept review")
     args = parser.parse_args()
-    if args.apply and (args.ref or args.snapshot or args.discover_new or args.refresh_missing_sprites or args.usage):
+    if args.apply and (args.ref or args.snapshot or args.discover_new or args.refresh_missing_sprites or args.usage or args.verify):
         parser.error("--apply publishes a preview and cannot be combined with preview options")
-    if args.allow_calculator_review and not args.apply:
-        parser.error("--allow-calculator-review is only valid with --apply")
+    if (args.allow_calculator_review or args.require_verified) and not args.apply:
+        parser.error("--allow-calculator-review and --require-verified are only valid with --apply")
     try:
-        result = (apply_preview(allow_calculator_review=args.allow_calculator_review) if args.apply else
+        result = (apply_preview(allow_calculator_review=args.allow_calculator_review,
+                                require_verified=args.require_verified) if args.apply else
                   preview(ref=args.ref, snapshot_path=args.snapshot,
                           discover_new=args.discover_new, refresh_missing_sprites=args.refresh_missing_sprites,
-                          include_usage=args.usage))
+                          include_usage=args.usage, verify=args.verify))
     except Exception as error:
         parser.exit(1, f"Update stopped: {error}\nReport: {cache(ROOT) / 'update_report.json'}\n")
     print(json.dumps({k: result[k] for k in ("status", "commit", "counts", "changed_files", "warnings")},
@@ -452,6 +485,11 @@ def main():
               f"({review['champions_pending_count']} Champions)")
         print("Calculator review (Markdown):", run_directory / "calculator_review.md")
         print("Calculator review (JSON):", run_directory / "calculator_review.json")
+    if result.get("verification"):
+        print("Isolated verification: passed")
+        print("Verification log:", run_directory / "verification.log")
+    if result.get("new_list_sprites"):
+        print(f"New compact list sprites: {len(result['new_list_sprites'])}")
     if not args.apply:
         if result.get("calculator_review", {}).get("champions_pending_count"):
             print("Production unchanged. Inspect the mechanic review before publishing.")

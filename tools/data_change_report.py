@@ -317,6 +317,7 @@ def build_report(before, after, *, commit, run_id, changed_files=(), warnings=()
         "regulation_pools": regulation_pools, "sections": sections,
         "usage": usage_changes(before["usage_stats"], after["usage_stats"]),
         "new_sprites": [f for f in changed_files if f.startswith("assets/sprites/home/")],
+        "new_list_sprites": [f for f in changed_files if f.startswith("assets/sprites/list/normal/")],
         "limitations": [
             "Numeric changes are not automatically buffs or nerfs.",
             "Descriptions, fingerprints and callback lists are review signals; omitted callback bodies are not compared.",
@@ -437,6 +438,7 @@ def render_markdown(report):
     if usage["metadata_changed"] or usage["current_before"] != usage["current_after"]:
         lines.append("- Usage-Metadaten aktualisiert; keine Aussage über Spielmechaniken.")
     lines.append(f"- Neue HOME-Sprites: {len(report['new_sprites'])}.")
+    lines.append(f"- Neue Listen-Sprites: {len(report.get('new_list_sprites', []))}.")
     lines += [f"- {esc(file)}" for file in report["changed_files"]] or ["- Keine geänderten Dateien."]
     if report["warnings"]:
         lines += ["", "## Warnungen", ""] + ["- " + esc(w) for w in report["warnings"]]

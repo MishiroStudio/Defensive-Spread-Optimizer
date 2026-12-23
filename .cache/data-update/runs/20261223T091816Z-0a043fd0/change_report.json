@@ -1,0 +1,128 @@
+{
+    "schema_version": 1,
+    "run_id": "20261223T091816Z-0a043fd0",
+    "snapshot_commit": "8d01c971dc3896917e331e34fa43fe266fc71f93",
+    "previous_commit": "8d01c971dc3896917e331e34fa43fe266fc71f93",
+    "changed_files": [],
+    "warnings": [
+        "Usage refresh skipped (optional --usage).",
+        "No usage dataset for reg-m-d; previous datasets retained."
+    ],
+    "current_transition": {
+        "before": "reg-m-d",
+        "after": "reg-m-d",
+        "pokemon": {
+            "added": [],
+            "removed": [],
+            "before_count": 382,
+            "after_count": 382
+        },
+        "items": {
+            "added": [],
+            "removed": [],
+            "before_count": 178,
+            "after_count": 178
+        }
+    },
+    "regulation_pools": [],
+    "sections": {
+        "species": {
+            "counts": {
+                "added": 0,
+                "removed": 0,
+                "modified": 0,
+                "metadata_only": 0
+            },
+            "by_category": {},
+            "current_by_category": {},
+            "entries": [],
+            "metadata_only": []
+        },
+        "pokemon": {
+            "counts": {
+                "added": 0,
+                "removed": 0,
+                "modified": 0,
+                "metadata_only": 0
+            },
+            "by_category": {},
+            "current_by_category": {},
+            "entries": [],
+            "metadata_only": []
+        },
+        "abilities": {
+            "counts": {
+                "added": 0,
+                "removed": 0,
+                "modified": 0,
+                "metadata_only": 0
+            },
+            "by_category": {},
+            "current_by_category": {},
+            "entries": [],
+            "metadata_only": []
+        },
+        "moves": {
+            "counts": {
+                "added": 0,
+                "removed": 0,
+                "modified": 0,
+                "metadata_only": 0
+            },
+            "by_category": {},
+            "current_by_category": {},
+            "entries": [],
+            "metadata_only": []
+        },
+        "items": {
+            "counts": {
+                "added": 0,
+                "removed": 0,
+                "modified": 0,
+                "metadata_only": 0
+            },
+            "by_category": {},
+            "current_by_category": {},
+            "entries": [],
+            "metadata_only": []
+        },
+        "learnsets": {
+            "counts": {
+                "added": 0,
+                "removed": 0,
+                "modified": 0,
+                "metadata_only": 0
+            },
+            "by_category": {},
+            "current_by_category": {},
+            "entries": [],
+            "metadata_only": []
+        },
+        "regulations": {
+            "counts": {
+                "added": 0,
+                "removed": 0,
+                "modified": 0,
+                "metadata_only": 0
+            },
+            "by_category": {},
+            "current_by_category": {},
+            "entries": [],
+            "metadata_only": []
+        }
+    },
+    "usage": {
+        "datasets": [],
+        "metadata_changed": false,
+        "current_before": "reg-m-c",
+        "current_after": "reg-m-c"
+    },
+    "new_sprites": [],
+    "new_list_sprites": [],
+    "limitations": [
+        "Numeric changes are not automatically buffs or nerfs.",
+        "Descriptions, fingerprints and callback lists are review signals; omitted callback bodies are not compared.",
+        "Scope describes catalog references and individual legality, not full team validation.",
+        "Metadata-only changes are listed by field, not by old and new metadata values."
+    ]
+}

@@ -72,15 +72,24 @@ for (const icon of [
   await readFile(resolve(dist, 'icons', icon))
 }
 
-const listSprites = await readdir(
-  resolve(dist, 'assets', 'sprites', 'list', 'normal'),
-)
-assert.equal(listSprites.filter((name) => name.endsWith('.png')).length, 1271)
-
+// Compare exact filenames, not a hardcoded count that expires with new forms.
+const project = resolve(import.meta.dirname, '..', '..', '..')
+const pngNames = async (directory) => (await readdir(directory))
+  .filter((name) => name.endsWith('.png')).sort()
+const homeSprites = await pngNames(resolve(project, 'assets', 'sprites', 'home', 'normal'))
+const sourceListSprites = await pngNames(resolve(project, 'assets', 'sprites', 'list', 'normal'))
+assert.ok(homeSprites.length > 0, 'No normal HOME sprites found')
+const listSet = new Set(sourceListSprites)
+assert.deepEqual(homeSprites.filter((name) => !listSet.has(name)), [],
+  'Each normal HOME sprite must have a compact list sprite')
+const listSprites = await pngNames(resolve(dist, 'assets', 'sprites', 'list', 'normal'))
+assert.deepEqual(listSprites, sourceListSprites, 'Built list sprites must match local sources')
 const precachedListSprites = new Set(
   serviceWorker.match(/assets\/sprites\/list\/normal\/[^"']+?\.png/g) ?? [],
 )
-assert.equal(precachedListSprites.size, 1271)
+assert.deepEqual([...precachedListSprites].sort(),
+  listSprites.map((name) => `assets/sprites/list/normal/${name}`).sort(),
+  'Every list sprite must be precached for offline use')
 
 for (const fileName of [
   'pokemon_v2.json',
@@ -89,8 +98,11 @@ for (const fileName of [
   'abilities.json',
   'regulations.json',
   'usage_stats.json',
+  'items.json',
 ]) {
-  await readFile(resolve(dist, 'data', fileName))
+  assert.deepEqual(await readFile(resolve(dist, 'data', fileName)),
+    await readFile(resolve(project, 'data', fileName)),
+    `Built data must match prepared catalog: ${fileName}`)
 }
 
 for (const fileName of [

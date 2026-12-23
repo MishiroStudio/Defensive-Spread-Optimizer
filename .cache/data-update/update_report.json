@@ -1,6 +1,6 @@
 {
     "schema_version": 1,
-    "run_id": "20261223T090316Z-75f8aa09",
+    "run_id": "20261223T091816Z-0a043fd0",
     "status": "applied",
     "steps": [
         "snapshot",
@@ -10,9 +10,11 @@
         "regulations",
         "items",
         "learnsets",
+        "thumbnails",
         "validation",
         "change_report",
-        "calculator_review"
+        "calculator_review",
+        "verification"
     ],
     "warnings": [
         "Usage refresh skipped (optional --usage).",
@@ -37,6 +39,7 @@
         "data/usage_stats.json": "bd9379c83630adada1906e39989f18369022b92fd98373ceaa3ac8f42be30642"
     },
     "commit": "8d01c971dc3896917e331e34fa43fe266fc71f93",
+    "new_list_sprites": [],
     "counts": {
         "pokemon_forms": 1260,
         "abilities": 315,
@@ -114,8 +117,8 @@
         "markdown": "change_report.md",
         "json": "change_report.json",
         "sha256": {
-            "change_report.md": "8c3e7af2d2b86218838ba013c97bbf518894814a57884881611e34eef7c9f3ac",
-            "change_report.json": "1e25c1c378e68c352482231e89d3c4746d2e9e428dcb2f107663229e4c2937fe"
+            "change_report.md": "b48e6b32900b9b92171729d67188b8b523d05d7006856328516503aebfe449f4",
+            "change_report.json": "f16b09c544c75173712a46d705b1f78bcfbbb8bc8be33b08b6916568f68957e6"
         }
     },
     "calculator_review": {
@@ -126,5 +129,16 @@
             "calculator_review.md": "1d073d5fdbc7b1777af0e292d0eff4587795305dcd0031f01e16949a561f8bf9",
             "calculator_review.json": "5e981dd01b2b12d77d3d6ea33b59f9bc43d3a57c9bbf76f3eccf4e4b0cdfe9ce"
         }
+    },
+    "verification": {
+        "status": "passed",
+        "checks": [
+            "python",
+            "showdown_exporter",
+            "pwa"
+        ],
+        "source_sha256": "b147697cfed018ce619f56701de559335a95e3310fca8cc3ca4ca63e3526913c",
+        "log": "verification.log",
+        "log_sha256": "941537bdf21b6909548176f8fbee4967a214f06ad242dacaa3d8e8bb75fa67c2"
     }
 }

@@ -176,16 +176,25 @@ class CoordinatorTests(unittest.TestCase):
 
     def test_sprite_staged_and_published_only_after_apply(self):
         filename = "assets/sprites/home/normal/test-form.png"
-        content = b"\x89PNG\r\n\x1a\n" + b"test"
+        from io import BytesIO
+        from PIL import Image
+        buffer = BytesIO()
+        Image.new("RGBA", (100, 50), (255, 0, 0, 255)).save(buffer, "PNG")
+        content = buffer.getvalue()
+        thumbnail = "assets/sprites/list/normal/test-form.png"
         def discover(catalog, snapshot, report, *, output_root):
             update.atomic_write(output_root / filename, content)
             return catalog
         with patch.object(update.pokemon, "discover_new_forms", side_effect=discover):
             result = update.preview(self.root, discover_new=True)
         self.assertIn(filename, result["changed_files"])
+        self.assertIn(thumbnail, result["changed_files"])
         self.assertFalse((self.root / filename).exists())
+        self.assertFalse((self.root / thumbnail).exists())
         update.apply_preview(self.root)
         self.assertEqual((self.root / filename).read_bytes(), content)
+        with Image.open(self.root / thumbnail) as image:
+            self.assertEqual(image.size, (64, 32))
 
     def test_change_report_edit_blocks_apply(self):
         result = update.preview(self.root)
@@ -237,6 +246,52 @@ class CoordinatorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "baseline changed"):
             update.apply_preview(self.root)
         self.assert_original()
+
+    def test_require_verified_refuses_unverified_candidate(self):
+        update.preview(self.root)
+        with self.assertRaisesRegex(ValueError, "No verified candidate"):
+            update.apply_preview(self.root, require_verified=True)
+        self.assert_original()
+
+    def fake_verification(self, root, stage, manifest):
+        log = stage / "verification.log"
+        log.write_text("test results")
+        return {"status": "passed", "checks": ["python", "showdown_exporter", "pwa"],
+                "source_sha256": "source-hash", "log_sha256": update.digest(log)}
+
+    def test_verified_candidate_is_bound_to_source_and_log(self):
+        with patch.object(update.verify_data_update, "verify_staged", side_effect=self.fake_verification):
+            result = update.preview(self.root, verify=True)
+        self.assert_original()
+        with patch.object(update.verify_data_update, "fingerprint", return_value="different"):
+            with self.assertRaisesRegex(ValueError, "Verification evidence or project inputs changed"):
+                update.apply_preview(self.root, require_verified=True)
+        self.assert_original()
+        with patch.object(update.verify_data_update, "fingerprint", return_value="source-hash"):
+            applied = update.apply_preview(self.root, require_verified=True)
+        self.assertEqual(applied["status"], "applied")
+        self.assertEqual(result["verification"]["status"], "passed")
+
+    def test_log_edit_blocks_apply_even_without_require_flag(self):
+        with patch.object(update.verify_data_update, "verify_staged", side_effect=self.fake_verification):
+            result = update.preview(self.root, verify=True)
+        stage = update.cache(self.root) / "runs" / result["run_id"]
+        (stage / "verification.log").write_text("edited")
+        with patch.object(update.verify_data_update, "fingerprint", return_value="source-hash"):
+            with self.assertRaisesRegex(ValueError, "Verification evidence"):
+                update.apply_preview(self.root)
+        self.assert_original()
+
+    def test_failed_verification_invalidates_prior_candidate(self):
+        update.preview(self.root)
+        with patch.object(update.verify_data_update, "verify_staged", side_effect=ValueError("test failed")):
+            with self.assertRaisesRegex(ValueError, "test failed"):
+                update.preview(self.root, verify=True)
+        self.assertEqual(update.read(self.report)["status"], "blocked")
+        self.assertEqual(update.read(self.report)["active_step"], "verification")
+        self.assert_original()
+        with self.assertRaisesRegex(ValueError, "No applicable"):
+            update.apply_preview(self.root)
 
     def test_unsafe_manifest_path_rejected(self):
         result = update.preview(self.root)
