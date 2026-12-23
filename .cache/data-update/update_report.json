@@ -1,6 +1,6 @@
 {
     "schema_version": 1,
-    "run_id": "20261223T085027Z-e2a54a80",
+    "run_id": "20261223T090316Z-75f8aa09",
     "status": "applied",
     "steps": [
         "snapshot",
@@ -11,7 +11,8 @@
         "items",
         "learnsets",
         "validation",
-        "change_report"
+        "change_report",
+        "calculator_review"
     ],
     "warnings": [
         "Usage refresh skipped (optional --usage).",
@@ -113,8 +114,17 @@
         "markdown": "change_report.md",
         "json": "change_report.json",
         "sha256": {
-            "change_report.md": "a8bc24364d969a9a67507d84820a2e2a548ab64001b6edb51c54813b55a50c3c",
-            "change_report.json": "ae47297cd5ad11124fa381d41472034fbd0732f1e7acf225dd3412f7b1f15627"
+            "change_report.md": "8c3e7af2d2b86218838ba013c97bbf518894814a57884881611e34eef7c9f3ac",
+            "change_report.json": "1e25c1c378e68c352482231e89d3c4746d2e9e428dcb2f107663229e4c2937fe"
+        }
+    },
+    "calculator_review": {
+        "baseline_sha256": "fc2567464ff3d683da43743c17019347b2af02aacb4300cc1ddf8f4c7531acdc",
+        "pending_count": 0,
+        "champions_pending_count": 0,
+        "sha256": {
+            "calculator_review.md": "1d073d5fdbc7b1777af0e292d0eff4587795305dcd0031f01e16949a561f8bf9",
+            "calculator_review.json": "5e981dd01b2b12d77d3d6ea33b59f9bc43d3a57c9bbf76f3eccf4e4b0cdfe9ce"
         }
     }
 }

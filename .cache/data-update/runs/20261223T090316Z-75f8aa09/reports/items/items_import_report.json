@@ -1,0 +1,55 @@
+{
+    "step": "3b",
+    "commit": "8d01c971dc3896917e331e34fa43fe266fc71f93",
+    "current_regulation": "reg-m-d",
+    "catalog_size": 451,
+    "current_legal_items": 178,
+    "changed_items": 0,
+    "regulation_counts": {
+        "reg-m-a": 117,
+        "reg-m-b": 148,
+        "reg-m-c": 178,
+        "reg-m-d": 178
+    },
+    "source_counts": {
+        "battle_metadata:existing_game_catalog": 273,
+        "battle_metadata:showdown_champions": 178,
+        "description_de:existing_catalog_de": 431,
+        "description_de:reviewed_translation": 20,
+        "description_en:showdown_en": 451,
+        "fling_power:existing_catalog": 183,
+        "fling_power:showdown": 268,
+        "name_de:existing_catalog_de": 85,
+        "name_de:reviewed_name_override": 4,
+        "name_de:showdown_de": 362,
+        "name_en:showdown_en": 451
+    },
+    "new_mod_available_items": [],
+    "current_legal_not_mod_available": [],
+    "missing_current_mechanics": [],
+    "blockers": [],
+    "review_items": [],
+    "name_conflicts": [
+        {
+            "api_name": "macho-brace",
+            "showdown_de": "Machoband",
+            "retained": "Machoschiene"
+        },
+        {
+            "api_name": "deep-sea-scale",
+            "showdown_de": "Abyssplatte",
+            "retained": "Abyssschuppe"
+        },
+        {
+            "api_name": "dragon-scale",
+            "showdown_de": "Drachenhaut",
+            "retained": "Drachenschuppe"
+        },
+        {
+            "api_name": "up-grade",
+            "showdown_de": "Up-Grade",
+            "retained": "Upgrade"
+        }
+    ],
+    "changes": []
+}

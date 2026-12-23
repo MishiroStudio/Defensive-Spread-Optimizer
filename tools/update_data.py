@@ -1,4 +1,4 @@
-"""Cordy's Lab update coordinator v2 (step 6).
+"""Cordy's Lab update coordinator v3 (step 7).
 
 Preview the complete offline catalog from one Showdown snapshot; publish only
 the exact successful preview. No application runtime dependency on Showdown.
@@ -20,7 +20,7 @@ if __package__:
     from . import (import_pokemon_v2 as pokemon, import_abilities as abilities,
                    import_moves as moves, import_regulations as regulations,
                    import_items as items, import_learnset as learnsets,
-                   import_usage_stats as usage, showdown_data, data_change_report)
+                   import_usage_stats as usage, showdown_data, data_change_report, check_calculator_mechanics as calculator_review)
 else:
     import import_pokemon_v2 as pokemon
     import import_abilities as abilities
@@ -31,6 +31,7 @@ else:
     import import_usage_stats as usage
     import showdown_data
     import data_change_report
+    import check_calculator_mechanics as calculator_review
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = tuple(f"data/{name}.json" for name in
@@ -283,6 +284,28 @@ def preview(root=ROOT, *, ref=None, snapshot_path=None, discover_new=False,
                                          "sha256": {name: digest(stage / name) for name in
                                                     ("change_report.md", "change_report.json")}}
             done("change_report")
+            begin("calculator_review")
+            baseline_path = root / calculator_review.BASELINE_FILE
+            baseline_bytes = baseline_path.read_bytes()
+            baseline_hash = hashlib.sha256(baseline_bytes).hexdigest()
+            review = calculator_review.build_review(
+                staged_catalogs, json.loads(baseline_bytes), calculator_review.code_locations(root))
+            write_json(stage / "calculator_review.json", review)
+            atomic_write(stage / "calculator_review.md", calculator_review.markdown(review).encode("utf-8"))
+            manifest["calculator_review"] = {
+                "baseline_sha256": baseline_hash,
+                "pending_count": review["pending_count"],
+                "champions_pending_count": review["champions_pending_count"],
+                "sha256": {name: digest(stage / name) for name in
+                           ("calculator_review.md", "calculator_review.json")},
+            }
+            if digest(baseline_path) != baseline_hash:
+                raise ValueError("Calculator review baseline changed while preparing preview.")
+            if review["champions_pending_count"]:
+                manifest["warnings"].append(
+                    f"{review['champions_pending_count']} Champions calculator mechanics need review. "
+                    "Inspect calculator_review.md; --apply requires explicit --allow-calculator-review.")
+            done("calculator_review")
             manifest["status"] = "ready"
             manifest.pop("active_step", None)
             write_json(manifest_path, manifest)
@@ -294,7 +317,7 @@ def preview(root=ROOT, *, ref=None, snapshot_path=None, discover_new=False,
             raise
 
 
-def apply_preview(root=ROOT):
+def apply_preview(root=ROOT, *, allow_calculator_review=False):
     root = root.resolve()
     with locked(root):
         directory = cache(root)
@@ -315,6 +338,20 @@ def apply_preview(root=ROOT):
             if set(report_hashes) != {"change_report.md", "change_report.json"} or any(
                     digest(stage / name) != checksum for name, checksum in report_hashes.items()):
                 raise ValueError("Change report changed or is missing; rerun preview.")
+        # A step-7 preview is required: old previews do not include the
+        # persistent review evidence.
+        review = manifest.get("calculator_review")
+        if not isinstance(review, dict):
+            raise ValueError("Preview lacks calculator review; rerun the preview with step 7.")
+        if digest(root / calculator_review.BASELINE_FILE) != review.get("baseline_sha256"):
+            raise ValueError("Calculator review baseline changed; rerun preview.")
+        hashes = review.get("sha256", {})
+        if set(hashes) != {"calculator_review.md", "calculator_review.json"} or any(
+                digest(stage / name) != checksum for name, checksum in hashes.items()):
+            raise ValueError("Calculator review report changed or is missing; rerun preview.")
+        if review["champions_pending_count"] and not allow_calculator_review:
+            raise ValueError("Champions calculator mechanics need review. Inspect calculator_review.md; "
+                             "use --apply --allow-calculator-review only to knowingly publish pending changes.")
         base, staged = manifest["base"], manifest["staged"]
         if set(base) != set(staged) or not set(FILES) <= set(base):
             raise ValueError("Incomplete preview manifest")
@@ -383,11 +420,15 @@ def main():
     parser.add_argument("--refresh-missing-sprites", action="store_true", help="Fetch absent HOME PNGs via PokéAPI")
     parser.add_argument("--usage", action="store_true", help="Also try Smogon usage statistics")
     parser.add_argument("--apply", action="store_true", help="Publish the exact last successful preview")
+    parser.add_argument("--allow-calculator-review", action="store_true",
+                        help="With --apply only: knowingly publish pending Champions mechanics; does not accept review")
     args = parser.parse_args()
     if args.apply and (args.ref or args.snapshot or args.discover_new or args.refresh_missing_sprites or args.usage):
         parser.error("--apply publishes a preview and cannot be combined with preview options")
+    if args.allow_calculator_review and not args.apply:
+        parser.error("--allow-calculator-review is only valid with --apply")
     try:
-        result = (apply_preview() if args.apply else
+        result = (apply_preview(allow_calculator_review=args.allow_calculator_review) if args.apply else
                   preview(ref=args.ref, snapshot_path=args.snapshot,
                           discover_new=args.discover_new, refresh_missing_sprites=args.refresh_missing_sprites,
                           include_usage=args.usage))
@@ -405,8 +446,17 @@ def main():
                   f"({counts['mechanics']} mechanics, {counts['review']} review)")
         print("Change report (Markdown):", run_directory / "change_report.md")
         print("Change report (JSON):", run_directory / "change_report.json")
+    if "calculator_review" in result:
+        review = result["calculator_review"]
+        print(f"Calculator review: {review['pending_count']} pending "
+              f"({review['champions_pending_count']} Champions)")
+        print("Calculator review (Markdown):", run_directory / "calculator_review.md")
+        print("Calculator review (JSON):", run_directory / "calculator_review.json")
     if not args.apply:
-        print("Production unchanged. Review the report, then run: python3 tools/update_data.py --apply")
+        if result.get("calculator_review", {}).get("champions_pending_count"):
+            print("Production unchanged. Inspect the mechanic review before publishing.")
+        else:
+            print("Production unchanged. Review the report, then run: python3 tools/update_data.py --apply")
 
 
 if __name__ == "__main__":

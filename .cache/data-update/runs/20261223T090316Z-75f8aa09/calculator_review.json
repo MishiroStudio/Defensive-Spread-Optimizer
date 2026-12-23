@@ -1,0 +1,15 @@
+{
+    "schema_version": 1,
+    "catalog_commit": "8d01c971dc3896917e331e34fa43fe266fc71f93",
+    "initial_baseline_commit": "8d01c971dc3896917e331e34fa43fe266fc71f93",
+    "pending_count": 0,
+    "champions_pending_count": 0,
+    "counts": {},
+    "pending": [],
+    "limitations": [
+        "Initial baseline is a migration starting point, not verified support.",
+        "Literal code locations are hints, not proof of implementation.",
+        "Callback bodies and shared simulator logic are not in the existing snapshot.",
+        "Plain fixed-power changes use the imported move power; Pokémon stats use imported data."
+    ]
+}

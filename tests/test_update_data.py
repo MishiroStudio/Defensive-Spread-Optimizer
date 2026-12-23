@@ -20,6 +20,8 @@ class CoordinatorTests(unittest.TestCase):
             }
             update.write_json(self.root / filename, value)
             self.initial[filename] = (self.root / filename).read_bytes()
+        update.write_json(self.root / update.calculator_review.BASELINE_FILE,
+                          update.calculator_review.make_baseline(update.calculator_review.load_data(self.root), {}))
         self.patchers = ExitStack()
         self.addCleanup(self.patchers.close)
         self.snapshot = {"commit": "a" * 40}
@@ -203,6 +205,38 @@ class CoordinatorTests(unittest.TestCase):
         self.assert_original()
         with self.assertRaisesRegex(ValueError, "No applicable"):
             update.apply_preview(self.root)
+
+    def test_champions_review_requires_explicit_apply_and_persists(self):
+        real = self.importers["items"].side_effect
+        def introduced_item(snapshot, *, apply, data_directory, cache_directory):
+            real(snapshot, apply=apply, data_directory=data_directory, cache_directory=cache_directory)
+            items = update.read(data_directory / "items.json")
+            items[0]["legal_in_regulations"] = ["reg-m-d"]
+            update.write_json(data_directory / "items.json", items)
+        self.importers["items"].side_effect = introduced_item
+        result = update.preview(self.root)
+        self.assertEqual(result["calculator_review"]["champions_pending_count"], 1)
+        with self.assertRaisesRegex(ValueError, "Champions calculator mechanics"):
+            update.apply_preview(self.root)
+        self.assert_original()
+        update.apply_preview(self.root, allow_calculator_review=True)
+        result = update.preview(self.root)
+        self.assertEqual(result["calculator_review"]["champions_pending_count"], 1)
+
+    def test_review_baseline_and_report_are_bound_to_preview(self):
+        result = update.preview(self.root)
+        stage = update.cache(self.root) / "runs" / result["run_id"]
+        path = stage / "calculator_review.md"
+        path.write_text("changed")
+        with self.assertRaisesRegex(ValueError, "Calculator review report changed"):
+            update.apply_preview(self.root)
+        self.assert_original()
+        update.preview(self.root)
+        path = self.root / update.calculator_review.BASELINE_FILE
+        path.write_text(path.read_text() + "\n")
+        with self.assertRaisesRegex(ValueError, "baseline changed"):
+            update.apply_preview(self.root)
+        self.assert_original()
 
     def test_unsafe_manifest_path_rejected(self):
         result = update.preview(self.root)

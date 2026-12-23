@@ -1651,6 +1651,64 @@ def calculate_effectiveness(
     )
 
 
+def _structured_outgoing_item_multiplier(
+    item_id: str | None,
+    side: Mapping[str, Any] | None,
+    category: str,
+    move_type: str,
+    effectiveness: float,
+) -> float | None:
+    """Evaluate the supported, imported outgoing-damage rules.
+
+    None means the record/rule is absent or not supported; keep the legacy
+    calculation for such callers and effects. New/changed complex rules are
+    separately flagged by the data-update mechanic review. Do not mix the
+    legacy multiplier with a successfully evaluated structured rule.
+    """
+    record = _side_item_record(side, item_id)
+    mechanics = record.get("mechanics") if record is not None else None
+    if not isinstance(mechanics, Mapping) or mechanics.get("status") != "structured":
+        return None
+    rules = mechanics.get("rules")
+    if not isinstance(rules, list):
+        return None
+    relevant = [rule for rule in rules if isinstance(rule, Mapping)
+                and rule.get("type") == "damage-multiplier"
+                and rule.get("target") == "outgoing-damage"]
+    if not relevant:
+        return None
+    # The current catalog has one such rule per item. Multiple rules or
+    # unfamiliar conditions require review rather than guessing stacking.
+    if len(relevant) != 1:
+        return None
+    rule = relevant[0]
+    if rule.get("trigger") != "modify-damage":
+        return None
+    if set(rule) - {"type", "trigger", "target", "multiplier", "conditions"}:
+        return None
+    conditions = rule.get("conditions", {})
+    if not isinstance(conditions, Mapping) or set(conditions) - {
+        "move_categories", "move_types", "requires_super_effective",
+    }:
+        return None
+    for key in ("move_categories", "move_types"):
+        if key in conditions and (not isinstance(conditions[key], list)
+                                  or not all(isinstance(v, str) for v in conditions[key])):
+            return None
+    if "requires_super_effective" in conditions and type(conditions["requires_super_effective"]) is not bool:
+        return None
+    fraction = rule.get("multiplier")
+    if (not isinstance(fraction, Mapping) or set(fraction) != {"numerator", "denominator"}
+            or type(fraction["numerator"]) is not int or type(fraction["denominator"]) is not int
+            or fraction["numerator"] <= 0 or fraction["denominator"] <= 0):
+        return None
+    if ("move_categories" in conditions and category not in conditions["move_categories"]
+            or "move_types" in conditions and move_type not in conditions["move_types"]
+            or conditions.get("requires_super_effective") and effectiveness <= 1):
+        return 1.0
+    return fraction["numerator"] / fraction["denominator"]
+
+
 def _attack_item_multiplier(item_id: str | None, category: str) -> float:
     if item_id == "choice-band" and category == "physical":
         return 1.5
@@ -2446,13 +2504,17 @@ def calculate_damage_rolls(
     if attacker_ability in {"huge-power", "pure-power", "hustle", "gorilla-tactics", "solar-power"} or (attacker_ability == "guts" and attacker_burned):
         ability_boost = 1.0
     ability_boost *= type_ability_boost
-    item_boost = _attack_item_multiplier(damage_item, category)
-    if damage_item in TYPE_ITEMS and move_type in TYPE_ITEMS[damage_item]:
-        item_boost *= 1.2
-    if damage_item == "life-orb":
-        item_boost *= 1.3
-    if damage_item == "expert-belt" and effectiveness > 1:
-        item_boost *= 1.2
+    item_boost = _structured_outgoing_item_multiplier(
+        damage_item, attacker_side, category, move_type, effectiveness,
+    )
+    if item_boost is None:
+        item_boost = _attack_item_multiplier(damage_item, category)
+        if damage_item in TYPE_ITEMS and move_type in TYPE_ITEMS[damage_item]:
+            item_boost *= 1.2
+        if damage_item == "life-orb":
+            item_boost *= 1.3
+        if damage_item == "expert-belt" and effectiveness > 1:
+            item_boost *= 1.2
     if attacker_ability == "technician" and float(power) <= 60:
         ability_boost *= 1.5
     if attacker_ability == "sheer-force" and effects.get("secondary_effects"):
